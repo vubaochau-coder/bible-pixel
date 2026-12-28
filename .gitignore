@@ -10,6 +10,7 @@ coverage/
 key.properties
 local.properties
 .gradle/
+.kotlin/
 
 # IDE, hệ điều hành
 .idea/
