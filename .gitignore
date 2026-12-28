@@ -1,0 +1,20 @@
+# Flutter / Dart
+.dart_tool/
+.flutter-plugins-dependencies
+build/
+coverage/
+
+# Android: bí mật ký app và cấu hình máy
+*.jks
+*.keystore
+key.properties
+local.properties
+.gradle/
+
+# IDE, hệ điều hành
+.idea/
+*.iml
+.DS_Store
+
+# Python
+__pycache__/

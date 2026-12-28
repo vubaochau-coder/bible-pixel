@@ -1,0 +1,300 @@
+# Kim chỉ nam dự án
+
+**Phiên bản:** 0.3.0 · **Ngày:** 2026-12-28 · **Trạng thái:** chờ duyệt các mục `[ĐỀ XUẤT]`
+
+File này là nguồn quyết định duy nhất của dự án. Code và tài liệu khác mâu thuẫn với nó thì file này đúng, hoặc phải sửa file này trước.
+
+- `[CHỐT]`: chủ dự án đã quyết định.
+- `[ĐỀ XUẤT]`: chưa được duyệt; được duyệt thì đổi thành `[CHỐT]`.
+- Cách sửa file: xem [mục 11](#11-cách-sửa-file-này). Lịch sử: xem [mục 12](#12-nhật-ký-quyết-định).
+
+---
+
+## 1. Sản phẩm
+
+Sách truyện Kinh Thánh bằng pixel art trên điện thoại: chọn một câu chuyện trong danh sách, đọc từng trang có hình và chữ, bấm để qua trang.
+
+| Mục | Quyết định | |
+|---|---|---|
+| Nền tảng | App Android, phát hành trên Google Play | `[CHỐT]` |
+| Công nghệ | Flutter | `[CHỐT]` |
+| Application ID | `com.chauvb.biblepixel` (tên package Dart: `biblepixel`) | `[CHỐT]` |
+| Người đọc | Trẻ em | `[CHỐT]` |
+| Độ tuổi | Khoảng 6–10, đã biết đọc | `[ĐỀ XUẤT]` |
+| Giọng đọc | Không có | `[CHỐT]` |
+| Ngôn ngữ | Tiếng Việt trước | `[ĐỀ XUẤT]` |
+| Mạng | Offline hoàn toàn, không tài khoản, không thu thập dữ liệu | `[ĐỀ XUẤT]` |
+| Tiền | Bản 1 miễn phí, không quảng cáo, không thanh toán. Xét lại sau khi có người dùng | `[ĐỀ XUẤT]` |
+
+**Không làm trong bản 1:** gameplay RPG, đố vui, tài khoản, giọng đọc, quảng cáo, thông báo đẩy, đồng bộ đám mây.
+
+## 2. Hình ảnh
+
+### Phong cách
+| Loại cảnh | Phong cách | |
+|---|---|---|
+| Mặc định | **Chibi** nhìn từ trên kiểu RPG, mặt đơn giản, có cử động nhỏ | `[CHỐT]` |
+| Truyện hoặc trang cần trang nghiêm | **Toàn cảnh** 16-bit nhiều ánh sáng; dùng cho vài trang hoặc cả truyện | `[CHỐT]` |
+| Khung hội thoại | Có **avatar chi tiết**, là ảnh tĩnh | `[CHỐT]` |
+| Lời Thiên Chúa | Không avatar, không vẽ hình người; dùng ánh sáng và khung chữ riêng | `[ĐỀ XUẤT]` |
+| Thương Khó, Đóng Đinh | Cả truyện dùng Toàn cảnh, ít cử động | `[ĐỀ XUẤT]` |
+
+### Kích thước chuẩn `[ĐỀ XUẤT]`
+Đơn vị là pixel của tranh gốc. App tự phóng to; không lưu ảnh đã phóng.
+
+| Tài nguyên | Kích thước | Ghi chú |
+|---|---|---|
+| Nền chibi | 90 × 120 | Nội dung quan trọng nằm trong vùng an toàn 78 × 96 ở giữa |
+| Tranh toàn cảnh | 180 × 240 | Cùng tỉ lệ 3:4, vùng an toàn 156 × 192 |
+| Khung hình nhân vật | 24 × 24 | Điểm neo: giữa hai bàn chân |
+| Khung hình con vật, đồ vật | Bội số của 8 | Điểm neo: giữa cạnh dưới |
+| Avatar | 48 × 48 | 1 khung hình, không cử động |
+
+- Phóng theo **số nguyên**, `FilterQuality.none`. Bề ngang dư thì cắt đều hai bên, vì vậy mới có vùng an toàn.
+- Cử động: 2–8 khung hình, 6 khung hình/giây, lặp liền mạch.
+- Trên cùng một trang chibi, mọi thứ trong cảnh dùng chung một cỡ pixel.
+- Máy bật "giảm chuyển động" thì cảnh đứng yên ở khung hình đầu.
+- Một nhân vật giữ nguyên màu áo và dáng ở mọi truyện để trẻ nhận ra.
+
+## 3. Nội dung
+
+1. Lời kể **tự viết**, không chép và không sửa nhẹ từ bản dịch hay sách khác. `[ĐỀ XUẤT]`
+2. Bám sát đoạn Kinh Thánh; **kể lại, không giảng giải**. `[ĐỀ XUẤT]`
+3. Câu thoại được phép phóng tác cho trẻ dễ hiểu, nhưng không thêm sự kiện. Riêng **lời Thiên Chúa và Chúa Giê-su** phải bám sát ý câu gốc. `[ĐỀ XUẤT]`
+4. Mỗi truyện ghi nguồn (sách, chương, câu); mỗi trang ghi câu gốc trong dữ liệu để đối chiếu. `[ĐỀ XUẤT]`
+5. Mỗi trang **tối đa 25 từ**; mỗi truyện 5–10 trang. `[ĐỀ XUẤT]`
+6. Chỉ chọn truyện mà Công giáo và Tin Lành đều có. `[ĐỀ XUẤT]`
+7. Cảnh bạo lực được kể nhẹ đi, không tả chi tiết, nhưng không đổi nội dung. `[ĐỀ XUẤT]`
+8. Tên riêng và tên sách viết theo cách gọi **Công giáo**: Mô-sê, Khô-rếp, Xuất Hành. `[CHỐT]`
+9. Hình, font, âm thanh phải tự làm hoặc có giấy phép **cho phép dùng thương mại**; ghi nguồn vào `assets/CREDITS.md`. `[ĐỀ XUẤT]`
+
+## 4. Công nghệ `[ĐỀ XUẤT]`
+
+| Việc | Chọn | Lý do |
+|---|---|---|
+| Flutter | 3.50.x stable (Dart 3.14) | Bản stable tại ngày viết; ghim phiên bản chính xác trong CI |
+| Vẽ cảnh | `CustomPainter` + `Ticker` có sẵn | Chỉ có cử động lặp. Không cần game engine |
+| Trạng thái | `ChangeNotifier` + `ListenableBuilder` có sẵn | Trạng thái chỉ gồm trang hiện tại và truyện đã đọc |
+| Điều hướng | `Navigator` có sẵn | Bản 1 chỉ có 2 màn hình |
+| Lưu tiến độ | `shared_preferences` | Chỉ lưu vài giá trị nhỏ |
+| Nội dung | JSON trong `assets/` | Thêm truyện không phải sửa code |
+| Font | Be Vietnam Pro (giấy phép OFL), đóng gói trong app | Đủ dấu tiếng Việt, chạy offline |
+| Kiểm tra code | `flutter_lints`, `dart format`, GitHub Actions | |
+| Vẽ tài nguyên | Script Python trong `tool/art/`; có thể chỉnh tay bằng Aseprite | App chỉ dùng file PNG kết quả |
+
+**Không dùng trong bản 1:** Flame, Riverpod, Bloc, go_router, sinh code JSON, Firebase. Chúng tốt, nhưng app chưa có bài toán cần đến.
+Muốn thêm một package: ghi vào nhật ký lý do, và vì sao công cụ có sẵn không đủ.
+**Khi nào xét lại Flame:** khi trẻ điều khiển được nhân vật, hoặc cần va chạm, camera.
+
+## 5. Kiến trúc `[ĐỀ XUẤT]`
+
+```
+┌───────────────────────────────┐
+│ features/  library, reader    │  màn hình + controller
+└───────┬───────────────┬───────┘
+        ▼               ▼
+┌──────────────┐ ┌──────────────┐
+│ pixel/       │ │ data/        │  vẽ cảnh │ đọc JSON, lưu tiến độ
+└───────┬──────┘ └──────┬───────┘
+        ▼               ▼
+┌───────────────────────────────┐
+│ models/                       │  Dart thuần, không import Flutter
+└───────────────────────────────┘
+```
+
+**Luật phụ thuộc:** chỉ được import theo chiều mũi tên.
+- `models/` không import gì trong dự án, không import Flutter.
+- `pixel/` và `data/` không biết nhau.
+- Các thư mục trong `features/` không import lẫn nhau; phần dùng chung đưa xuống `pixel/`.
+- Không nơi nào trong code được nhắc tên một câu chuyện hay nhân vật cụ thể.
+
+```
+lib/
+  main.dart               khởi tạo và nối các phần
+  app.dart                theme, điều hướng
+  models/                 story, scene, page_text, sprite, character
+  data/                   story_repository, progress_store
+  pixel/                  pixel_scale, sprite_cache, scene_view, pixel_panel, pixel_button
+  features/library/       danh sách truyện
+  features/reader/        màn đọc
+assets/
+  catalog.json            thứ tự và nhóm truyện
+  characters.json         tên, avatar, sprite của nhân vật
+  sprites.json            mô tả mọi sprite sheet
+  stories/<id>.json       một file cho mỗi truyện
+  art/avatars|characters|props|backgrounds|panoramas/
+  CREDITS.md
+tool/art/                 script vẽ
+test/
+```
+
+## 6. Class core `[ĐỀ XUẤT]`
+
+### models/: dữ liệu bất biến
+| Class | Vai trò |
+|---|---|
+| `Catalog`, `StorySummary` | Danh sách truyện: id, tên, giao ước (Cựu/Tân Ước), ảnh bìa |
+| `Story` | Một truyện: thông tin, nguồn Kinh Thánh, danh sách `StoryPage` |
+| `StoryPage` | Một trang = **một `Scene` + một `PageText`** |
+| `Scene` *(sealed)* | `ChibiScene` (nền + các `Actor`) hoặc `PanoramaScene` (một tranh toàn cảnh) |
+| `Actor` | Sprite nào, clip nào, đứng ở đâu, có lật ngang không |
+| `PageText` *(sealed)* | `Narration`, `Dialogue` (có người nói) hoặc `DivineSpeech` |
+| `Character` | Tên hiển thị, avatar, sprite |
+| `SpriteSheet`, `SpriteClip` | File ảnh, cỡ khung hình; các khung hình của từng cử động |
+
+```dart
+final class StoryPage {
+  const StoryPage({required this.scene, required this.text, required this.verse});
+  final Scene scene;
+  final PageText text;
+  final String verse; // câu gốc để đối chiếu, vd "Xh 3,2"
+}
+
+sealed class Scene { const Scene(); }
+final class ChibiScene extends Scene { /* background, actors */ }
+final class PanoramaScene extends Scene { /* sprite, clip */ }
+
+sealed class PageText { const PageText(this.body); final String body; }
+final class Narration extends PageText { /* title? */ }
+final class Dialogue extends PageText { /* characterId */ }
+final class DivineSpeech extends PageText { /* không có người nói */ }
+```
+
+Dùng `sealed` để khi thêm một loại mới, trình biên dịch chỉ ra mọi chỗ `switch` cần xử lý. Không viết nhánh `default` cho các `switch` này.
+
+### data/
+| Class | Vai trò |
+|---|---|
+| `StoryRepository` | Đọc JSON từ `AssetBundle`, trả về model. Nơi **duy nhất** biết định dạng JSON |
+| `ProgressStore` | Truyện đã đọc xong, trang đang đọc dở |
+
+### pixel/
+| Class | Vai trò |
+|---|---|
+| `PixelScale` | Tính hệ số phóng số nguyên và phần cắt. Hàm thuần, bắt buộc có test |
+| `SpriteCache` | Nạp, giữ và giải phóng `ui.Image` |
+| `SceneView` | Widget nhận một `Scene`, giữ **một** `Ticker` duy nhất cho cả cảnh |
+| `ScenePainter` | Vẽ nền, rồi các actor theo thứ tự `y` tăng dần |
+| `PixelPanel`, `PixelButton` | Khung vàng và nút bấm |
+
+### features/
+| Class | Vai trò |
+|---|---|
+| `LibraryScreen` | Danh sách truyện chia Cựu Ước / Tân Ước |
+| `ReaderScreen` | `SceneView` ở trên, `PageTextBox` ở dưới |
+| `ReaderController` | Trang hiện tại, tới, lui, báo đọc xong. Không chứa widget |
+| `PageTextBox` | `switch` theo `PageText` để chọn kiểu khung |
+
+## 7. Định dạng truyện `[ĐỀ XUẤT]`
+
+```json
+{
+  "schemaVersion": 1,
+  "id": "burning_bush",
+  "title": "Bụi gai bốc cháy",
+  "reference": "Xuất Hành 3,1-12",
+  "pages": [
+    {
+      "verse": "Xh 3,1-2",
+      "scene": {
+        "type": "chibi",
+        "background": "desert_cliff",
+        "actors": [
+          { "sprite": "burning_bush", "clip": "burn", "x": 62, "y": 66 },
+          { "sprite": "moses", "clip": "idle", "x": 36, "y": 72 },
+          { "sprite": "sheep", "clip": "graze", "x": 14, "y": 66, "flip": false }
+        ]
+      },
+      "text": { "type": "narration", "body": "Một ngày nọ, Mô-sê dẫn đàn chiên đến núi Khô-rếp. Bỗng ông thấy một bụi gai đang cháy rực." }
+    },
+    {
+      "verse": "Xh 3,3",
+      "scene": { "type": "panorama", "sprite": "burning_bush_night", "clip": "loop" },
+      "text": { "type": "dialogue", "character": "moses", "body": "Lạ quá! Lửa cháy to mà cây không bị thiêu!" }
+    }
+  ]
+}
+```
+
+- `id` viết `snake_case` tiếng Anh, **không bao giờ đổi** sau khi phát hành vì tiến độ đọc được lưu theo nó.
+- `x`, `y` là vị trí điểm neo trên lưới 90 × 120.
+- Đổi định dạng theo cách làm hỏng file cũ: tăng `schemaVersion` và chuyển mọi file trong cùng một PR. App chỉ cần đọc phiên bản mới nhất, vì dữ liệu luôn đi kèm app.
+
+## 8. Quy tắc mở rộng `[ĐỀ XUẤT]`
+
+| Muốn thêm | Chỉ được động vào | Không được động vào |
+|---|---|---|
+| Truyện | `stories/<id>.json`, `catalog.json`, ảnh mới nếu cần | `lib/` |
+| Nhân vật | `characters.json`, `sprites.json`, avatar và sprite | `lib/` |
+| Cử động | Sprite sheet, `sprites.json` | `lib/` |
+| Loại cảnh hoặc loại chữ | Class con `sealed` mới + chỗ đọc JSON + chỗ hiển thị + test | Các loại đã có |
+| Màn hình | Một thư mục mới trong `features/` | Các feature khác |
+
+1. **Thêm truyện mà phải sửa `lib/` là dấu hiệu kiến trúc sai.** Dừng lại, ghi vào nhật ký rồi mới sửa.
+2. Tìm tài nguyên dùng lại được trước khi vẽ mới.
+3. Chỉ tách phần dùng chung khi đã có **hai** nơi thật sự cần.
+4. Không tạo interface khi chỉ có một cách cài đặt.
+
+**Một truyện được coi là xong khi:** test nội dung qua · đã đối chiếu từng trang với câu gốc · chủ dự án đã đọc và xem trên máy thật · nguồn tài nguyên đã ghi.
+
+## 9. Chuẩn code và kiểm thử `[ĐỀ XUẤT]`
+
+- Tên file, class, biến: tiếng Anh. Nội dung truyện, tài liệu: tiếng Việt.
+- Chữ trên giao diện gom vào một file `strings.dart`; không viết rải rác trong widget.
+- Model bất biến; không dùng `dynamic` ngoài `StoryRepository`; không bỏ qua lỗi trong im lặng.
+- Lỗi dữ liệu phải nêu rõ file, trang và trường sai.
+- Nút bấm tối thiểu 48 dp; chữ theo cỡ chữ hệ thống, dài quá thì khung chữ cuộn được.
+
+**Test bắt buộc**
+1. **Test nội dung**, tự chạy qua *mọi* truyện: đọc được, id không trùng, mọi sprite, clip, nhân vật, ảnh đều tồn tại, actor nằm trong khung, có nguồn, tối đa 25 từ mỗi trang.
+2. `PixelScale` với các bề ngang 720, 1080, 1220, 1440.
+3. `ReaderController`: trang đầu, trang cuối, đọc xong, mở lại trang dở.
+4. Widget test cho màn đọc với mỗi loại `PageText`.
+
+**Git**
+- `main` luôn chạy được. Làm trên nhánh `feat/…`, `fix/…`, `story/…`, `docs/…`; gộp qua PR khi CI xanh.
+- Commit theo Conventional Commits: `feat:`, `fix:`, `story:`, `art:`, `docs:`, `test:`, `chore:`.
+- CI chạy `dart format --set-exit-if-changed`, `flutter analyze`, `flutter test`.
+- Không commit keystore, `key.properties` hay mật khẩu.
+
+## 10. Phát hành
+
+- Target API: tối thiểu **36 (Android 16)**; Play [bắt buộc với app mới từ 31/08/2026](https://support.google.com/googleplay/android-developer/answer/11926878).
+- Khai báo trẻ em là đối tượng, theo [chính sách Families](https://support.google.com/googleplay/android-developer/answer/9893335); có trang chính sách quyền riêng tư và khai Data safety. Đọc lại bản chính sách mới nhất trước khi nộp.
+- `[ĐỀ XUẤT]` Bản release không xin quyền `INTERNET`, không có SDK phân tích hay quảng cáo.
+- `[ĐỀ XUẤT]` Thiết kế cho màn hình dọc. Máy tính bảng: giữ khung dọc ở giữa, hai bên là nền, vì Android 16 có thể bỏ qua khóa xoay trên màn hình lớn.
+- `[ĐỀ XUẤT]` Phiên bản app theo `MAJOR.MINOR.PATCH+build`: thêm truyện tăng MINOR, sửa lỗi tăng PATCH.
+
+### Câu hỏi còn mở
+| # | Câu hỏi | Tạm dùng |
+|---|---|---|
+| Q1 | Tên app hiển thị? | Tên tạm "Bible Pixel"; đổi được sau, không phụ thuộc Application ID |
+| Q4 | Màn danh sách: danh sách thường hay dòng thời gian? | Danh sách chia Cựu Ước / Tân Ước |
+| Q5 | 10 truyện đầu tiên là những truyện nào? | Bắt đầu với Bụi gai bốc cháy |
+
+## 11. Cách sửa file này
+
+1. Sửa nội dung, tăng **Phiên bản** ở đầu file:
+   - MAJOR: đổi hướng sản phẩm hoặc thay kiến trúc.
+   - MINOR: thêm hoặc đổi một quyết định, một quy tắc.
+   - PATCH: sửa câu chữ, không đổi ý.
+2. Thêm một dòng vào nhật ký: quyết định, lý do, ai quyết.
+3. **Không xóa hay sửa dòng cũ.** Quyết định bị thay thì ghi dòng mới "thay cho D-xx".
+4. Thay đổi về code và về quy tắc liên quan nằm trong cùng một PR.
+
+Phiên bản 1.0.0 là khi mọi mục `[ĐỀ XUẤT]` đã được duyệt hoặc loại bỏ.
+
+## 12. Nhật ký quyết định
+
+| Mã | Bản | Ngày | Quyết định | Lý do | Ai quyết |
+|---|---|---|---|---|---|
+| D-01 | 0.1.0 | 2026-12-28 | Sách truyện chọn từ danh sách, không phải game RPG | Đơn giản, đúng ý "từ điển truyện" | Chủ dự án |
+| D-02 | 0.1.0 | 2026-12-28 | App mobile lên Google Play, viết bằng Flutter | Sở trường của chủ dự án; đã có tài khoản Play | Chủ dự án |
+| D-03 | 0.1.0 | 2026-12-28 | Người đọc là trẻ em | Dễ tiếp cận, nhớ lâu | Chủ dự án |
+| D-04 | 0.1.0 | 2026-12-28 | Phong cách chính là chibi có cử động nhỏ | Gần ý tưởng ban đầu; dùng lại được nhiều hình | Chủ dự án |
+| D-05 | 0.1.0 | 2026-12-28 | Truyện trang nghiêm dùng phong cách toàn cảnh | Chibi có thể thiếu trang nghiêm | Chủ dự án |
+| D-06 | 0.1.0 | 2026-12-28 | Khung thoại có avatar chi tiết, tĩnh | Bù cho mặt chibi đơn giản; giảm công vẽ | Chủ dự án |
+| D-07 | 0.1.0 | 2026-12-28 | Bỏ giọng đọc | Không thu âm | Chủ dự án |
+| D-08 | 0.1.0 | 2026-12-28 | Mọi thay đổi hướng dẫn phải có phiên bản và nhật ký | Theo dõi được quyết định | Chủ dự án |
+| D-09 | 0.2.0 | 2026-12-28 | Application ID là `com.chauvb.biblepixel` (đóng Q2) | Ngắn, hợp lệ, không gắn với tên hiển thị. Không đổi được sau khi lên Play | Chủ dự án |
+| D-10 | 0.3.0 | 2026-12-28 | Tên riêng viết theo cách gọi Công giáo (đóng Q3) | Cần một cách viết thống nhất cho mọi truyện | Chủ dự án |
