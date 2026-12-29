@@ -1,6 +1,6 @@
 # Kim chỉ nam dự án
 
-**Phiên bản:** 1.6.0 · **Ngày:** 2026-12-29 · **Trạng thái:** đã duyệt
+**Phiên bản:** 1.7.0 · **Ngày:** 2026-12-29 · **Trạng thái:** đã duyệt
 
 File này là nguồn quyết định duy nhất của dự án. Code và tài liệu khác mâu thuẫn với nó thì file này đúng, hoặc phải sửa file này trước.
 
@@ -343,3 +343,4 @@ Ba file dùng chung:
 | D-21 | 1.5.0 | 2026-12-29 | Lời Thiên Chúa có khung sáng riêng, tên "Thiên Chúa" và ánh sáng chiếu trên tranh | Khung cũ chưa đủ rõ ai đang nói | Chủ dự án (ý tưởng), Claude (cách làm) |
 | D-22 | 1.5.0 | 2026-12-29 | Tranh trong một truyện phải cùng thời điểm trong ngày; tranh và bìa "Bụi gai bốc cháy" đổi sang ban ngày | Cảnh chibi ban ngày mà toàn cảnh ban đêm gây khó hiểu | Chủ dự án |
 | D-23 | 1.6.0 | 2026-12-29 | Chibi đứng yên chỉ gật đầu 1 pixel thay vì nhún cả người | Nhún cả người trông quá mạnh; 1 pixel là mức nhỏ nhất của tranh | Chủ dự án (ý tưởng), Claude (cách làm) |
+| D-24 | 1.7.0 | 2026-12-29 | Giữ nguyên lời trang 6 "Bụi gai bốc cháy" (Xh 3,5), là ngoại lệ cho mục 3.1 | Câu này rất giống một bản dịch tiếng Việt; chủ dự án đã xem hai câu thay thế và chọn giữ câu cũ | Chủ dự án |
