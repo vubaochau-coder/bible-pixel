@@ -2,6 +2,7 @@ import 'package:biblepixel/data/story_repository.dart';
 import 'package:biblepixel/models/page_text.dart';
 import 'package:biblepixel/models/scene.dart';
 import 'package:biblepixel/models/sprite.dart';
+import 'package:biblepixel/models/story.dart';
 import 'package:flutter/services.dart';
 
 /// Kiểm tra toàn bộ nội dung theo quy tắc trong KIM_CHI_NAM.md.
@@ -71,7 +72,29 @@ class _Checker {
             when !characters.containsKey(characterId)) {
           errors.add('$where: không có nhân vật "$characterId"');
         }
+        _checkSpeaker(where, page, characters.keys);
         await _checkScene(where, page.scene);
+      }
+    }
+  }
+
+  /// Người nói trong cảnh chibi phải có mặt đúng một lần, để mũi tên chỉ đúng.
+  void _checkSpeaker(String where, StoryPage page, Iterable<String> known) {
+    final scene = page.scene;
+    if (scene is! ChibiScene) return;
+    final present = [for (final actor in scene.actors) ?actor.character];
+    for (final id in present) {
+      if (!known.contains(id)) {
+        errors.add('$where: actor gắn với nhân vật lạ "$id"');
+      }
+    }
+    if (page.text case Dialogue(:final characterId)) {
+      final count = present.where((id) => id == characterId).length;
+      if (count != 1) {
+        errors.add(
+          '$where: "$characterId" đang nói phải gắn với đúng một actor, '
+          'hiện có $count',
+        );
       }
     }
   }

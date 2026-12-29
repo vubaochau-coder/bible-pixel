@@ -14,7 +14,8 @@
             "sprite": "moses",
             "clip": "idle",
             "x": 44,
-            "y": 70
+            "y": 70,
+            "character": "moses"
           },
           {
             "sprite": "sheep",
@@ -59,7 +60,8 @@
             "sprite": "moses",
             "clip": "idle",
             "x": 30,
-            "y": 72
+            "y": 72,
+            "character": "moses"
           },
           {
             "sprite": "sheep",
@@ -97,7 +99,8 @@
             "sprite": "moses",
             "clip": "point",
             "x": 30,
-            "y": 72
+            "y": 72,
+            "character": "moses"
           },
           {
             "sprite": "sheep",
@@ -127,6 +130,12 @@
         "background": "desert_cliff",
         "actors": [
           {
+            "sprite": "divine_light",
+            "clip": "shine",
+            "x": 62,
+            "y": 71
+          },
+          {
             "sprite": "burning_bush",
             "clip": "burn",
             "x": 62,
@@ -136,7 +145,8 @@
             "sprite": "moses",
             "clip": "idle",
             "x": 33,
-            "y": 76
+            "y": 76,
+            "character": "moses"
           },
           {
             "sprite": "sheep",
@@ -174,7 +184,8 @@
             "sprite": "moses",
             "clip": "point",
             "x": 33,
-            "y": 76
+            "y": 76,
+            "character": "moses"
           },
           {
             "sprite": "sheep",
@@ -201,7 +212,7 @@
       "verse": "Xh 3,5",
       "scene": {
         "type": "panorama",
-        "sprite": "burning_bush_night",
+        "sprite": "burning_bush_day",
         "clip": "loop"
       },
       "text": {
@@ -225,7 +236,8 @@
             "sprite": "moses",
             "clip": "cover_face",
             "x": 33,
-            "y": 76
+            "y": 76,
+            "character": "moses"
           },
           {
             "sprite": "sheep",
@@ -251,7 +263,7 @@
       "verse": "Xh 3,7-10",
       "scene": {
         "type": "panorama",
-        "sprite": "burning_bush_night",
+        "sprite": "burning_bush_day",
         "clip": "loop"
       },
       "text": {
@@ -275,7 +287,8 @@
             "sprite": "moses",
             "clip": "idle",
             "x": 33,
-            "y": 76
+            "y": 76,
+            "character": "moses"
           },
           {
             "sprite": "sheep",
@@ -302,7 +315,7 @@
       "verse": "Xh 3,12",
       "scene": {
         "type": "panorama",
-        "sprite": "burning_bush_night",
+        "sprite": "burning_bush_day",
         "clip": "loop"
       },
       "text": {

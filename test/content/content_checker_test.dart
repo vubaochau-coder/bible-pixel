@@ -55,6 +55,14 @@ void main() {
       (c) => c.images['assets/art/avatars/moses.png'] = png(64, 64),
       'phải là 48×48',
     ),
+    'người nói không có mặt trong cảnh': (
+      (c) => c.actor(1).remove('character'),
+      'phải gắn với đúng một actor, hiện có 0',
+    ),
+    'actor gắn với nhân vật lạ': (
+      (c) => c.actor(0)['character'] = 'aaron',
+      'nhân vật lạ "aaron"',
+    ),
     'dùng sprite nhỏ làm toàn cảnh': (
       (c) => c.scene(2).addAll({'sprite': 'moses', 'clip': 'idle'}),
       'sai kích thước',

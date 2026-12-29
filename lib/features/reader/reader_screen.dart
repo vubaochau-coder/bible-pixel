@@ -128,6 +128,10 @@ class _ReaderScreenState extends State<ReaderScreen> {
                             scene: page.scene,
                             sprites: content.sprites,
                             images: widget.images,
+                            speaker: switch (page.text) {
+                              Dialogue(:final characterId) => characterId,
+                              Narration() || DivineSpeech() => null,
+                            },
                           ),
                         ),
                         Positioned(

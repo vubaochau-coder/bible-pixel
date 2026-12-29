@@ -1,6 +1,8 @@
 import 'package:biblepixel/app.dart';
 import 'package:biblepixel/data/progress_store.dart';
+import 'package:biblepixel/features/reader/page_text_box.dart';
 import 'package:biblepixel/pixel/pixel_widgets.dart';
+import 'package:biblepixel/pixel/scene_view.dart';
 import 'package:biblepixel/strings.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
@@ -31,6 +33,8 @@ void main() {
 
   Finder button(PixelIcon icon) =>
       find.byWidgetPredicate((w) => w is PixelButton && w.icon == icon);
+  String? speaker(WidgetTester tester) =>
+      tester.widget<SceneView>(find.byType(SceneView)).speaker;
   Finder avatar() => find.byType(RawImage);
 
   Future<void> tapButton(WidgetTester tester, PixelIcon icon) async {
@@ -72,17 +76,21 @@ void main() {
       // Lời kể.
       expect(find.text('Bỗng ông thấy một bụi gai đang cháy rực.'), findsOne);
       expect(avatar(), findsNothing);
+      expect(speaker(tester), isNull);
       await tapButton(tester, PixelIcon.back); // trang đầu: không làm gì
       expect(find.bySemanticsLabel(Strings.pageOf(1, 5)), findsOne);
 
       // Hội thoại có tên và avatar.
       await tapButton(tester, PixelIcon.next);
-      expect(find.text('Mô-sê'), findsOne);
+      expect(find.text(keepNamesWhole('Mô-sê')), findsOne);
       expect(avatar(), findsOne);
+      expect(speaker(tester), 'moses');
 
       // Lời Thiên Chúa không có avatar.
       await tapButton(tester, PixelIcon.next);
-      expect(find.text('Mô-sê! Mô-sê!'), findsOne);
+      expect(find.text(keepNamesWhole('Mô-sê! Mô-sê!')), findsOne);
+      expect(find.text(Strings.divineSpeaker), findsOne);
+      expect(speaker(tester), isNull);
       expect(avatar(), findsNothing);
 
       await tapButton(tester, PixelIcon.back);

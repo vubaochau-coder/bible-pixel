@@ -1,6 +1,9 @@
+import 'dart:math';
+
 import 'package:biblepixel/models/scene.dart';
 import 'package:biblepixel/models/sprite.dart';
 import 'package:biblepixel/pixel/pixel_scale.dart';
+import 'package:biblepixel/pixel/pixel_widgets.dart';
 import 'package:biblepixel/pixel/sprite_cache.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
@@ -23,6 +26,7 @@ class SceneView extends StatefulWidget {
     required this.scene,
     required this.sprites,
     required this.images,
+    this.speaker,
     super.key,
   });
 
@@ -31,6 +35,9 @@ class SceneView extends StatefulWidget {
   final Scene scene;
   final Map<String, SpriteSheet> sprites;
   final SpriteCache images;
+
+  /// Id nhân vật đang nói: có mũi tên chỉ vào người đó trong cảnh chibi.
+  final String? speaker;
 
   @override
   State<SceneView> createState() => _SceneViewState();
@@ -82,6 +89,7 @@ class _SceneViewState extends State<SceneView>
             scene: widget.scene,
             sprites: widget.sprites,
             images: widget.images,
+            speaker: widget.speaker,
             frame: _frame,
             pixelRatio: MediaQuery.devicePixelRatioOf(context),
           ),
@@ -96,6 +104,7 @@ class ScenePainter extends CustomPainter {
     required this.scene,
     required this.sprites,
     required this.images,
+    required this.speaker,
     required this.frame,
     required this.pixelRatio,
   }) : super(repaint: frame);
@@ -103,6 +112,7 @@ class ScenePainter extends CustomPainter {
   final Scene scene;
   final Map<String, SpriteSheet> sprites;
   final SpriteCache images;
+  final String? speaker;
   final ValueNotifier<int> frame;
   final double pixelRatio;
 
@@ -151,8 +161,33 @@ class ScenePainter extends CustomPainter {
           _drawFrame(canvas, sprite, actor.clip);
           canvas.restore();
         }
+        // Vẽ sau cùng để không bị ai che.
+        for (final actor in actors) {
+          if (speaker != null && actor.character == speaker) {
+            _drawMarker(canvas, actor, sprites[actor.sprite]!.frameHeight);
+          }
+        }
       case PanoramaScene(:final sprite, :final clip):
         _drawFrame(canvas, sprites[sprite]!, clip);
+    }
+  }
+
+  static const _marker = ['#######', '.#ooo#.', '..#o#..', '...#...'];
+
+  /// Mũi tên nhấp nhô ngay trên đầu người đang nói.
+  void _drawMarker(Canvas canvas, Actor actor, int spriteHeight) {
+    final bob = frame.value ~/ 3 % 2;
+    final left = actor.x - _marker.first.length ~/ 2 - 1;
+    final top = max(0, actor.y - spriteHeight - _marker.length + bob);
+    final paint = Paint()..isAntiAlias = false;
+    for (final (y, row) in _marker.indexed) {
+      for (var x = 0; x < row.length; x++) {
+        if (row[x] == '.') continue;
+        canvas.drawRect(
+          Rect.fromLTWH((left + x).toDouble(), (top + y).toDouble(), 1, 1),
+          paint..color = row[x] == '#' ? PixelColors.ink : PixelColors.text,
+        );
+      }
     }
   }
 
@@ -174,6 +209,7 @@ class ScenePainter extends CustomPainter {
   @override
   bool shouldRepaint(ScenePainter old) =>
       old.scene != scene ||
+      old.speaker != speaker ||
       old.pixelRatio != pixelRatio ||
       old.sprites != sprites ||
       old.images != images;

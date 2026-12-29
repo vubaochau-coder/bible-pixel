@@ -68,8 +68,25 @@
         ]
       }
     },
-    "burning_bush_night": {
-      "image": "panoramas/burning_bush_night.png",
+    "divine_light": {
+      "image": "props/divine_light.png",
+      "frameWidth": 64,
+      "frameHeight": 88,
+      "clips": {
+        "shine": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "burning_bush_day": {
+      "image": "panoramas/burning_bush_day.png",
       "frameWidth": 180,
       "frameHeight": 240,
       "clips": {

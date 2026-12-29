@@ -38,6 +38,7 @@ void main() {
       ('moses', 'idle', 36, 72),
     );
     expect(actor.flip, isTrue);
+    expect(actor.character, 'moses');
     expect((story.pages[0].text as Narration).title, 'Bụi gai bốc cháy');
     expect((story.pages[1].text as Dialogue).characterId, 'moses');
     expect((story.pages[2].scene as PanoramaScene).sprite, 'bush_night');
