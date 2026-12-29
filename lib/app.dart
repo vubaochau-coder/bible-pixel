@@ -3,6 +3,7 @@ import 'package:biblepixel/data/story_repository.dart';
 import 'package:biblepixel/features/home/home_screen.dart';
 import 'package:biblepixel/features/library/library_screen.dart';
 import 'package:biblepixel/features/reader/reader_screen.dart';
+import 'package:biblepixel/models/catalog.dart';
 import 'package:biblepixel/pixel/pixel_widgets.dart';
 import 'package:biblepixel/pixel/sprite_cache.dart';
 import 'package:biblepixel/strings.dart';
@@ -36,30 +37,35 @@ class BiblePixelApp extends StatelessWidget {
           builder: (context) => HomeScreen(
             repository: repository,
             images: SpriteCache(bundle),
-            onStart: () => _openLibrary(context, repository),
+            onOpenTestament: (testament) =>
+                _openLibrary(context, repository, testament),
           ),
         ),
       ),
     );
   }
 
-  Future<void> _openLibrary(BuildContext context, StoryRepository repository) =>
-      Navigator.of(context).push(
-        MaterialPageRoute<void>(
-          builder: (context) => LibraryScreen(
-            repository: repository,
-            progress: progress,
-            onOpenStory: (id) => Navigator.of(context).push(
-              MaterialPageRoute<void>(
-                builder: (_) => ReaderScreen(
-                  storyId: id,
-                  repository: repository,
-                  progress: progress,
-                  images: SpriteCache(bundle),
-                ),
-              ),
+  Future<void> _openLibrary(
+    BuildContext context,
+    StoryRepository repository,
+    Testament testament,
+  ) => Navigator.of(context).push(
+    MaterialPageRoute<void>(
+      builder: (context) => LibraryScreen(
+        testament: testament,
+        repository: repository,
+        progress: progress,
+        onOpenStory: (id) => Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            builder: (_) => ReaderScreen(
+              storyId: id,
+              repository: repository,
+              progress: progress,
+              images: SpriteCache(bundle),
             ),
           ),
         ),
-      );
+      ),
+    ),
+  );
 }

@@ -194,16 +194,20 @@ class PixelButton extends StatelessWidget {
   }
 }
 
-/// Nút to có chữ, cho việc chính của một màn hình.
+/// Nút to có chữ, rộng theo chỗ được giao.
 class PixelTextButton extends StatelessWidget {
   const PixelTextButton({
     required this.label,
     required this.onPressed,
+    required this.color,
+    required this.textColor,
     super.key,
   });
 
   final String label;
   final VoidCallback onPressed;
+  final Color color;
+  final Color textColor;
 
   @override
   Widget build(BuildContext context) {
@@ -214,14 +218,14 @@ class PixelTextButton extends StatelessWidget {
           behavior: HitTestBehavior.opaque,
           onTap: onPressed,
           child: CustomPaint(
-            painter: const _TextButtonPainter(PixelColors.orange),
+            painter: _TextButtonPainter(color),
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 36, vertical: 14),
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
               child: Text(
                 label,
                 textAlign: TextAlign.center,
-                style: const TextStyle(
-                  color: PixelColors.ink,
+                style: TextStyle(
+                  color: textColor,
                   fontSize: 22,
                   height: 1.3,
                   fontWeight: FontWeight.bold,

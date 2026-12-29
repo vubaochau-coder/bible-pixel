@@ -34,10 +34,10 @@ void main() {
     await settle(tester);
   }
 
-  /// Mở app rồi vào danh sách truyện.
+  /// Mở app rồi vào danh sách Cựu Ước.
   Future<void> open(WidgetTester tester, AssetBundle bundle) async {
     await openHome(tester, bundle);
-    await tester.tap(find.text(Strings.start));
+    await tester.tap(find.text(Strings.oldTestament));
     await settle(tester);
   }
 
@@ -66,14 +66,35 @@ void main() {
       expect(find.byType(SceneView), findsOne);
       expect(find.text('Bụi gai bốc cháy'), findsNothing);
 
-      await tester.tap(find.text(Strings.start));
+      await tester.tap(find.text(Strings.oldTestament));
       await settle(tester);
       expect(find.text('Bụi gai bốc cháy'), findsOne);
 
       await tapButton(tester, PixelIcon.back);
       await settle(tester);
-      expect(find.text(Strings.start), findsOne);
+      expect(find.text(Strings.appName), findsOne);
       expect(find.text('Bụi gai bốc cháy'), findsNothing);
+    });
+
+    testWidgets('mỗi nút mở đúng phần của mình', (tester) async {
+      final content = SampleContent();
+      final old = (content.catalog['stories']! as List<Json>).single;
+      content.catalog['stories'] = [
+        old,
+        {...old, 'id': 'nativity', 'title': 'Hang đá', 'testament': 'new'},
+      ];
+      await openHome(tester, content.bundle());
+      await tester.tap(find.text(Strings.newTestament));
+      await settle(tester);
+      expect(find.text('Hang đá'), findsOne);
+      expect(find.text('Bụi gai bốc cháy'), findsNothing);
+
+      await tapButton(tester, PixelIcon.back);
+      await settle(tester);
+      await tester.tap(find.text(Strings.oldTestament));
+      await settle(tester);
+      expect(find.text('Bụi gai bốc cháy'), findsOne);
+      expect(find.text('Hang đá'), findsNothing);
     });
 
     testWidgets('tranh hỏng vẫn vào được danh sách', (tester) async {
@@ -82,7 +103,7 @@ void main() {
       await openHome(tester, content.bundle());
       expect(tester.takeException(), isNotNull);
       expect(find.text(Strings.homeLoadFailed), findsOne);
-      await tester.tap(find.text(Strings.start));
+      await tester.tap(find.text(Strings.oldTestament));
       await settle(tester);
       expect(find.text('Bụi gai bốc cháy'), findsOne);
     });
@@ -95,12 +116,12 @@ void main() {
       addTearDown(tester.view.reset);
       addTearDown(tester.platformDispatcher.clearAllTestValues);
       await openHome(tester, rootBundle); // tràn khung là test lỗi
-      expect(find.text(Strings.start), findsOne);
+      expect(find.text(Strings.oldTestament), findsOne);
     });
   });
 
   group('danh sách', () {
-    testWidgets('hiện truyện theo giao ước, ẩn mục trống', (tester) async {
+    testWidgets('hiện tên phần và các truyện', (tester) async {
       await open(tester, SampleContent().bundle());
       expect(find.text(Strings.oldTestament), findsOneWidget);
       expect(find.text('Bụi gai bốc cháy'), findsOneWidget);
@@ -146,10 +167,14 @@ void main() {
       expect(find.text(Strings.finished), findsOne);
     });
 
-    testWidgets('chưa có truyện', (tester) async {
-      final content = SampleContent()..catalog['stories'] = <Json>[];
-      await open(tester, content.bundle());
+    testWidgets('phần chưa có truyện vẫn quay về được', (tester) async {
+      await openHome(tester, SampleContent().bundle());
+      await tester.tap(find.text(Strings.newTestament));
+      await settle(tester);
       expect(find.text(Strings.noStories), findsOneWidget);
+      await tapButton(tester, PixelIcon.back);
+      await settle(tester);
+      expect(find.text(Strings.appName), findsOne);
     });
 
     testWidgets('dữ liệu hỏng thì báo lỗi, không im lặng', (tester) async {

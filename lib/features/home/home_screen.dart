@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import 'package:biblepixel/data/story_repository.dart';
+import 'package:biblepixel/models/catalog.dart';
 import 'package:biblepixel/models/scene.dart';
 import 'package:biblepixel/models/sprite.dart';
 import 'package:biblepixel/pixel/future_view.dart';
@@ -11,12 +12,13 @@ import 'package:biblepixel/strings.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Trang chủ: tên app trên một tranh toàn màn hình và nút vào danh sách truyện.
+/// Trang chủ: tên app trên một tranh toàn màn hình và hai nút vào
+/// danh sách truyện Cựu Ước, Tân Ước.
 class HomeScreen extends StatefulWidget {
   const HomeScreen({
     required this.repository,
     required this.images,
-    required this.onStart,
+    required this.onOpenTestament,
     super.key,
   });
 
@@ -24,7 +26,7 @@ class HomeScreen extends StatefulWidget {
 
   /// Trang chủ giữ và giải phóng bộ ảnh này.
   final SpriteCache images;
-  final VoidCallback onStart;
+  final ValueChanged<Testament> onOpenTestament;
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -86,10 +88,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           ),
                         ),
                         const Spacer(),
-                        PixelTextButton(
-                          label: Strings.start,
-                          onPressed: widget.onStart,
-                        ),
+                        _buttons(),
                         SizedBox(height: constraints.maxHeight * 0.02),
                       ],
                     ),
@@ -102,6 +101,28 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
     );
   }
+
+  Widget _buttons() => Row(
+    children: [
+      Expanded(
+        child: PixelTextButton(
+          label: Strings.oldTestament,
+          color: PixelColors.orange,
+          textColor: PixelColors.ink,
+          onPressed: () => widget.onOpenTestament(Testament.oldTestament),
+        ),
+      ),
+      const SizedBox(width: 12),
+      Expanded(
+        child: PixelTextButton(
+          label: Strings.newTestament,
+          color: PixelColors.blue,
+          textColor: PixelColors.text,
+          onPressed: () => widget.onOpenTestament(Testament.newTestament),
+        ),
+      ),
+    ],
+  );
 }
 
 class _Title extends StatelessWidget {

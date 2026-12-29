@@ -2,14 +2,12 @@
 abstract final class Strings {
   static const appName = 'Bible Pixel';
   static const tagline = 'Truyện Kinh Thánh cho thiếu nhi';
-  static const start = 'Đọc truyện';
   static const homeLoadFailed = 'Không mở được tranh trang chủ.';
 
-  static const chooseStory = 'Chọn truyện';
   static const backToHome = 'Về trang chủ';
   static const oldTestament = 'Cựu Ước';
   static const newTestament = 'Tân Ước';
-  static const noStories = 'Chưa có truyện nào.';
+  static const noStories = 'Sắp có truyện mới. Em quay lại sau nhé!';
   static const loadFailed = 'Không mở được danh sách truyện.';
   static const finished = 'Đã đọc';
 
