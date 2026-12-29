@@ -19,6 +19,14 @@ void main() {
       'trùng id',
     ),
     'tên truyện không khớp': ((c) => c.story['title'] = 'Khác', 'khác tên'),
+    'nguồn không khớp': (
+      (c) => c.story['reference'] = 'Xuất Hành 4',
+      'khác nguồn',
+    ),
+    'số trang không khớp': (
+      (c) => (c.catalog['stories']! as List<Json>).first['pageCount'] = 6,
+      'catalog ghi 6 trang, truyện có 5',
+    ),
     'quá ít trang': ((c) => c.pages.removeLast(), 'có 4 trang'),
     'trang quá dài': (
       (c) => c.text(0)['body'] = List.filled(26, 'từ').join(' '),

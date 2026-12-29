@@ -1,9 +1,11 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "stories": [
     {
       "id": "burning_bush",
       "title": "Bụi gai bốc cháy",
+      "reference": "Xuất Hành 3,1-12",
+      "pageCount": 10,
       "testament": "old",
       "cover": "burning_bush"
     }

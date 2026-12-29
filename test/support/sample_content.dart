@@ -8,11 +8,13 @@ typedef Json = Map<String, Object?>;
 /// Test sửa từng phần để tạo lỗi.
 class SampleContent {
   final Json catalog = {
-    'schemaVersion': 1,
+    'schemaVersion': 2,
     'stories': <Json>[
       {
         'id': 'burning_bush',
         'title': 'Bụi gai bốc cháy',
+        'reference': 'Xuất Hành 3,1-12',
+        'pageCount': 5,
         'testament': 'old',
         'cover': 'burning_bush',
       },
@@ -20,14 +22,14 @@ class SampleContent {
   };
 
   final Json characters = {
-    'schemaVersion': 1,
+    'schemaVersion': 2,
     'characters': {
       'moses': {'name': 'Mô-sê', 'avatar': 'moses'},
     },
   };
 
   final Json sprites = {
-    'schemaVersion': 1,
+    'schemaVersion': 2,
     'sprites': {
       'moses': {
         'image': 'characters/moses.png',
@@ -72,7 +74,7 @@ class SampleContent {
   ];
 
   late final Json story = {
-    'schemaVersion': 1,
+    'schemaVersion': 2,
     'id': 'burning_bush',
     'title': 'Bụi gai bốc cháy',
     'reference': 'Xuất Hành 3,1-12',

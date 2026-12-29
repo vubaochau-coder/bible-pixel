@@ -28,8 +28,7 @@ class BiblePixelApp extends StatelessWidget {
           fontFamily: 'BeVietnamPro',
           colorScheme: ColorScheme.fromSeed(
             seedColor: PixelColors.orange,
-            brightness: Brightness.dark,
-            surface: PixelColors.navy,
+            surface: PixelColors.sky,
           ),
         ),
         home: Builder(

@@ -22,7 +22,10 @@ void main() {
 
   test('đọc danh sách truyện', () async {
     final catalog = await repository().loadCatalog();
-    expect(catalog.of(Testament.oldTestament).single.title, 'Bụi gai bốc cháy');
+    final story = catalog.of(Testament.oldTestament).single;
+    expect(story.title, 'Bụi gai bốc cháy');
+    expect(story.reference, 'Xuất Hành 3,1-12');
+    expect(story.pageCount, 5);
     expect(catalog.of(Testament.newTestament), isEmpty);
   });
 
@@ -92,7 +95,7 @@ void main() {
     });
 
     test('schemaVersion khác', () {
-      content.catalog['schemaVersion'] = 2;
+      content.catalog['schemaVersion'] = 1;
       expect(
         repository().loadCatalog(),
         failsAt('assets/catalog.json', 'schemaVersion'),

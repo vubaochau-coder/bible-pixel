@@ -5,12 +5,16 @@ import 'package:flutter/widgets.dart';
 abstract final class PixelColors {
   static const ink = Color(0xFF1A1024);
   static const navy = Color(0xFF18213F);
+  static const sky = Color(0xFF5189B0);
+  static const paper = Color(0xFFFBF1DC);
+  static const track = Color(0xFFE6D9BE);
+  static const green = Color(0xFF2E7D4F);
   static const gold = Color(0xFFC98A3C);
   static const goldLight = Color(0xFFF0C26A);
   static const text = Color(0xFFFBF1DC);
   static const light = Color(0xFFFFF1C9);
   static const lightText = Color(0xFF4A2A12);
-  static const divineHeading = Color(0xFF9A4A12);
+  static const brown = Color(0xFF9A4A12);
   static const orange = Color(0xFFE0963A);
   static const blue = Color(0xFF2F4A78);
 }
