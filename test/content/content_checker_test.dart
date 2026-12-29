@@ -52,7 +52,7 @@ void main() {
       'không tìm thấy ảnh covers/burning_bush.png',
     ),
     'avatar sai cỡ': (
-      (c) => c.images['assets/art/avatars/moses.png'] = pngHeader(64, 64),
+      (c) => c.images['assets/art/avatars/moses.png'] = png(64, 64),
       'phải là 48×48',
     ),
     'dùng sprite nhỏ làm toàn cảnh': (

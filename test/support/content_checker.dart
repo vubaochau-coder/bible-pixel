@@ -50,7 +50,7 @@ class _Checker {
       final id = summary.id;
       _checkId('truyện', id);
       if (!seen.add(id)) errors.add('catalog: trùng id "$id"');
-      await _imageSize('truyện $id', 'covers/${summary.cover}.png');
+      await _checkImage('truyện $id', 'covers/${summary.cover}.png', 48, 48);
 
       final story = await repository.loadStory(id);
       if (story.title != summary.title) {

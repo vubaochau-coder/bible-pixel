@@ -1,6 +1,6 @@
 # Kim chỉ nam dự án
 
-**Phiên bản:** 1.1.0 · **Ngày:** 2026-12-28 · **Trạng thái:** đã duyệt
+**Phiên bản:** 1.4.0 · **Ngày:** 2026-12-29 · **Trạng thái:** đã duyệt
 
 File này là nguồn quyết định duy nhất của dự án. Code và tài liệu khác mâu thuẫn với nó thì file này đúng, hoặc phải sửa file này trước.
 
@@ -49,6 +49,7 @@ Sách truyện Kinh Thánh bằng pixel art trên điện thoại: chọn một 
 | Khung hình nhân vật | 24 × 24 | Điểm neo: giữa hai bàn chân |
 | Khung hình con vật, đồ vật | Bội số của 8 | Điểm neo: giữa cạnh dưới |
 | Avatar | 48 × 48 | 1 khung hình, không cử động |
+| Bìa truyện | 48 × 48 | Hiện trong danh sách |
 
 - Phóng theo **số nguyên**, `FilterQuality.none`. Bề ngang dư thì cắt đều hai bên, vì vậy mới có vùng an toàn.
 - Cử động: 2–8 khung hình, 6 khung hình/giây, lặp liền mạch.
@@ -116,7 +117,7 @@ lib/
   strings.dart            mọi chữ trên giao diện
   models/                 story, scene, page_text, sprite, character
   data/                   json_node, story_repository, progress_store
-  pixel/                  pixel_scale, sprite_cache, scene_view, pixel_panel, pixel_button
+  pixel/                  pixel_scale, sprite_cache, scene_view, pixel_widgets, future_view
   features/library/       danh sách truyện
   features/reader/        màn đọc
 assets/
@@ -178,12 +179,13 @@ Dùng `sealed` để khi thêm một loại mới, trình biên dịch chỉ ra 
 | `SpriteCache` | Nạp, giữ và giải phóng `ui.Image` |
 | `SceneView` | Widget nhận một `Scene`, giữ **một** `Ticker` duy nhất cho cả cảnh |
 | `ScenePainter` | Vẽ nền, rồi các actor theo thứ tự `y` tăng dần |
-| `PixelPanel`, `PixelButton` | Khung vàng và nút bấm |
+| `PixelPanel`, `PixelButton`, `PixelColors` | Khung vàng, nút bấm, bảng màu |
+| `FutureView` | Chờ nạp dữ liệu; lỗi được báo lên `FlutterError`, người đọc thấy một câu ngắn |
 
 ### features/
 | Class | Vai trò |
 |---|---|
-| `LibraryScreen` | Danh sách truyện chia Cựu Ước / Tân Ước |
+| `LibraryScreen` | Danh sách truyện chia Cựu Ước / Tân Ước. Mở truyện qua callback `onOpenStory`; `app.dart` nối với màn đọc |
 | `ReaderScreen` | `SceneView` ở trên, `PageTextBox` ở dưới |
 | `ReaderController` | Trang hiện tại, tới, lui, báo đọc xong. Không chứa widget |
 | `PageTextBox` | `switch` theo `PageText` để chọn kiểu khung |
@@ -328,3 +330,8 @@ Ba file dùng chung:
 | D-12 | 1.1.0 | 2026-12-28 | Dùng package `material_ui` | Mẫu `flutter create` của 3.50 dùng package này thay cho Material trong SDK | Claude, khi dựng khung |
 | D-13 | 1.1.0 | 2026-12-28 | Bỏ `sprite` khỏi `Character` | `Actor` đã chỉ định sprite; giữ cả hai sẽ có hai nguồn cho một thông tin | Claude, khi dựng khung |
 | D-14 | 1.1.0 | 2026-12-28 | Chốt định dạng `catalog.json`, `characters.json`, `sprites.json`; trường lạ là lỗi | Kim chỉ nam trước đó chỉ mô tả file truyện | Claude, khi dựng khung |
+| D-15 | 1.2.0 | 2026-12-29 | Bìa truyện 48 × 48 | Cùng cỡ avatar, đủ rõ trong danh sách | Claude, khi làm màn đọc |
+| D-16 | 1.2.0 | 2026-12-29 | Qua trang bằng nút hoặc vuốt ngang, không phải chạm vào hình | Trẻ hay chạm vào nhân vật, dễ qua trang ngoài ý muốn | Claude, khi làm màn đọc |
+| D-17 | 1.2.0 | 2026-12-29 | Mở truyện thì về trang đang đọc dở; đọc xong thì lần sau bắt đầu lại từ đầu | Tiện đọc tiếp, và đọc lại được | Claude, khi làm màn đọc |
+| D-18 | 1.3.0 | 2026-12-29 | "Bụi gai bốc cháy" trang 2 không nhắc thiên sứ của Chúa (Xh 3,2) | Giữ câu ngắn cho trẻ; tranh cũng không vẽ thiên sứ | Chủ dự án |
+| D-19 | 1.4.0 | 2026-12-29 | Ngoại lệ một lần cho mục 9: gộp PR #1 và PR #2 (kèm PR ghi dòng này) khi CI chưa xanh | GitHub Actions không khởi động vì vấn đề thanh toán, không phải lỗi code; format, analyze và test đã chạy lại ngoài CI và đều qua. Các PR sau vẫn cần CI xanh | Chủ dự án |

@@ -1,1 +1,11 @@
-{ "schemaVersion": 1, "stories": [] }
+{
+  "schemaVersion": 1,
+  "stories": [
+    {
+      "id": "burning_bush",
+      "title": "Bụi gai bốc cháy",
+      "testament": "old",
+      "cover": "burning_bush"
+    }
+  ]
+}

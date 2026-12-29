@@ -1,1 +1,9 @@
-{ "schemaVersion": 1, "characters": {} }
+{
+  "schemaVersion": 1,
+  "characters": {
+    "moses": {
+      "name": "Mô-sê",
+      "avatar": "moses"
+    }
+  }
+}

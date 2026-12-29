@@ -1,0 +1,314 @@
+{
+  "schemaVersion": 1,
+  "id": "burning_bush",
+  "title": "Bụi gai bốc cháy",
+  "reference": "Xuất Hành 3,1-12",
+  "pages": [
+    {
+      "verse": "Xh 3,1",
+      "scene": {
+        "type": "chibi",
+        "background": "desert_cliff",
+        "actors": [
+          {
+            "sprite": "moses",
+            "clip": "idle",
+            "x": 44,
+            "y": 70
+          },
+          {
+            "sprite": "sheep",
+            "clip": "graze",
+            "x": 14,
+            "y": 66
+          },
+          {
+            "sprite": "sheep",
+            "clip": "graze",
+            "x": 19,
+            "y": 82
+          },
+          {
+            "sprite": "sheep",
+            "clip": "graze",
+            "x": 62,
+            "y": 102,
+            "flip": true
+          }
+        ]
+      },
+      "text": {
+        "type": "narration",
+        "title": "Bụi gai bốc cháy",
+        "body": "Mô-sê đi chăn chiên cho bố vợ. Một hôm, ông dẫn đàn chiên đến núi Khô-rếp, ngọn núi của Thiên Chúa."
+      }
+    },
+    {
+      "verse": "Xh 3,2",
+      "scene": {
+        "type": "chibi",
+        "background": "desert_cliff",
+        "actors": [
+          {
+            "sprite": "burning_bush",
+            "clip": "burn",
+            "x": 62,
+            "y": 72
+          },
+          {
+            "sprite": "moses",
+            "clip": "idle",
+            "x": 30,
+            "y": 72
+          },
+          {
+            "sprite": "sheep",
+            "clip": "graze",
+            "x": 19,
+            "y": 82
+          },
+          {
+            "sprite": "sheep",
+            "clip": "graze",
+            "x": 62,
+            "y": 102,
+            "flip": true
+          }
+        ]
+      },
+      "text": {
+        "type": "narration",
+        "body": "Bỗng ông thấy một bụi gai bốc cháy. Lửa cháy rất to, nhưng bụi gai không hề bị thiêu rụi!"
+      }
+    },
+    {
+      "verse": "Xh 3,3",
+      "scene": {
+        "type": "chibi",
+        "background": "desert_cliff",
+        "actors": [
+          {
+            "sprite": "burning_bush",
+            "clip": "burn",
+            "x": 62,
+            "y": 72
+          },
+          {
+            "sprite": "moses",
+            "clip": "point",
+            "x": 30,
+            "y": 72
+          },
+          {
+            "sprite": "sheep",
+            "clip": "graze",
+            "x": 19,
+            "y": 82
+          },
+          {
+            "sprite": "sheep",
+            "clip": "graze",
+            "x": 62,
+            "y": 102,
+            "flip": true
+          }
+        ]
+      },
+      "text": {
+        "type": "dialogue",
+        "character": "moses",
+        "body": "Lạ quá! Mình phải lại gần xem, vì sao bụi gai không cháy hết?"
+      }
+    },
+    {
+      "verse": "Xh 3,4",
+      "scene": {
+        "type": "chibi",
+        "background": "desert_cliff",
+        "actors": [
+          {
+            "sprite": "burning_bush",
+            "clip": "burn",
+            "x": 62,
+            "y": 72
+          },
+          {
+            "sprite": "moses",
+            "clip": "idle",
+            "x": 33,
+            "y": 76
+          },
+          {
+            "sprite": "sheep",
+            "clip": "graze",
+            "x": 19,
+            "y": 82
+          },
+          {
+            "sprite": "sheep",
+            "clip": "graze",
+            "x": 62,
+            "y": 102,
+            "flip": true
+          }
+        ]
+      },
+      "text": {
+        "type": "divine",
+        "body": "Mô-sê! Mô-sê!"
+      }
+    },
+    {
+      "verse": "Xh 3,4",
+      "scene": {
+        "type": "chibi",
+        "background": "desert_cliff",
+        "actors": [
+          {
+            "sprite": "burning_bush",
+            "clip": "burn",
+            "x": 62,
+            "y": 72
+          },
+          {
+            "sprite": "moses",
+            "clip": "point",
+            "x": 33,
+            "y": 76
+          },
+          {
+            "sprite": "sheep",
+            "clip": "graze",
+            "x": 19,
+            "y": 82
+          },
+          {
+            "sprite": "sheep",
+            "clip": "graze",
+            "x": 62,
+            "y": 102,
+            "flip": true
+          }
+        ]
+      },
+      "text": {
+        "type": "dialogue",
+        "character": "moses",
+        "body": "Dạ, con đây!"
+      }
+    },
+    {
+      "verse": "Xh 3,5",
+      "scene": {
+        "type": "panorama",
+        "sprite": "burning_bush_night",
+        "clip": "loop"
+      },
+      "text": {
+        "type": "divine",
+        "body": "Đừng lại gần! Con hãy cởi dép ra, vì nơi con đang đứng là đất thánh."
+      }
+    },
+    {
+      "verse": "Xh 3,6",
+      "scene": {
+        "type": "chibi",
+        "background": "desert_cliff",
+        "actors": [
+          {
+            "sprite": "burning_bush",
+            "clip": "burn",
+            "x": 62,
+            "y": 72
+          },
+          {
+            "sprite": "moses",
+            "clip": "cover_face",
+            "x": 33,
+            "y": 76
+          },
+          {
+            "sprite": "sheep",
+            "clip": "graze",
+            "x": 19,
+            "y": 82
+          },
+          {
+            "sprite": "sheep",
+            "clip": "graze",
+            "x": 62,
+            "y": 102,
+            "flip": true
+          }
+        ]
+      },
+      "text": {
+        "type": "narration",
+        "body": "Đó là Thiên Chúa của tổ tiên ông: Áp-ra-ham, I-xa-ác và Gia-cóp. Mô-sê che mặt, vì sợ nhìn thấy Thiên Chúa."
+      }
+    },
+    {
+      "verse": "Xh 3,7-10",
+      "scene": {
+        "type": "panorama",
+        "sprite": "burning_bush_night",
+        "clip": "loop"
+      },
+      "text": {
+        "type": "divine",
+        "body": "Ta đã thấy dân Ta phải khổ cực ở Ai Cập. Con hãy đi, đưa dân Ta ra khỏi đó."
+      }
+    },
+    {
+      "verse": "Xh 3,11",
+      "scene": {
+        "type": "chibi",
+        "background": "desert_cliff",
+        "actors": [
+          {
+            "sprite": "burning_bush",
+            "clip": "burn",
+            "x": 62,
+            "y": 72
+          },
+          {
+            "sprite": "moses",
+            "clip": "idle",
+            "x": 33,
+            "y": 76
+          },
+          {
+            "sprite": "sheep",
+            "clip": "graze",
+            "x": 19,
+            "y": 82
+          },
+          {
+            "sprite": "sheep",
+            "clip": "graze",
+            "x": 62,
+            "y": 102,
+            "flip": true
+          }
+        ]
+      },
+      "text": {
+        "type": "dialogue",
+        "character": "moses",
+        "body": "Con là ai mà dám làm việc lớn như thế ạ?"
+      }
+    },
+    {
+      "verse": "Xh 3,12",
+      "scene": {
+        "type": "panorama",
+        "sprite": "burning_bush_night",
+        "clip": "loop"
+      },
+      "text": {
+        "type": "divine",
+        "body": "Ta sẽ ở với con."
+      }
+    }
+  ]
+}
