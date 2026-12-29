@@ -1,6 +1,6 @@
 # Kim chỉ nam dự án
 
-**Phiên bản:** 1.12.0 · **Ngày:** 2026-12-29 · **Trạng thái:** đã duyệt
+**Phiên bản:** 1.13.0 · **Ngày:** 2026-12-29 · **Trạng thái:** đã duyệt
 
 File này là nguồn quyết định duy nhất của dự án. Code và tài liệu khác mâu thuẫn với nó thì file này đúng, hoặc phải sửa file này trước.
 
@@ -54,6 +54,7 @@ Sách truyện Kinh Thánh bằng pixel art trên điện thoại: từ trang ch
 | Avatar | 48 × 48 | 1 khung hình, không cử động |
 | Bìa truyện | 48 × 48 | Hiện trong danh sách, phóng gần 96 dp nhất theo số nguyên |
 | Tranh trang chủ | 90 × 200 | Cỡ pixel như cảnh chibi. Vùng an toàn 78 × 140 ở giữa |
+| Huy hiệu trên nút | 24 × 24 | 1 khung hình, viền vàng tròn |
 | Icon app | 54 × 54 | Ứng với 108 dp của icon thích ứng. Hình chính nằm trong hình tròn 33 ô ở giữa |
 
 - Phóng theo **số nguyên**, `FilterQuality.none`. Bề ngang dư thì cắt đều hai bên, vì vậy mới có vùng an toàn.
@@ -186,7 +187,7 @@ Dùng `sealed` để khi thêm một loại mới, trình biên dịch chỉ ra 
 | `SpriteCache` | Nạp, giữ và giải phóng `ui.Image` |
 | `SceneView` | Widget nhận một `Scene`, giữ **một** `Ticker` duy nhất cho cả cảnh |
 | `ScenePainter` | Vẽ nền, rồi các actor theo thứ tự `y` tăng dần |
-| `PixelPanel`, `PixelButton`, `PixelTextButton`, `PixelColors` | Khung vàng, nút bấm, bảng màu |
+| `PixelPanel`, `PixelButton`, `PixelBannerButton`, `PixelImage`, `PixelColors` | Khung vàng, nút bấm, bảng màu |
 | `FutureView` | Chờ nạp dữ liệu; lỗi được báo lên `FlutterError`, người đọc thấy một câu ngắn |
 
 ### features/
@@ -359,3 +360,4 @@ Ba file dùng chung:
 | D-27 | 1.10.0 | 2026-12-29 | Nền app đổi từ xanh đậm sang xanh biển vừa, thẻ truyện màu giấy; dấu "Đã đọc" dùng nét mịn. Khung chữ màn đọc giữ màu tối | Sáng và thân thiện hơn với trẻ; đã thử xanh trời nhạt nhưng quá sáng. Khung chữ tối giúp lời Thiên Chúa (khung sáng, D-21) vẫn nổi bật | Chủ dự án (chọn màu trong ba phương án) |
 | D-28 | 1.11.0 | 2026-12-29 | Mở app thấy trang chủ trước, bấm "Đọc truyện" mới vào danh sách. Icon app và trang chủ dùng chung hình quyển sách mở với thập giá vàng | Mở app gặp ngay danh sách thì thiếu một trang chủ đúng nghĩa; icon cũ là icon mặc định của Flutter | Chủ dự án (yêu cầu), Claude (thiết kế, cách làm) |
 | D-29 | 1.12.0 | 2026-12-29 | Trang chủ có hai nút Cựu Ước và Tân Ước, mỗi nút mở danh sách của phần đó. Thay cho nút "Đọc truyện" ở D-28 | Vào thẳng phần muốn đọc | Chủ dự án (yêu cầu), Claude (cách làm) |
+| D-30 | 1.13.0 | 2026-12-29 | Hai nút trang chủ có khung vàng, họa tiết nền và huy hiệu: Cựu Ước đỏ với hai bia đá, Tân Ước xanh với thập giá | Nút trơn chưa cùng độ trang trí với tranh trang chủ | Chủ dự án (yêu cầu), Claude (thiết kế) |

@@ -158,8 +158,46 @@ def home(t):
     man[(man[..., :3] == hx('b08a50')[0]).all(axis=2)] = (*hx('5f9c45')[0], 255)  # bóng trên cỏ
     paste(a, man, 2, 125)
     paste(a, sheep(t >= 4), 68, 133)
-    paste(a, sheep(t < 4)[:, ::-1], 53, 139)
+    paste(a, sheep(t < 4)[:, ::-1], 31, 137)
     return np.concatenate([a, np.full((HH, HW, 1), 255, np.uint8)], axis=2)
+
+
+# ---------- Huy hiệu trên hai nút ----------
+def badge(inside):
+    """Huy hiệu tròn viền vàng 24×24."""
+    a = np.zeros((24, 24, 4), np.uint8)
+    for r, colour in ((11.9, INK), (10.9, 'c98a3c'), (8.7, INK), (7.7, inside)):
+        disc(a, 11.5, 11.5, r, r, colour)
+    y, x = np.mgrid[0:24, 0:24]
+    r = np.hypot(x - 11.5, y - 11.5)
+    rim = (r <= 10.9) & (r > 8.7)
+    a[rim & (x + y < 20)] = (*hx('ffe48a')[0], 255)
+    a[rim & (x + y > 27)] = (*hx('9a6428')[0], 255)
+    return a
+
+
+def old_testament():
+    """Hai bia đá Mười Điều Răn."""
+    a = badge('9c3a34')
+    for x0 in (6, 13):
+        for y in range(7, 17):
+            for x in range(x0, x0 + 5):
+                if y == 7 and x in (x0, x0 + 4):
+                    continue
+                put(a, x, y, 'fff6dc' if x == x0 or y == 7 else 'c9bba0' if x == x0 + 4 or y == 16 else 'e8dcc2')
+        for y in (9, 11, 13):
+            for x in range(x0 + 1, x0 + 4 - (y == 13)):
+                put(a, x, y, '7a6652')
+    return a
+
+
+def new_testament():
+    """Thập giá trong ánh sáng."""
+    a = badge('5f9cc4')
+    disc(a, 11.5, 10.5, 5.3, 5.3, '98c9e2')
+    disc(a, 11.5, 10.5, 3.6, 3.6, 'fff0b8')
+    cross(a, 12, 6, 11, 2, 4)
+    return a
 
 
 # ---------- Icon ----------
@@ -224,4 +262,6 @@ if __name__ == '__main__':
     os.makedirs('assets/art/home', exist_ok=True)
     Image.fromarray(np.concatenate([home(t) for t in range(8)], axis=1)[..., :3]).save(
         'assets/art/home/home.png', optimize=True)
+    for name, art in (('old_testament', old_testament()), ('new_testament', new_testament())):
+        Image.fromarray(art).save(f'assets/art/home/{name}.png', optimize=True)
     icons()

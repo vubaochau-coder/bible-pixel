@@ -95,6 +95,8 @@ class SampleContent {
     'assets/art/characters/moses.png': png(48, 24),
     'assets/art/covers/burning_bush.png': png(48, 48),
     'assets/art/home/home.png': png(180, 200),
+    'assets/art/home/new_testament.png': png(24, 24),
+    'assets/art/home/old_testament.png': png(24, 24),
     'assets/art/panoramas/bush_night.png': png(360, 240),
   };
 

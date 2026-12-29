@@ -105,19 +105,19 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget _buttons() => Row(
     children: [
       Expanded(
-        child: PixelTextButton(
+        child: PixelBannerButton(
           label: Strings.oldTestament,
-          color: PixelColors.orange,
-          textColor: PixelColors.ink,
+          badge: 'home/old_testament.png',
+          color: PixelColors.red,
           onPressed: () => widget.onOpenTestament(Testament.oldTestament),
         ),
       ),
       const SizedBox(width: 12),
       Expanded(
-        child: PixelTextButton(
+        child: PixelBannerButton(
           label: Strings.newTestament,
+          badge: 'home/new_testament.png',
           color: PixelColors.blue,
-          textColor: PixelColors.text,
           onPressed: () => widget.onOpenTestament(Testament.newTestament),
         ),
       ),

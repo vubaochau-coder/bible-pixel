@@ -42,7 +42,11 @@ class StoryCard extends StatelessWidget {
             color: PixelColors.paper,
             child: Row(
               children: [
-                _Cover(story.cover),
+                PixelImage(
+                  'covers/${story.cover}.png',
+                  artSize: 48,
+                  targetSize: 96,
+                ),
                 const SizedBox(width: 14),
                 Expanded(
                   child: Column(
@@ -104,29 +108,4 @@ class StoryCard extends StatelessWidget {
       ],
     ),
   ];
-}
-
-class _Cover extends StatelessWidget {
-  const _Cover(this.name);
-
-  static const _artSize = 48;
-  static const _targetSize = 96;
-
-  final String name;
-
-  @override
-  Widget build(BuildContext context) {
-    // Phóng theo số nguyên pixel của màn hình để mọi ô to bằng nhau.
-    final ratio = MediaQuery.devicePixelRatioOf(context);
-    final factor = max(1, (_targetSize * ratio / _artSize).round());
-    final size = _artSize * factor / ratio;
-    return Image.asset(
-      'assets/art/covers/$name.png',
-      width: size,
-      height: size,
-      fit: BoxFit.fill,
-      filterQuality: FilterQuality.none,
-      excludeFromSemantics: true,
-    );
-  }
 }
