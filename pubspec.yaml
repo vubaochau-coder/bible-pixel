@@ -30,6 +30,7 @@ flutter:
     - assets/art/backgrounds/
     - assets/art/characters/
     - assets/art/covers/
+    - assets/art/home/
     - assets/art/panoramas/
     - assets/art/props/
   fonts:

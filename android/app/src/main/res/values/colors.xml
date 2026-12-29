@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- PixelColors.sky: nền app và phần trời trên cùng của trang chủ. -->
+    <color name="sky">#5189B0</color>
+</resources>

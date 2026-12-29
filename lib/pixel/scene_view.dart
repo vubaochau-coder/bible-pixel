@@ -124,7 +124,10 @@ class ScenePainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final (artWidth, artHeight) = switch (scene) {
       ChibiScene() => (ChibiScene.width, ChibiScene.height),
-      PanoramaScene() => (PanoramaScene.width, PanoramaScene.height),
+      PanoramaScene(:final sprite) => (
+        sprites[sprite]!.frameWidth,
+        sprites[sprite]!.frameHeight,
+      ),
     };
     final scale = PixelScale.cover(
       artWidth: artWidth,
