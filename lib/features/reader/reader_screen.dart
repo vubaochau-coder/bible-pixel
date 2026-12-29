@@ -12,6 +12,7 @@ import 'package:biblepixel/pixel/pixel_widgets.dart';
 import 'package:biblepixel/pixel/scene_view.dart';
 import 'package:biblepixel/pixel/sprite_cache.dart';
 import 'package:biblepixel/strings.dart';
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Màn đọc một truyện. Tự đóng khi đọc xong.
@@ -82,14 +83,16 @@ class _ReaderScreenState extends State<ReaderScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: PixelColors.ink,
-      body: FutureView(
-        load: _load,
-        errorText: Strings.storyLoadFailed,
-        builder: (context, content) => ListenableBuilder(
-          listenable: content.controller,
-          builder: (context, _) => _reader(context, content),
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.light,
+      child: Scaffold(
+        body: FutureView(
+          load: _load,
+          errorText: Strings.storyLoadFailed,
+          builder: (context, content) => ListenableBuilder(
+            listenable: content.controller,
+            builder: (context, _) => _reader(context, content),
+          ),
         ),
       ),
     );

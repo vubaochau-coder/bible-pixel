@@ -3,7 +3,7 @@ import 'dart:math';
 import 'package:biblepixel/models/catalog.dart';
 import 'package:biblepixel/pixel/pixel_widgets.dart';
 import 'package:biblepixel/strings.dart';
-import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Thẻ của một truyện trong danh sách. Chạm chỗ nào cũng mở truyện.
 class StoryCard extends StatelessWidget {
@@ -15,7 +15,13 @@ class StoryCard extends StatelessWidget {
     super.key,
   });
 
-  static const _small = TextStyle(color: PixelColors.goldLight, fontSize: 14);
+  static const _small = TextStyle(color: PixelColors.brown, fontSize: 14);
+
+  static const _finishedStyle = TextStyle(
+    color: PixelColors.green,
+    fontSize: 14,
+    fontWeight: FontWeight.bold,
+  );
 
   final StorySummary story;
 
@@ -33,6 +39,7 @@ class StoryCard extends StatelessWidget {
           behavior: HitTestBehavior.opaque,
           onTap: onTap,
           child: PixelPanel(
+            color: PixelColors.paper,
             child: Row(
               children: [
                 _Cover(story.cover),
@@ -44,7 +51,7 @@ class StoryCard extends StatelessWidget {
                       Text(
                         story.title,
                         style: const TextStyle(
-                          color: PixelColors.text,
+                          color: PixelColors.lightText,
                           fontSize: 20,
                           height: 1.25,
                           fontWeight: FontWeight.bold,
@@ -72,7 +79,7 @@ class StoryCard extends StatelessWidget {
       const SizedBox(height: 8),
       Container(
         height: 8,
-        color: PixelColors.ink,
+        color: PixelColors.track,
         alignment: Alignment.centerLeft,
         child: FractionallySizedBox(
           widthFactor: current / story.pageCount,
@@ -82,7 +89,7 @@ class StoryCard extends StatelessWidget {
       const SizedBox(height: 4),
       Text(
         Strings.pageOf(current, story.pageCount),
-        style: _small.copyWith(color: PixelColors.text),
+        style: _small.copyWith(color: PixelColors.lightText),
       ),
     ];
   }
@@ -91,9 +98,9 @@ class StoryCard extends StatelessWidget {
     SizedBox(height: 6),
     Row(
       children: [
-        PixelIconView(PixelIcon.done, color: PixelColors.goldLight),
+        Icon(Icons.check_circle_rounded, color: PixelColors.green, size: 24),
         SizedBox(width: 8),
-        Flexible(child: Text(Strings.finished, style: _small)),
+        Flexible(child: Text(Strings.finished, style: _finishedStyle)),
       ],
     ),
   ];

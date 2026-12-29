@@ -76,9 +76,7 @@ class PageTextBox extends StatelessWidget {
                     children: [
                       Text(
                         Strings.divineSpeaker,
-                        style: _heading.copyWith(
-                          color: PixelColors.divineHeading,
-                        ),
+                        style: _heading.copyWith(color: PixelColors.brown),
                       ),
                       const SizedBox(height: 8),
                       _text(

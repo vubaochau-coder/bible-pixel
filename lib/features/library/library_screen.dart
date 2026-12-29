@@ -7,6 +7,7 @@ import 'package:biblepixel/models/catalog.dart';
 import 'package:biblepixel/pixel/future_view.dart';
 import 'package:biblepixel/pixel/pixel_widgets.dart';
 import 'package:biblepixel/strings.dart';
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Danh sách truyện.
@@ -36,20 +37,22 @@ class _LibraryScreenState extends State<LibraryScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: PixelColors.ink,
-      body: FutureView(
-        load: widget.repository.loadCatalog,
-        errorText: Strings.loadFailed,
-        builder: (context, catalog) {
-          if (catalog.stories.isEmpty) {
-            return const Center(child: Text(Strings.noStories));
-          }
-          return LayoutBuilder(
-            builder: (context, constraints) =>
-                _list(context, constraints.biggest, catalog),
-          );
-        },
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.dark,
+      child: Scaffold(
+        body: FutureView(
+          load: widget.repository.loadCatalog,
+          errorText: Strings.loadFailed,
+          builder: (context, catalog) {
+            if (catalog.stories.isEmpty) {
+              return const Center(child: Text(Strings.noStories));
+            }
+            return LayoutBuilder(
+              builder: (context, constraints) =>
+                  _list(context, constraints.biggest, catalog),
+            );
+          },
+        ),
       ),
     );
   }
@@ -73,7 +76,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
             Strings.appName,
             textAlign: TextAlign.center,
             style: TextStyle(
-              color: PixelColors.goldLight,
+              color: PixelColors.brown,
               fontSize: 28,
               fontWeight: FontWeight.bold,
             ),
@@ -112,14 +115,14 @@ class _SectionHeading extends StatelessWidget {
     padding: const EdgeInsets.only(top: 16, bottom: 10),
     child: Row(
       children: [
-        Container(width: 8, height: 8, color: PixelColors.goldLight),
+        Container(width: 8, height: 8, color: PixelColors.brown),
         const SizedBox(width: 10),
         Semantics(
           header: true,
           child: Text(
             title,
             style: const TextStyle(
-              color: PixelColors.goldLight,
+              color: PixelColors.brown,
               fontSize: 18,
               fontWeight: FontWeight.bold,
             ),
