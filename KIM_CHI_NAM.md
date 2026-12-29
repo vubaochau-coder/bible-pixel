@@ -1,6 +1,6 @@
 # Kim chỉ nam dự án
 
-**Phiên bản:** 1.4.0 · **Ngày:** 2026-12-29 · **Trạng thái:** đã duyệt
+**Phiên bản:** 1.8.0 · **Ngày:** 2026-12-29 · **Trạng thái:** đã duyệt
 
 File này là nguồn quyết định duy nhất của dự án. Code và tài liệu khác mâu thuẫn với nó thì file này đúng, hoặc phải sửa file này trước.
 
@@ -285,6 +285,9 @@ Ba file dùng chung:
 - `main` luôn chạy được. Làm trên nhánh `feat/…`, `fix/…`, `story/…`, `docs/…`; gộp qua PR khi CI xanh.
 - Commit theo Conventional Commits: `feat:`, `fix:`, `story:`, `art:`, `docs:`, `test:`, `chore:`.
 - CI chạy `dart format --set-exit-if-changed`, `flutter analyze`, `flutter test` và build thử APK.
+- CI chạy cho PR vào `main` và cho `main`, chỉ khi có thay đổi ở code, tài nguyên, cấu hình build hoặc chính CI. PR chỉ sửa tài liệu không cần CI.
+- Sau khi gộp, `main` không kiểm lại bộ file mà CI của PR đã kiểm; khác bộ file, hoặc đổi thứ quyết định cache, thì chạy đầy đủ.
+- Repo là public: workflow chỉ có quyền đọc và không dùng `pull_request_target`.
 - Không commit keystore, `key.properties` hay mật khẩu.
 
 ## 10. Phát hành
@@ -335,3 +338,4 @@ Ba file dùng chung:
 | D-17 | 1.2.0 | 2026-12-29 | Mở truyện thì về trang đang đọc dở; đọc xong thì lần sau bắt đầu lại từ đầu | Tiện đọc tiếp, và đọc lại được | Claude, khi làm màn đọc |
 | D-18 | 1.3.0 | 2026-12-29 | "Bụi gai bốc cháy" trang 2 không nhắc thiên sứ của Chúa (Xh 3,2) | Giữ câu ngắn cho trẻ; tranh cũng không vẽ thiên sứ | Chủ dự án |
 | D-19 | 1.4.0 | 2026-12-29 | Ngoại lệ một lần cho mục 9: gộp PR #1 và PR #2 (kèm PR ghi dòng này) khi CI chưa xanh | GitHub Actions không khởi động vì vấn đề thanh toán, không phải lỗi code; format, analyze và test đã chạy lại ngoài CI và đều qua. Các PR sau vẫn cần CI xanh | Chủ dự án |
+| D-25 | 1.8.0 | 2026-12-29 | CI chạy theo PR, bỏ qua PR chỉ sửa tài liệu, không kiểm lại trên `main` bộ file đã qua, có cache Gradle | Có kết quả nhanh hơn, bớt lượt chạy trùng; theo cách làm của repo busloop | Chủ dự án (yêu cầu), Claude (cách làm) |
