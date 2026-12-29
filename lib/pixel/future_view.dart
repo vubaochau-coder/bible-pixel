@@ -7,12 +7,16 @@ class FutureView<T extends Object> extends StatefulWidget {
     required this.load,
     required this.errorText,
     required this.builder,
+    this.loading = const Center(child: CircularProgressIndicator()),
     super.key,
   });
 
   final Future<T> Function() load;
   final String errorText;
   final Widget Function(BuildContext context, T value) builder;
+
+  /// Hiện trong lúc chờ.
+  final Widget loading;
 
   @override
   State<FutureView<T>> createState() => _FutureViewState<T>();
@@ -39,9 +43,7 @@ class _FutureViewState<T extends Object> extends State<FutureView<T>> {
       builder: (context, snapshot) {
         if (snapshot.hasError) return Center(child: Text(widget.errorText));
         final value = snapshot.data;
-        if (value == null) {
-          return const Center(child: CircularProgressIndicator());
-        }
+        if (value == null) return widget.loading;
         return widget.builder(context, value);
       },
     );

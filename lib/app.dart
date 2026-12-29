@@ -1,5 +1,6 @@
 import 'package:biblepixel/data/progress_store.dart';
 import 'package:biblepixel/data/story_repository.dart';
+import 'package:biblepixel/features/home/home_screen.dart';
 import 'package:biblepixel/features/library/library_screen.dart';
 import 'package:biblepixel/features/reader/reader_screen.dart';
 import 'package:biblepixel/pixel/pixel_widgets.dart';
@@ -32,6 +33,19 @@ class BiblePixelApp extends StatelessWidget {
           ),
         ),
         home: Builder(
+          builder: (context) => HomeScreen(
+            repository: repository,
+            images: SpriteCache(bundle),
+            onStart: () => _openLibrary(context, repository),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Future<void> _openLibrary(BuildContext context, StoryRepository repository) =>
+      Navigator.of(context).push(
+        MaterialPageRoute<void>(
           builder: (context) => LibraryScreen(
             repository: repository,
             progress: progress,
@@ -47,7 +61,5 @@ class BiblePixelApp extends StatelessWidget {
             ),
           ),
         ),
-      ),
-    );
-  }
+      );
 }

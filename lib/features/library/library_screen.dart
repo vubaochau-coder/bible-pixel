@@ -65,22 +65,34 @@ class _LibraryScreenState extends State<LibraryScreen> {
     return ListView(
       padding: EdgeInsets.fromLTRB(
         side,
-        insets.top + 20,
+        insets.top + 12,
         side,
         insets.bottom + 12,
       ),
       children: [
-        Semantics(
-          header: true,
-          child: const Text(
-            Strings.appName,
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              color: PixelColors.text,
-              fontSize: 28,
-              fontWeight: FontWeight.bold,
+        Row(
+          children: [
+            PixelButton(
+              icon: PixelIcon.back,
+              label: Strings.backToHome,
+              onPressed: () => Navigator.of(context).pop(),
             ),
-          ),
+            Expanded(
+              child: Semantics(
+                header: true,
+                child: const Text(
+                  Strings.chooseStory,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    color: PixelColors.text,
+                    fontSize: 28,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(width: 48), // cân với nút, để chữ nằm giữa
+          ],
         ),
         ..._section(Strings.oldTestament, catalog.of(Testament.oldTestament)),
         ..._section(Strings.newTestament, catalog.of(Testament.newTestament)),

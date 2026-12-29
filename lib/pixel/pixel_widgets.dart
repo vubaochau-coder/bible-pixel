@@ -194,6 +194,79 @@ class PixelButton extends StatelessWidget {
   }
 }
 
+/// Nút to có chữ, cho việc chính của một màn hình.
+class PixelTextButton extends StatelessWidget {
+  const PixelTextButton({
+    required this.label,
+    required this.onPressed,
+    super.key,
+  });
+
+  final String label;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    return MergeSemantics(
+      child: Semantics(
+        button: true,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: onPressed,
+          child: CustomPaint(
+            painter: const _TextButtonPainter(PixelColors.orange),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 36, vertical: 14),
+              child: Text(
+                label,
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  color: PixelColors.ink,
+                  fontSize: 22,
+                  height: 1.3,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Mặt nút: viền đen, cạnh trên sáng, cạnh dưới tối.
+void _paintButtonFace(Canvas canvas, Size size, Color color) {
+  final paint = Paint()..isAntiAlias = false;
+  void fill(Rect rect, Color color) =>
+      canvas.drawRect(rect, paint..color = color);
+
+  final face = (Offset.zero & size).deflate(3);
+  fill(Offset.zero & size, PixelColors.ink);
+  fill(face, color);
+  const edge = 4.0;
+  fill(
+    Rect.fromLTWH(face.left, face.top, face.width, edge),
+    Color.lerp(color, const Color(0xFFFFFFFF), 0.35)!,
+  );
+  fill(
+    Rect.fromLTWH(face.left, face.bottom - edge, face.width, edge),
+    Color.lerp(color, PixelColors.ink, 0.35)!,
+  );
+}
+
+class _TextButtonPainter extends CustomPainter {
+  const _TextButtonPainter(this.color);
+
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) => _paintButtonFace(canvas, size, color);
+
+  @override
+  bool shouldRepaint(_TextButtonPainter old) => old.color != color;
+}
+
 class _ButtonPainter extends CustomPainter {
   const _ButtonPainter(this.icon, this.color);
 
@@ -203,21 +276,7 @@ class _ButtonPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()..isAntiAlias = false;
-    void fill(Rect rect, Color color) =>
-        canvas.drawRect(rect, paint..color = color);
-
-    final face = (Offset.zero & size).deflate(3);
-    fill(Offset.zero & size, PixelColors.ink);
-    fill(face, color);
-    const edge = 4.0;
-    fill(
-      Rect.fromLTWH(face.left, face.top, face.width, edge),
-      Color.lerp(color, const Color(0xFFFFFFFF), 0.35)!,
-    );
-    fill(
-      Rect.fromLTWH(face.left, face.bottom - edge, face.width, edge),
-      Color.lerp(color, PixelColors.ink, 0.35)!,
-    );
+    _paintButtonFace(canvas, size, color);
 
     const dot = 3.0;
     final columns = icon.rows.first.length;
@@ -228,9 +287,9 @@ class _ButtonPainter extends CustomPainter {
     for (final (y, row) in icon.rows.indexed) {
       for (var x = 0; x < columns; x++) {
         if (row[x] == '#') {
-          fill(
+          canvas.drawRect(
             origin + Offset(x * dot, y * dot) & const Size.square(dot),
-            PixelColors.text,
+            paint..color = PixelColors.text,
           );
         }
       }

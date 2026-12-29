@@ -31,6 +31,14 @@ class SampleContent {
   final Json sprites = {
     'schemaVersion': 2,
     'sprites': {
+      'home': {
+        'image': 'home/home.png',
+        'frameWidth': 90,
+        'frameHeight': 200,
+        'clips': {
+          'loop': [0, 1],
+        },
+      },
       'moses': {
         'image': 'characters/moses.png',
         'frameWidth': 24,
@@ -86,6 +94,7 @@ class SampleContent {
     'assets/art/backgrounds/desert.png': png(90, 120),
     'assets/art/characters/moses.png': png(48, 24),
     'assets/art/covers/burning_bush.png': png(48, 48),
+    'assets/art/home/home.png': png(180, 200),
     'assets/art/panoramas/bush_night.png': png(360, 240),
   };
 

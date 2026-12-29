@@ -15,6 +15,7 @@ Dùng đúng phiên bản Flutter ghi trong `.github/workflows/ci.yml`.
 dart format lib test && flutter analyze && flutter test   # trước mỗi lần đẩy code
 flutter build apk --release --target-platform android-arm64   # bản cài thử
 python3 tool/art/burning_bush.py   # vẽ lại tranh, chạy từ thư mục gốc, cần numpy và pillow
+python3 tool/art/home.py   # vẽ lại tranh trang chủ và icon app
 ```
 
 Build APK cần Android SDK và mạng tới `dl.google.com`.

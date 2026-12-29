@@ -1,6 +1,23 @@
 {
   "schemaVersion": 2,
   "sprites": {
+    "home": {
+      "image": "home/home.png",
+      "frameWidth": 90,
+      "frameHeight": 200,
+      "clips": {
+        "loop": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
     "moses": {
       "image": "characters/moses.png",
       "frameWidth": 24,

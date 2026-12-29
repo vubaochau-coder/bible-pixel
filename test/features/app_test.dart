@@ -29,8 +29,15 @@ void main() {
     progress = await memoryProgress();
   });
 
-  Future<void> open(WidgetTester tester, AssetBundle bundle) async {
+  Future<void> openHome(WidgetTester tester, AssetBundle bundle) async {
     await tester.pumpWidget(BiblePixelApp(bundle: bundle, progress: progress));
+    await settle(tester);
+  }
+
+  /// Mở app rồi vào danh sách truyện.
+  Future<void> open(WidgetTester tester, AssetBundle bundle) async {
+    await openHome(tester, bundle);
+    await tester.tap(find.text(Strings.start));
     await settle(tester);
   }
 
@@ -49,6 +56,48 @@ void main() {
     await tester.tap(find.text('Bụi gai bốc cháy'));
     await settle(tester);
   }
+
+  group('trang chủ', () {
+    testWidgets('hiện trước danh sách, nút quay lại về trang chủ', (
+      tester,
+    ) async {
+      await openHome(tester, SampleContent().bundle());
+      expect(find.text(Strings.appName), findsOne);
+      expect(find.byType(SceneView), findsOne);
+      expect(find.text('Bụi gai bốc cháy'), findsNothing);
+
+      await tester.tap(find.text(Strings.start));
+      await settle(tester);
+      expect(find.text('Bụi gai bốc cháy'), findsOne);
+
+      await tapButton(tester, PixelIcon.back);
+      await settle(tester);
+      expect(find.text(Strings.start), findsOne);
+      expect(find.text('Bụi gai bốc cháy'), findsNothing);
+    });
+
+    testWidgets('tranh hỏng vẫn vào được danh sách', (tester) async {
+      final content = SampleContent()
+        ..images.remove('assets/art/home/home.png');
+      await openHome(tester, content.bundle());
+      expect(tester.takeException(), isNotNull);
+      expect(find.text(Strings.homeLoadFailed), findsOne);
+      await tester.tap(find.text(Strings.start));
+      await settle(tester);
+      expect(find.text('Bụi gai bốc cháy'), findsOne);
+    });
+
+    testWidgets('không tràn trên màn hình nhỏ, chữ to', (tester) async {
+      tester.view
+        ..physicalSize = const Size(640, 1136)
+        ..devicePixelRatio = 2;
+      tester.platformDispatcher.textScaleFactorTestValue = 2;
+      addTearDown(tester.view.reset);
+      addTearDown(tester.platformDispatcher.clearAllTestValues);
+      await openHome(tester, rootBundle); // tràn khung là test lỗi
+      expect(find.text(Strings.start), findsOne);
+    });
+  });
 
   group('danh sách', () {
     testWidgets('hiện truyện theo giao ước, ẩn mục trống', (tester) async {
