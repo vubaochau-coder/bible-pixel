@@ -7,6 +7,13 @@ import 'package:flutter/widgets.dart';
 
 String avatarPath(Character character) => 'avatars/${character.avatar}.png';
 
+/// Giữ các tên có gạch nối như "Khô-rếp" trên cùng một dòng, bằng ký tự
+/// không hiện hình cấm ngắt dòng ở hai bên dấu gạch.
+String keepNamesWhole(String text) => text.replaceAllMapped(
+  RegExp(r'(?<=\p{L})-(?=\p{L})', unicode: true),
+  (_) => '\u2060-\u2060',
+);
+
 /// Khung chữ của một trang; [footer] là hàng nút ở dưới.
 class PageTextBox extends StatelessWidget {
   const PageTextBox({
@@ -56,9 +63,9 @@ class PageTextBox extends StatelessWidget {
                       if (title != null)
                         Padding(
                           padding: const EdgeInsets.only(bottom: 8),
-                          child: Text(title, style: _heading),
+                          child: _text(title, _heading),
                         ),
-                      Text(body, style: _body),
+                      _text(body, _body),
                     ],
                   ),
                   Dialogue(:final characterId, :final body) => _dialogue(
@@ -74,14 +81,14 @@ class PageTextBox extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(height: 8),
-                      Text(
+                      _text(
                         body,
-                        textAlign: TextAlign.center,
-                        style: _body.copyWith(
+                        _body.copyWith(
                           color: PixelColors.lightText,
                           fontSize: 23,
                           fontWeight: FontWeight.bold,
                         ),
+                        align: TextAlign.center,
                       ),
                     ],
                   ),
@@ -95,6 +102,13 @@ class PageTextBox extends StatelessWidget {
       ),
     );
   }
+
+  Widget _text(String text, TextStyle style, {TextAlign? align}) => Text(
+    keepNamesWhole(text),
+    semanticsLabel: text,
+    style: style,
+    textAlign: align,
+  );
 
   Widget _dialogue(Character speaker, String body) => Row(
     crossAxisAlignment: CrossAxisAlignment.start,
@@ -116,9 +130,9 @@ class PageTextBox extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(speaker.name, style: _heading),
+            _text(speaker.name, _heading),
             const SizedBox(height: 4),
-            Text(body, style: _body),
+            _text(body, _body),
           ],
         ),
       ),

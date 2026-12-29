@@ -1,5 +1,6 @@
 import 'package:biblepixel/app.dart';
 import 'package:biblepixel/data/progress_store.dart';
+import 'package:biblepixel/features/reader/page_text_box.dart';
 import 'package:biblepixel/pixel/pixel_widgets.dart';
 import 'package:biblepixel/pixel/scene_view.dart';
 import 'package:biblepixel/strings.dart';
@@ -81,13 +82,13 @@ void main() {
 
       // Hội thoại có tên và avatar.
       await tapButton(tester, PixelIcon.next);
-      expect(find.text('Mô-sê'), findsOne);
+      expect(find.text(keepNamesWhole('Mô-sê')), findsOne);
       expect(avatar(), findsOne);
       expect(speaker(tester), 'moses');
 
       // Lời Thiên Chúa không có avatar.
       await tapButton(tester, PixelIcon.next);
-      expect(find.text('Mô-sê! Mô-sê!'), findsOne);
+      expect(find.text(keepNamesWhole('Mô-sê! Mô-sê!')), findsOne);
       expect(find.text(Strings.divineSpeaker), findsOne);
       expect(speaker(tester), isNull);
       expect(avatar(), findsNothing);
