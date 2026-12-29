@@ -2,9 +2,17 @@ import 'package:biblepixel/models/character.dart';
 import 'package:biblepixel/models/page_text.dart';
 import 'package:biblepixel/pixel/pixel_widgets.dart';
 import 'package:biblepixel/pixel/sprite_cache.dart';
+import 'package:biblepixel/strings.dart';
 import 'package:flutter/widgets.dart';
 
 String avatarPath(Character character) => 'avatars/${character.avatar}.png';
+
+/// Giữ các tên có gạch nối như "Khô-rếp" trên cùng một dòng, bằng ký tự
+/// không hiện hình cấm ngắt dòng ở hai bên dấu gạch.
+String keepNamesWhole(String text) => text.replaceAllMapped(
+  RegExp(r'(?<=\p{L})-(?=\p{L})', unicode: true),
+  (_) => '\u2060-\u2060',
+);
 
 /// Khung chữ của một trang; [footer] là hàng nút ở dưới.
 class PageTextBox extends StatelessWidget {
@@ -38,6 +46,7 @@ class PageTextBox extends StatelessWidget {
     final text = this.text;
     return PixelPanel(
       color: text is DivineSpeech ? PixelColors.light : PixelColors.navy,
+      radiant: text is DivineSpeech,
       child: Column(
         children: [
           Expanded(
@@ -54,23 +63,34 @@ class PageTextBox extends StatelessWidget {
                       if (title != null)
                         Padding(
                           padding: const EdgeInsets.only(bottom: 8),
-                          child: Text(title, style: _heading),
+                          child: _text(title, _heading),
                         ),
-                      Text(body, style: _body),
+                      _text(body, _body),
                     ],
                   ),
                   Dialogue(:final characterId, :final body) => _dialogue(
                     characters[characterId]!,
                     body,
                   ),
-                  DivineSpeech(:final body) => Text(
-                    body,
-                    textAlign: TextAlign.center,
-                    style: _body.copyWith(
-                      color: PixelColors.lightText,
-                      fontSize: 23,
-                      fontWeight: FontWeight.bold,
-                    ),
+                  DivineSpeech(:final body) => Column(
+                    children: [
+                      Text(
+                        Strings.divineSpeaker,
+                        style: _heading.copyWith(
+                          color: PixelColors.divineHeading,
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      _text(
+                        body,
+                        _body.copyWith(
+                          color: PixelColors.lightText,
+                          fontSize: 23,
+                          fontWeight: FontWeight.bold,
+                        ),
+                        align: TextAlign.center,
+                      ),
+                    ],
                   ),
                 },
               ),
@@ -82,6 +102,13 @@ class PageTextBox extends StatelessWidget {
       ),
     );
   }
+
+  Widget _text(String text, TextStyle style, {TextAlign? align}) => Text(
+    keepNamesWhole(text),
+    semanticsLabel: text,
+    style: style,
+    textAlign: align,
+  );
 
   Widget _dialogue(Character speaker, String body) => Row(
     crossAxisAlignment: CrossAxisAlignment.start,
@@ -103,9 +130,9 @@ class PageTextBox extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(speaker.name, style: _heading),
+            _text(speaker.name, _heading),
             const SizedBox(height: 4),
-            Text(body, style: _body),
+            _text(body, _body),
           ],
         ),
       ),

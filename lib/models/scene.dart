@@ -33,6 +33,7 @@ final class Actor {
     required this.x,
     required this.y,
     this.flip = false,
+    this.character,
   });
 
   final String sprite;
@@ -44,4 +45,7 @@ final class Actor {
 
   /// Lật ngang.
   final bool flip;
+
+  /// Id của nhân vật mà hình này thể hiện; `null` với con vật, đồ vật.
+  final String? character;
 }

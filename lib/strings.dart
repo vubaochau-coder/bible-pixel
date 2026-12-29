@@ -7,6 +7,7 @@ abstract final class Strings {
   static const loadFailed = 'Không mở được danh sách truyện.';
   static const finished = 'Đã đọc';
 
+  static const divineSpeaker = 'Thiên Chúa';
   static const storyLoadFailed = 'Không mở được truyện này.';
   static const nextPage = 'Trang sau';
   static const previousPage = 'Trang trước';

@@ -36,7 +36,9 @@ Sách truyện Kinh Thánh bằng pixel art trên điện thoại: chọn một 
 | Mặc định | **Chibi** nhìn từ trên kiểu RPG, mặt đơn giản, có cử động nhỏ | `[CHỐT]` |
 | Truyện hoặc trang cần trang nghiêm | **Toàn cảnh** 16-bit nhiều ánh sáng; dùng cho vài trang hoặc cả truyện | `[CHỐT]` |
 | Khung hội thoại | Có **avatar chi tiết**, là ảnh tĩnh | `[CHỐT]` |
-| Lời Thiên Chúa | Không avatar, không vẽ hình người; dùng ánh sáng và khung chữ riêng | `[CHỐT]` |
+| Người đang nói | Trong cảnh chibi có mũi tên trắng nhấp nhô trên đầu người đang nói | `[CHỐT]` |
+| Lời Thiên Chúa | Không avatar, không vẽ hình người. Khung chữ sáng có tia sáng, viền kép và tên "Thiên Chúa"; trên tranh có ánh sáng từ trên chiếu xuống | `[CHỐT]` |
+| Ngày và đêm | Mọi tranh trong một truyện cùng thời điểm trong ngày, trừ khi câu chuyện chuyển sang lúc khác | `[CHỐT]` |
 | Thương Khó, Đóng Đinh | Cả truyện dùng Toàn cảnh, ít cử động | `[CHỐT]` |
 
 ### Kích thước chuẩn `[CHỐT]`
@@ -53,6 +55,7 @@ Sách truyện Kinh Thánh bằng pixel art trên điện thoại: chọn một 
 
 - Phóng theo **số nguyên**, `FilterQuality.none`. Bề ngang dư thì cắt đều hai bên, vì vậy mới có vùng an toàn.
 - Cử động: 2–8 khung hình, 6 khung hình/giây, lặp liền mạch.
+- Nhân vật chibi đứng yên chỉ gật đầu 1 pixel, thân và chân không nhún theo.
 - Trên cùng một trang chibi, mọi thứ trong cảnh dùng chung một cỡ pixel.
 - Máy bật "giảm chuyển động" thì cảnh đứng yên ở khung hình đầu.
 - Một nhân vật giữ nguyên màu áo và dáng ở mọi truyện để trẻ nhận ra.
@@ -140,7 +143,7 @@ test/
 | `Story` | Một truyện: thông tin, nguồn Kinh Thánh, danh sách `StoryPage` |
 | `StoryPage` | Một trang = **một `Scene` + một `PageText`** |
 | `Scene` *(sealed)* | `ChibiScene` (nền + các `Actor`) hoặc `PanoramaScene` (một tranh toàn cảnh) |
-| `Actor` | Sprite nào, clip nào, đứng ở đâu, có lật ngang không |
+| `Actor` | Sprite nào, clip nào, đứng ở đâu, có lật ngang không, là nhân vật nào (nếu có) |
 | `PageText` *(sealed)* | `Narration`, `Dialogue` (có người nói) hoặc `DivineSpeech` |
 | `Character` | Tên hiển thị và avatar của người nói. Sprite do `Actor` chỉ định |
 | `SpriteSheet`, `SpriteClip` | File ảnh, cỡ khung hình; các khung hình của từng cử động |
@@ -206,7 +209,7 @@ Dùng `sealed` để khi thêm một loại mới, trình biên dịch chỉ ra 
         "background": "desert_cliff",
         "actors": [
           { "sprite": "burning_bush", "clip": "burn", "x": 62, "y": 66 },
-          { "sprite": "moses", "clip": "idle", "x": 36, "y": 72 },
+          { "sprite": "moses", "clip": "idle", "x": 36, "y": 72, "character": "moses" },
           { "sprite": "sheep", "clip": "graze", "x": 14, "y": 66, "flip": false }
         ]
       },
@@ -214,7 +217,7 @@ Dùng `sealed` để khi thêm một loại mới, trình biên dịch chỉ ra 
     },
     {
       "verse": "Xh 3,3",
-      "scene": { "type": "panorama", "sprite": "burning_bush_night", "clip": "loop" },
+      "scene": { "type": "panorama", "sprite": "burning_bush_day", "clip": "loop" },
       "text": { "type": "dialogue", "character": "moses", "body": "Lạ quá! Lửa cháy to mà cây không bị thiêu!" }
     }
   ]
@@ -246,6 +249,7 @@ Ba file dùng chung:
 - Ảnh nền, bìa, avatar được gọi bằng tên file không đuôi; riêng `image` của sprite là đường dẫn từ `assets/art/`.
 - Trường lạ bị coi là lỗi, để không bỏ sót chỗ gõ sai.
 - `id` viết `snake_case` tiếng Anh, **không bao giờ đổi** sau khi phát hành vì tiến độ đọc được lưu theo nó.
+- `character` của actor là id trong `characters.json`, chỉ ghi cho người. Trang chibi có `dialogue` thì người nói phải gắn với đúng một actor, để mũi tên chỉ đúng.
 - `x`, `y` là vị trí điểm neo trên lưới 90 × 120.
 - Đổi định dạng theo cách làm hỏng file cũ: tăng `schemaVersion` và chuyển mọi file trong cùng một PR. App chỉ cần đọc phiên bản mới nhất, vì dữ liệu luôn đi kèm app.
 
@@ -338,4 +342,9 @@ Ba file dùng chung:
 | D-17 | 1.2.0 | 2026-12-29 | Mở truyện thì về trang đang đọc dở; đọc xong thì lần sau bắt đầu lại từ đầu | Tiện đọc tiếp, và đọc lại được | Claude, khi làm màn đọc |
 | D-18 | 1.3.0 | 2026-12-29 | "Bụi gai bốc cháy" trang 2 không nhắc thiên sứ của Chúa (Xh 3,2) | Giữ câu ngắn cho trẻ; tranh cũng không vẽ thiên sứ | Chủ dự án |
 | D-19 | 1.4.0 | 2026-12-29 | Ngoại lệ một lần cho mục 9: gộp PR #1 và PR #2 (kèm PR ghi dòng này) khi CI chưa xanh | GitHub Actions không khởi động vì vấn đề thanh toán, không phải lỗi code; format, analyze và test đã chạy lại ngoài CI và đều qua. Các PR sau vẫn cần CI xanh | Chủ dự án |
+| D-20 | 1.5.0 | 2026-12-29 | Có mũi tên chỉ vào người đang nói trong cảnh chibi; `Actor` thêm trường `character` | Sau này một cảnh có thể có nhiều người nói. D-13 vẫn giữ: sprite do `Actor` chỉ định | Chủ dự án (ý tưởng), Claude (cách làm) |
+| D-21 | 1.5.0 | 2026-12-29 | Lời Thiên Chúa có khung sáng riêng, tên "Thiên Chúa" và ánh sáng chiếu trên tranh | Khung cũ chưa đủ rõ ai đang nói | Chủ dự án (ý tưởng), Claude (cách làm) |
+| D-22 | 1.5.0 | 2026-12-29 | Tranh trong một truyện phải cùng thời điểm trong ngày; tranh và bìa "Bụi gai bốc cháy" đổi sang ban ngày | Cảnh chibi ban ngày mà toàn cảnh ban đêm gây khó hiểu | Chủ dự án |
+| D-23 | 1.6.0 | 2026-12-29 | Chibi đứng yên chỉ gật đầu 1 pixel thay vì nhún cả người | Nhún cả người trông quá mạnh; 1 pixel là mức nhỏ nhất của tranh | Chủ dự án (ý tưởng), Claude (cách làm) |
+| D-24 | 1.7.0 | 2026-12-29 | Giữ nguyên lời trang 6 "Bụi gai bốc cháy" (Xh 3,5), là ngoại lệ cho mục 3.1 | Câu này rất giống một bản dịch tiếng Việt; chủ dự án đã xem hai câu thay thế và chọn giữ câu cũ | Chủ dự án |
 | D-25 | 1.8.0 | 2026-12-29 | CI chạy theo PR, bỏ qua PR chỉ sửa tài liệu, không kiểm lại trên `main` bộ file đã qua, có cache Gradle | Có kết quả nhanh hơn, bớt lượt chạy trùng; theo cách làm của repo busloop | Chủ dự án (yêu cầu), Claude (cách làm) |

@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/widgets.dart';
 
 abstract final class PixelColors {
@@ -8,6 +10,7 @@ abstract final class PixelColors {
   static const text = Color(0xFFFBF1DC);
   static const light = Color(0xFFFFF1C9);
   static const lightText = Color(0xFF4A2A12);
+  static const divineHeading = Color(0xFF9A4A12);
   static const orange = Color(0xFFE0963A);
   static const blue = Color(0xFF2F4A78);
 }
@@ -17,25 +20,30 @@ class PixelPanel extends StatelessWidget {
   const PixelPanel({
     required this.child,
     this.color = PixelColors.navy,
+    this.radiant = false,
     super.key,
   });
 
   final Widget child;
   final Color color;
 
+  /// Viền sáng dày hơn và tia sáng toả từ trên xuống, cho lời Thiên Chúa.
+  final bool radiant;
+
   @override
   Widget build(BuildContext context) {
     return CustomPaint(
-      painter: _PanelPainter(color),
+      painter: _PanelPainter(color, radiant: radiant),
       child: Padding(padding: const EdgeInsets.all(16), child: child),
     );
   }
 }
 
 class _PanelPainter extends CustomPainter {
-  const _PanelPainter(this.color);
+  const _PanelPainter(this.color, {required this.radiant});
 
   final Color color;
+  final bool radiant;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -48,6 +56,7 @@ class _PanelPainter extends CustomPainter {
     fill(outer.deflate(4), PixelColors.gold);
     fill(outer.deflate(6), PixelColors.ink);
     fill(outer.deflate(8), color);
+    if (radiant) _paintLight(canvas, outer.deflate(8));
     const corner = Size(10, 10);
     for (final at in [
       const Offset(4, 4),
@@ -61,7 +70,36 @@ class _PanelPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_PanelPainter old) => old.color != color;
+  bool shouldRepaint(_PanelPainter old) =>
+      old.color != color || old.radiant != radiant;
+
+  void _paintLight(Canvas canvas, Rect inner) {
+    const ray = Color(0xFFFFE08A);
+    const dot = 6.0; // cỡ một ô, để tia có nét pixel
+    final paint = Paint()..isAntiAlias = false;
+    final middle = inner.center.dx;
+    canvas
+      ..save()
+      ..clipRect(inner, doAntiAlias: false);
+    for (var y = 0.0; y < inner.height; y += dot) {
+      paint.color = ray.withValues(alpha: 0.75 * (1 - y / inner.height));
+      for (var x = dot / 2; x < inner.width / 2 + dot; x += dot) {
+        // Chia góc nhìn từ trên đỉnh thành các múi, tô xen kẽ.
+        if ((atan2(x, y + 24) / (pi / 18)).round().isOdd) continue;
+        final top = inner.top + y;
+        canvas
+          ..drawRect(Rect.fromLTWH(middle + x - dot / 2, top, dot, dot), paint)
+          ..drawRect(Rect.fromLTWH(middle - x - dot / 2, top, dot, dot), paint);
+      }
+    }
+    canvas.restore();
+    // Viền trong thứ hai.
+    paint
+      ..color = PixelColors.orange
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 3;
+    canvas.drawRect(inner.deflate(1.5), paint);
+  }
 }
 
 enum PixelIcon {
