@@ -123,13 +123,14 @@ final class StoryRepository {
   }
 
   Actor _actor(JsonNode node) {
-    node.allowOnly({'sprite', 'clip', 'x', 'y', 'flip'});
+    node.allowOnly({'sprite', 'clip', 'x', 'y', 'flip', 'character'});
     return Actor(
       sprite: node['sprite'].string,
       clip: node['clip'].string,
       x: node['x'].integer,
       y: node['y'].integer,
       flip: node.has('flip') && node['flip'].boolean,
+      character: node.has('character') ? node['character'].string : null,
     );
   }
 

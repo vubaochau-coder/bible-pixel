@@ -2,6 +2,7 @@ import 'package:biblepixel/models/character.dart';
 import 'package:biblepixel/models/page_text.dart';
 import 'package:biblepixel/pixel/pixel_widgets.dart';
 import 'package:biblepixel/pixel/sprite_cache.dart';
+import 'package:biblepixel/strings.dart';
 import 'package:flutter/widgets.dart';
 
 String avatarPath(Character character) => 'avatars/${character.avatar}.png';
@@ -38,6 +39,7 @@ class PageTextBox extends StatelessWidget {
     final text = this.text;
     return PixelPanel(
       color: text is DivineSpeech ? PixelColors.light : PixelColors.navy,
+      radiant: text is DivineSpeech,
       child: Column(
         children: [
           Expanded(
@@ -63,14 +65,25 @@ class PageTextBox extends StatelessWidget {
                     characters[characterId]!,
                     body,
                   ),
-                  DivineSpeech(:final body) => Text(
-                    body,
-                    textAlign: TextAlign.center,
-                    style: _body.copyWith(
-                      color: PixelColors.lightText,
-                      fontSize: 23,
-                      fontWeight: FontWeight.bold,
-                    ),
+                  DivineSpeech(:final body) => Column(
+                    children: [
+                      Text(
+                        Strings.divineSpeaker,
+                        style: _heading.copyWith(
+                          color: PixelColors.divineHeading,
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        body,
+                        textAlign: TextAlign.center,
+                        style: _body.copyWith(
+                          color: PixelColors.lightText,
+                          fontSize: 23,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ],
                   ),
                 },
               ),

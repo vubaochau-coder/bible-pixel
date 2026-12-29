@@ -110,7 +110,14 @@ class SampleContent {
     'type': 'chibi',
     'background': 'desert',
     'actors': <Json>[
-      {'sprite': 'moses', 'clip': 'idle', 'x': 36, 'y': 72, 'flip': true},
+      {
+        'sprite': 'moses',
+        'clip': 'idle',
+        'x': 36,
+        'y': 72,
+        'flip': true,
+        'character': 'moses',
+      },
     ],
   };
 }
