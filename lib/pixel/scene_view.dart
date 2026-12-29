@@ -172,16 +172,7 @@ class ScenePainter extends CustomPainter {
     }
   }
 
-  static const _marker = [
-    '###########',
-    '#ooooooooo#',
-    '#ooooooooo#',
-    '.#ooooooo#.',
-    '..#ooooo#..',
-    '...#ooo#...',
-    '....#o#....',
-    '.....#.....',
-  ];
+  static const _marker = ['#######', '.#ooo#.', '..#o#..', '...#...'];
 
   /// Mũi tên nhấp nhô ngay trên đầu người đang nói.
   void _drawMarker(Canvas canvas, Actor actor, int spriteHeight) {

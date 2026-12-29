@@ -1,6 +1,6 @@
 # Kim chỉ nam dự án
 
-**Phiên bản:** 1.5.0 · **Ngày:** 2026-12-29 · **Trạng thái:** đã duyệt
+**Phiên bản:** 1.6.0 · **Ngày:** 2026-12-29 · **Trạng thái:** đã duyệt
 
 File này là nguồn quyết định duy nhất của dự án. Code và tài liệu khác mâu thuẫn với nó thì file này đúng, hoặc phải sửa file này trước.
 
@@ -55,6 +55,7 @@ Sách truyện Kinh Thánh bằng pixel art trên điện thoại: chọn một 
 
 - Phóng theo **số nguyên**, `FilterQuality.none`. Bề ngang dư thì cắt đều hai bên, vì vậy mới có vùng an toàn.
 - Cử động: 2–8 khung hình, 6 khung hình/giây, lặp liền mạch.
+- Nhân vật chibi đứng yên chỉ gật đầu 1 pixel, thân và chân không nhún theo.
 - Trên cùng một trang chibi, mọi thứ trong cảnh dùng chung một cỡ pixel.
 - Máy bật "giảm chuyển động" thì cảnh đứng yên ở khung hình đầu.
 - Một nhân vật giữ nguyên màu áo và dáng ở mọi truyện để trẻ nhận ra.
@@ -341,3 +342,4 @@ Ba file dùng chung:
 | D-20 | 1.5.0 | 2026-12-29 | Có mũi tên chỉ vào người đang nói trong cảnh chibi; `Actor` thêm trường `character` | Sau này một cảnh có thể có nhiều người nói. D-13 vẫn giữ: sprite do `Actor` chỉ định | Chủ dự án (ý tưởng), Claude (cách làm) |
 | D-21 | 1.5.0 | 2026-12-29 | Lời Thiên Chúa có khung sáng riêng, tên "Thiên Chúa" và ánh sáng chiếu trên tranh | Khung cũ chưa đủ rõ ai đang nói | Chủ dự án (ý tưởng), Claude (cách làm) |
 | D-22 | 1.5.0 | 2026-12-29 | Tranh trong một truyện phải cùng thời điểm trong ngày; tranh và bìa "Bụi gai bốc cháy" đổi sang ban ngày | Cảnh chibi ban ngày mà toàn cảnh ban đêm gây khó hiểu | Chủ dự án |
+| D-23 | 1.6.0 | 2026-12-29 | Chibi đứng yên chỉ gật đầu 1 pixel thay vì nhún cả người | Nhún cả người trông quá mạnh; 1 pixel là mức nhỏ nhất của tranh | Chủ dự án (ý tưởng), Claude (cách làm) |

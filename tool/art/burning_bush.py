@@ -36,9 +36,6 @@ def panorama(t):
     dd=np.hypot(X-fx,Y-108)
     for R,k in((60,'e8b878'),(44,'f8dc98')):
         m=(dd<R)&(Y<gh)&(BAY<(R-dd)/R*.85);c.a[m]=hx(k)[0]
-    # bush branches
-    def branches(col):
-        for p in([(132,154),(132,130),(128,108)],[(132,144),(118,126),(112,112)],[(132,140),(147,122),(152,108)],[(131,128),(140,112),(141,98)],[(125,134),(120,112),(121,100)]): c.line(p,col,2)
     # flames
     k=noise(70+0,7,9)
     up=np.zeros((H,W))
@@ -48,11 +45,11 @@ def panorama(t):
         cx=x+np.sin(u*5+ph+i)*3.2*np.clip(u,0,1)
         v=np.where((u>0)&(u<1),1-np.abs(X-cx)/np.maximum(w,.1),0);up=np.maximum(up,np.clip(v,0,1)*(1-u*.42))
     c.paint(up>.03,'c23a35 e8622f f89a37 fdcc55 fff0a0 fffce0',up*1.2-.05,.35)
-    branches('5f3428')
     rr=np.random.RandomState(4)
-    for i in range(38):
-        a=rr.rand()*6.28;q=rr.rand()**.5;x=132+math.cos(a)*25*q;y=121+math.sin(a)*20*q
-        for dx,dy,k1 in((0,0,'5d8f3c'),(1,0,'93bb4c'),(1,-1,'c9dc6a'),(0,1,'35602f'),(-1,0,'35602f')): c.px(x+dx,y+dy,k1)
+    bramble(c.px,(((132,155),(130,128),(134,92)),((131,155),(124,122),(108,112)),((133,155),(142,122),(157,112)),
+        ((130,155),(114,134),(103,136)),((134,155),(150,134),(162,137)),((132,144),(142,122),(146,98)),((132,144),(122,120),(119,100)),
+        ((131,155),(118,140),(110,124)),((133,155),(146,142),(154,124))),
+        5,'8a4a34','4a2426',((.5,.8,.98),(.62,.97),(.45,.75)),('35602f','93bb4c'))
     for i in range(15):
         u=((t/N)+rr.rand())%1;x=132+rr.uniform(-26,26)+math.sin(u*6+i)*4;c.px(x,100-u*75,'fdcc55' if u<.5 else 'e8622f')
     # sheep
@@ -212,9 +209,10 @@ def moses(changes=None, bob=0):
         rows[i] = row
     a = np.zeros((24, 24, 4), np.uint8)
     disc(a, 11, 21.5, 7, 2, 'b08a50')
-    for part, dy in ((rows[18:], 20), (rows[:18], 2 + bob)):
-        s = sprite(part, MOSES_COLOURS, 24, 24, 4, dy)
-        a = np.where(s[..., 3:] > 0, s, a)
+    if bob:  # chỉ gật đầu xuống 1 pixel; tay và thân đứng yên
+        rows = ['.' * 16] + rows[:7] + rows[8:]
+    s = sprite(rows, MOSES_COLOURS, 24, 24, 4, 2)
+    a = np.where(s[..., 3:] > 0, s, a)
     return a
 
 
@@ -237,6 +235,35 @@ def sheep(head_down):
     return sprite(rows, dict(k='2a1a30', w='fff6e4', g='dccdb8', s='6b5058'), 16, 16, 1, 7)
 
 
+def bramble(put, stems, thorn_every, thorn, wood, leaf_at, leaves):
+    """Bụi gai: nhiều thân mảnh cong toả từ gốc, có gai nhọn hai bên và ít lá.
+
+    [put] nhận (x, y, màu). Mỗi thân là ba điểm của một đường cong bậc hai.
+    """
+    spikes, tufts = [], []
+    for k, (p0, p1, p2) in enumerate(stems):
+        path = []
+        for u in np.linspace(0, 1, 120):
+            q = tuple(int(round((1 - u) ** 2 * a + 2 * u * (1 - u) * b + u * u * c)) for a, b, c in zip(p0, p1, p2))
+            if q not in path:
+                path.append(q)
+        for x, y in path:
+            put(x, y, wood)
+        for i in range(thorn_every + k % 2, len(path) - 1, thorn_every):
+            (x0, y0), (x1, y1) = path[i - 1], path[i + 1]
+            side = 1 if (i // thorn_every + k) % 2 else -1
+            # Gai mọc vuông góc với thân.
+            dx, dy = (side, 0) if abs(y1 - y0) >= abs(x1 - x0) else (0, side)
+            x, y = path[i]
+            spikes.append((x + dx, y + dy, wood))
+            spikes.append((x + dx * 2, y + dy * 2, thorn))
+        tufts += [path[int(len(path) * f)] for f in leaf_at[k % len(leaf_at)]]
+    for spike in spikes:
+        put(*spike)
+    for x, y in tufts:
+        put(x, y, leaves[0]); put(x + 1, y, leaves[0]); put(x, y - 1, leaves[1]); put(x + 1, y - 1, leaves[1])
+
+
 def burning_bush(t):
     ph = 2 * math.pi * t / 8
     a = np.zeros((48, 48, 4), np.uint8)
@@ -251,10 +278,17 @@ def burning_bush(t):
     ):
         for i, (x, y, rx, ry) in enumerate(flames):
             disc(a, x + f(i) * .8 * (i > 0), y + f(i + 1) * .9 * (i > 2), rx, ry * (1 + .09 * f(i)), c)
-    for x, y in ((18, 27), (30, 27), (24, 22), (21, 33), (28, 34), (15, 33), (33, 33), (24, 29)):
-        disc(a, x, y, 2.6, 2, '2f6b3a')
-        disc(a, x - .4, y - .6, 1.7, 1, '6fb84a')
-    a[35:42, 23:25] = (*hx('5f3428')[0], 255)
+    def put(x, y, c):
+        a[y, x] = (*hx(c)[0], 255)
+
+    bramble(put, (
+        ((24, 41), (25, 28), (24, 13)),
+        ((23, 41), (19, 13), (11, 27)),
+        ((25, 41), (29, 13), (37, 27)),
+        ((22, 41), (13, 25), (6, 39)),
+        ((26, 41), (35, 25), (42, 39)),
+    ), 5, '3f1f22', '6b3428', ((.3, .62, .97), (.42, .7, .97), (.42, .7, .97), (.5, .97), (.5, .97)),
+        ('2f6b3a', '6fb84a'))
     r = np.random.RandomState(4)
     for i in range(6):  # tàn lửa
         u = (t / 8 + r.rand()) % 1
