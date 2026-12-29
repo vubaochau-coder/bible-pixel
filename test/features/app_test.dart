@@ -1,0 +1,140 @@
+import 'package:biblepixel/app.dart';
+import 'package:biblepixel/data/progress_store.dart';
+import 'package:biblepixel/pixel/pixel_widgets.dart';
+import 'package:biblepixel/strings.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import '../support/fake_bundle.dart';
+import '../support/memory_progress.dart';
+import '../support/sample_content.dart';
+
+/// Chờ ảnh giải mã xong. Không dùng `pumpAndSettle` vì cảnh cử động mãi.
+Future<void> settle(WidgetTester tester) async {
+  for (var i = 0; i < 10; i++) {
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 20)),
+    );
+    await tester.pump(const Duration(milliseconds: 100));
+  }
+}
+
+void main() {
+  late ProgressStore progress;
+  setUp(() async => progress = await memoryProgress());
+
+  Future<void> open(WidgetTester tester, AssetBundle bundle) async {
+    await tester.pumpWidget(BiblePixelApp(bundle: bundle, progress: progress));
+    await settle(tester);
+  }
+
+  Finder button(PixelIcon icon) =>
+      find.byWidgetPredicate((w) => w is PixelButton && w.icon == icon);
+  Finder avatar() => find.byType(RawImage);
+
+  Future<void> tapButton(WidgetTester tester, PixelIcon icon) async {
+    await tester.tap(button(icon));
+    await tester.pump();
+  }
+
+  Future<void> openStory(WidgetTester tester) async {
+    await tester.tap(find.text('Bụi gai bốc cháy'));
+    await settle(tester);
+  }
+
+  group('danh sách', () {
+    testWidgets('hiện truyện theo giao ước, ẩn mục trống', (tester) async {
+      await open(tester, SampleContent().bundle());
+      expect(find.text(Strings.oldTestament), findsOneWidget);
+      expect(find.text('Bụi gai bốc cháy'), findsOneWidget);
+      expect(find.text(Strings.newTestament), findsNothing);
+    });
+
+    testWidgets('chưa có truyện', (tester) async {
+      final content = SampleContent()..catalog['stories'] = <Json>[];
+      await open(tester, content.bundle());
+      expect(find.text(Strings.noStories), findsOneWidget);
+    });
+
+    testWidgets('dữ liệu hỏng thì báo lỗi, không im lặng', (tester) async {
+      await open(tester, FakeBundle({'assets/catalog.json': '{'}));
+      expect(tester.takeException(), isNotNull);
+      expect(find.text(Strings.loadFailed), findsOneWidget);
+    });
+  });
+
+  group('màn đọc', () {
+    testWidgets('đọc từ đầu đến cuối, qua mọi loại chữ', (tester) async {
+      await open(tester, SampleContent().bundle());
+      await openStory(tester);
+
+      // Lời kể.
+      expect(find.text('Bỗng ông thấy một bụi gai đang cháy rực.'), findsOne);
+      expect(avatar(), findsNothing);
+      await tapButton(tester, PixelIcon.back); // trang đầu: không làm gì
+      expect(find.bySemanticsLabel(Strings.pageOf(1, 5)), findsOne);
+
+      // Hội thoại có tên và avatar.
+      await tapButton(tester, PixelIcon.next);
+      expect(find.text('Mô-sê'), findsOne);
+      expect(avatar(), findsOne);
+
+      // Lời Thiên Chúa không có avatar.
+      await tapButton(tester, PixelIcon.next);
+      expect(find.text('Mô-sê! Mô-sê!'), findsOne);
+      expect(avatar(), findsNothing);
+
+      await tapButton(tester, PixelIcon.back);
+      expect(find.text('Lạ quá!'), findsOne);
+
+      for (var i = 0; i < 3; i++) {
+        await tapButton(tester, PixelIcon.next);
+      }
+      expect(button(PixelIcon.next), findsNothing);
+      await tapButton(tester, PixelIcon.done);
+      await settle(tester);
+
+      expect(find.text(Strings.oldTestament), findsOne);
+      expect(find.bySemanticsLabel(RegExp(Strings.finished)), findsOne);
+    });
+
+    testWidgets('vuốt để sang trang, đóng rồi mở lại đúng chỗ', (tester) async {
+      await open(tester, SampleContent().bundle());
+      await openStory(tester);
+      await tester.fling(find.byType(PixelPanel), const Offset(-200, 0), 800);
+      await tester.pump();
+      expect(find.text('Lạ quá!'), findsOne);
+
+      await tapButton(tester, PixelIcon.close);
+      await settle(tester);
+      await openStory(tester);
+      expect(find.text('Lạ quá!'), findsOne);
+    });
+
+    testWidgets('truyện hỏng thì báo lỗi', (tester) async {
+      final content = SampleContent()..story.remove('title');
+      await open(tester, content.bundle());
+      await openStory(tester);
+      expect(tester.takeException(), isNotNull);
+      expect(find.text(Strings.storyLoadFailed), findsOne);
+    });
+
+    testWidgets('truyện thật đọc được trên màn hình nhỏ, chữ to', (
+      tester,
+    ) async {
+      tester.view
+        ..physicalSize = const Size(720, 1280)
+        ..devicePixelRatio = 2;
+      tester.platformDispatcher.textScaleFactorTestValue = 2;
+      addTearDown(tester.view.reset);
+      addTearDown(tester.platformDispatcher.clearAllTestValues);
+      await open(tester, rootBundle);
+      await openStory(tester);
+      while (button(PixelIcon.next).evaluate().isNotEmpty) {
+        await tapButton(tester, PixelIcon.next); // tràn khung là test lỗi
+      }
+      expect(find.text('Ta sẽ ở với con.'), findsOne);
+    });
+  });
+}

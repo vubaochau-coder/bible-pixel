@@ -80,11 +80,11 @@ class SampleContent {
   };
 
   final Map<String, Object> images = {
-    'assets/art/avatars/moses.png': pngHeader(48, 48),
-    'assets/art/backgrounds/desert.png': pngHeader(90, 120),
-    'assets/art/characters/moses.png': pngHeader(48, 24),
-    'assets/art/covers/burning_bush.png': pngHeader(90, 120),
-    'assets/art/panoramas/bush_night.png': pngHeader(360, 240),
+    'assets/art/avatars/moses.png': png(48, 48),
+    'assets/art/backgrounds/desert.png': png(90, 120),
+    'assets/art/characters/moses.png': png(48, 24),
+    'assets/art/covers/burning_bush.png': png(48, 48),
+    'assets/art/panoramas/bush_night.png': png(360, 240),
   };
 
   FakeBundle bundle() => FakeBundle({

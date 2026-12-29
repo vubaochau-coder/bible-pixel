@@ -10,11 +10,13 @@ dependencies:
   flutter:
     sdk: flutter
   material_ui: ^1.1.0
+  shared_preferences: ^2.5.6
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
+  shared_preferences_platform_interface: ^2.4.2
 
 flutter:
   uses-material-design: true
@@ -23,9 +25,16 @@ flutter:
     - assets/characters.json
     - assets/sprites.json
     - assets/stories/
+    - assets/fonts/OFL.txt
     - assets/art/avatars/
     - assets/art/backgrounds/
     - assets/art/characters/
     - assets/art/covers/
     - assets/art/panoramas/
     - assets/art/props/
+  fonts:
+    - family: BeVietnamPro
+      fonts:
+        - asset: assets/fonts/BeVietnamPro-Regular.ttf
+        - asset: assets/fonts/BeVietnamPro-Bold.ttf
+          weight: 700

@@ -1,1 +1,89 @@
-{ "schemaVersion": 1, "sprites": {} }
+{
+  "schemaVersion": 1,
+  "sprites": {
+    "moses": {
+      "image": "characters/moses.png",
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "clips": {
+        "idle": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          2,
+          0
+        ],
+        "point": [
+          3,
+          3,
+          3,
+          4,
+          4,
+          4
+        ],
+        "cover_face": [
+          5,
+          5,
+          5,
+          6,
+          6,
+          6
+        ]
+      }
+    },
+    "sheep": {
+      "image": "characters/sheep.png",
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "clips": {
+        "graze": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "burning_bush": {
+      "image": "props/burning_bush.png",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "clips": {
+        "burn": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "burning_bush_night": {
+      "image": "panoramas/burning_bush_night.png",
+      "frameWidth": 180,
+      "frameHeight": 240,
+      "clips": {
+        "loop": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    }
+  }
+}
