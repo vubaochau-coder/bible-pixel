@@ -1,6 +1,6 @@
 # Kim chỉ nam dự án
 
-**Phiên bản:** 0.3.0 · **Ngày:** 2026-12-28 · **Trạng thái:** chờ duyệt các mục `[ĐỀ XUẤT]`
+**Phiên bản:** 1.1.0 · **Ngày:** 2026-12-28 · **Trạng thái:** đã duyệt
 
 File này là nguồn quyết định duy nhất của dự án. Code và tài liệu khác mâu thuẫn với nó thì file này đúng, hoặc phải sửa file này trước.
 
@@ -20,11 +20,11 @@ Sách truyện Kinh Thánh bằng pixel art trên điện thoại: chọn một 
 | Công nghệ | Flutter | `[CHỐT]` |
 | Application ID | `com.chauvb.biblepixel` (tên package Dart: `biblepixel`) | `[CHỐT]` |
 | Người đọc | Trẻ em | `[CHỐT]` |
-| Độ tuổi | Khoảng 6–10, đã biết đọc | `[ĐỀ XUẤT]` |
+| Độ tuổi | Khoảng 6–10, đã biết đọc | `[CHỐT]` |
 | Giọng đọc | Không có | `[CHỐT]` |
-| Ngôn ngữ | Tiếng Việt trước | `[ĐỀ XUẤT]` |
-| Mạng | Offline hoàn toàn, không tài khoản, không thu thập dữ liệu | `[ĐỀ XUẤT]` |
-| Tiền | Bản 1 miễn phí, không quảng cáo, không thanh toán. Xét lại sau khi có người dùng | `[ĐỀ XUẤT]` |
+| Ngôn ngữ | Tiếng Việt trước | `[CHỐT]` |
+| Mạng | Offline hoàn toàn, không tài khoản, không thu thập dữ liệu | `[CHỐT]` |
+| Tiền | Bản 1 miễn phí, không quảng cáo, không thanh toán. Xét lại sau khi có người dùng | `[CHỐT]` |
 
 **Không làm trong bản 1:** gameplay RPG, đố vui, tài khoản, giọng đọc, quảng cáo, thông báo đẩy, đồng bộ đám mây.
 
@@ -36,10 +36,10 @@ Sách truyện Kinh Thánh bằng pixel art trên điện thoại: chọn một 
 | Mặc định | **Chibi** nhìn từ trên kiểu RPG, mặt đơn giản, có cử động nhỏ | `[CHỐT]` |
 | Truyện hoặc trang cần trang nghiêm | **Toàn cảnh** 16-bit nhiều ánh sáng; dùng cho vài trang hoặc cả truyện | `[CHỐT]` |
 | Khung hội thoại | Có **avatar chi tiết**, là ảnh tĩnh | `[CHỐT]` |
-| Lời Thiên Chúa | Không avatar, không vẽ hình người; dùng ánh sáng và khung chữ riêng | `[ĐỀ XUẤT]` |
-| Thương Khó, Đóng Đinh | Cả truyện dùng Toàn cảnh, ít cử động | `[ĐỀ XUẤT]` |
+| Lời Thiên Chúa | Không avatar, không vẽ hình người; dùng ánh sáng và khung chữ riêng | `[CHỐT]` |
+| Thương Khó, Đóng Đinh | Cả truyện dùng Toàn cảnh, ít cử động | `[CHỐT]` |
 
-### Kích thước chuẩn `[ĐỀ XUẤT]`
+### Kích thước chuẩn `[CHỐT]`
 Đơn vị là pixel của tranh gốc. App tự phóng to; không lưu ảnh đã phóng.
 
 | Tài nguyên | Kích thước | Ghi chú |
@@ -58,21 +58,22 @@ Sách truyện Kinh Thánh bằng pixel art trên điện thoại: chọn một 
 
 ## 3. Nội dung
 
-1. Lời kể **tự viết**, không chép và không sửa nhẹ từ bản dịch hay sách khác. `[ĐỀ XUẤT]`
-2. Bám sát đoạn Kinh Thánh; **kể lại, không giảng giải**. `[ĐỀ XUẤT]`
-3. Câu thoại được phép phóng tác cho trẻ dễ hiểu, nhưng không thêm sự kiện. Riêng **lời Thiên Chúa và Chúa Giê-su** phải bám sát ý câu gốc. `[ĐỀ XUẤT]`
-4. Mỗi truyện ghi nguồn (sách, chương, câu); mỗi trang ghi câu gốc trong dữ liệu để đối chiếu. `[ĐỀ XUẤT]`
-5. Mỗi trang **tối đa 25 từ**; mỗi truyện 5–10 trang. `[ĐỀ XUẤT]`
-6. Chỉ chọn truyện mà Công giáo và Tin Lành đều có. `[ĐỀ XUẤT]`
-7. Cảnh bạo lực được kể nhẹ đi, không tả chi tiết, nhưng không đổi nội dung. `[ĐỀ XUẤT]`
+1. Lời kể **tự viết**, không chép và không sửa nhẹ từ bản dịch hay sách khác. `[CHỐT]`
+2. Bám sát đoạn Kinh Thánh; **kể lại, không giảng giải**. `[CHỐT]`
+3. Câu thoại được phép phóng tác cho trẻ dễ hiểu, nhưng không thêm sự kiện. Riêng **lời Thiên Chúa và Chúa Giê-su** phải bám sát ý câu gốc. `[CHỐT]`
+4. Mỗi truyện ghi nguồn (sách, chương, câu); mỗi trang ghi câu gốc trong dữ liệu để đối chiếu. `[CHỐT]`
+5. Mỗi trang **tối đa 25 từ**; mỗi truyện 5–10 trang. `[CHỐT]`
+6. Chỉ chọn truyện mà Công giáo và Tin Lành đều có. `[CHỐT]`
+7. Cảnh bạo lực được kể nhẹ đi, không tả chi tiết, nhưng không đổi nội dung. `[CHỐT]`
 8. Tên riêng và tên sách viết theo cách gọi **Công giáo**: Mô-sê, Khô-rếp, Xuất Hành. `[CHỐT]`
-9. Hình, font, âm thanh phải tự làm hoặc có giấy phép **cho phép dùng thương mại**; ghi nguồn vào `assets/CREDITS.md`. `[ĐỀ XUẤT]`
+9. Hình, font, âm thanh phải tự làm hoặc có giấy phép **cho phép dùng thương mại**; ghi nguồn vào `assets/CREDITS.md`. `[CHỐT]`
 
-## 4. Công nghệ `[ĐỀ XUẤT]`
+## 4. Công nghệ `[CHỐT]`
 
 | Việc | Chọn | Lý do |
 |---|---|---|
 | Flutter | 3.50.x stable (Dart 3.14) | Bản stable tại ngày viết; ghim phiên bản chính xác trong CI |
+| Giao diện | `material_ui` | Từ Flutter 3.50 mẫu dự án chính thức dùng package này cho Material |
 | Vẽ cảnh | `CustomPainter` + `Ticker` có sẵn | Chỉ có cử động lặp. Không cần game engine |
 | Trạng thái | `ChangeNotifier` + `ListenableBuilder` có sẵn | Trạng thái chỉ gồm trang hiện tại và truyện đã đọc |
 | Điều hướng | `Navigator` có sẵn | Bản 1 chỉ có 2 màn hình |
@@ -86,7 +87,7 @@ Sách truyện Kinh Thánh bằng pixel art trên điện thoại: chọn một 
 Muốn thêm một package: ghi vào nhật ký lý do, và vì sao công cụ có sẵn không đủ.
 **Khi nào xét lại Flame:** khi trẻ điều khiển được nhân vật, hoặc cần va chạm, camera.
 
-## 5. Kiến trúc `[ĐỀ XUẤT]`
+## 5. Kiến trúc `[CHỐT]`
 
 ```
 ┌───────────────────────────────┐
@@ -112,23 +113,24 @@ Muốn thêm một package: ghi vào nhật ký lý do, và vì sao công cụ c
 lib/
   main.dart               khởi tạo và nối các phần
   app.dart                theme, điều hướng
+  strings.dart            mọi chữ trên giao diện
   models/                 story, scene, page_text, sprite, character
-  data/                   story_repository, progress_store
+  data/                   json_node, story_repository, progress_store
   pixel/                  pixel_scale, sprite_cache, scene_view, pixel_panel, pixel_button
   features/library/       danh sách truyện
   features/reader/        màn đọc
 assets/
   catalog.json            thứ tự và nhóm truyện
-  characters.json         tên, avatar, sprite của nhân vật
+  characters.json         tên, avatar của nhân vật
   sprites.json            mô tả mọi sprite sheet
   stories/<id>.json       một file cho mỗi truyện
-  art/avatars|characters|props|backgrounds|panoramas/
+  art/avatars|backgrounds|characters|covers|panoramas|props/
   CREDITS.md
 tool/art/                 script vẽ
 test/
 ```
 
-## 6. Class core `[ĐỀ XUẤT]`
+## 6. Class core `[CHỐT]`
 
 ### models/: dữ liệu bất biến
 | Class | Vai trò |
@@ -139,7 +141,7 @@ test/
 | `Scene` *(sealed)* | `ChibiScene` (nền + các `Actor`) hoặc `PanoramaScene` (một tranh toàn cảnh) |
 | `Actor` | Sprite nào, clip nào, đứng ở đâu, có lật ngang không |
 | `PageText` *(sealed)* | `Narration`, `Dialogue` (có người nói) hoặc `DivineSpeech` |
-| `Character` | Tên hiển thị, avatar, sprite |
+| `Character` | Tên hiển thị và avatar của người nói. Sprite do `Actor` chỉ định |
 | `SpriteSheet`, `SpriteClip` | File ảnh, cỡ khung hình; các khung hình của từng cử động |
 
 ```dart
@@ -166,6 +168,7 @@ Dùng `sealed` để khi thêm một loại mới, trình biên dịch chỉ ra 
 | Class | Vai trò |
 |---|---|
 | `StoryRepository` | Đọc JSON từ `AssetBundle`, trả về model. Nơi **duy nhất** biết định dạng JSON |
+| `JsonNode`, `ContentException` | Đọc JSON có kiểm tra kiểu; lỗi nêu rõ file và trường sai |
 | `ProgressStore` | Truyện đã đọc xong, trang đang đọc dở |
 
 ### pixel/
@@ -185,7 +188,7 @@ Dùng `sealed` để khi thêm một loại mới, trình biên dịch chỉ ra 
 | `ReaderController` | Trang hiện tại, tới, lui, báo đọc xong. Không chứa widget |
 | `PageTextBox` | `switch` theo `PageText` để chọn kiểu khung |
 
-## 7. Định dạng truyện `[ĐỀ XUẤT]`
+## 7. Định dạng truyện `[CHỐT]`
 
 ```json
 {
@@ -216,11 +219,35 @@ Dùng `sealed` để khi thêm một loại mới, trình biên dịch chỉ ra 
 }
 ```
 
+Ba file dùng chung:
+
+```json
+// catalog.json: "testament" là "old" hoặc "new"; "title" phải trùng với file truyện
+{ "schemaVersion": 1, "stories": [
+  { "id": "burning_bush", "title": "Bụi gai bốc cháy", "testament": "old", "cover": "burning_bush" }
+] }
+
+// characters.json
+{ "schemaVersion": 1, "characters": {
+  "moses": { "name": "Mô-sê", "avatar": "moses" }
+} }
+
+// sprites.json: khung hình xếp một hàng ngang, đánh số từ 0
+{ "schemaVersion": 1, "sprites": {
+  "moses": { "image": "characters/moses.png", "frameWidth": 24, "frameHeight": 24, "clips": { "idle": [0, 1] } }
+} }
+```
+
+(File thật không được có chú thích `//`.)
+
+- `text.type` là `narration` (có thể thêm `title`), `dialogue` hoặc `divine`.
+- Ảnh nền, bìa, avatar được gọi bằng tên file không đuôi; riêng `image` của sprite là đường dẫn từ `assets/art/`.
+- Trường lạ bị coi là lỗi, để không bỏ sót chỗ gõ sai.
 - `id` viết `snake_case` tiếng Anh, **không bao giờ đổi** sau khi phát hành vì tiến độ đọc được lưu theo nó.
 - `x`, `y` là vị trí điểm neo trên lưới 90 × 120.
 - Đổi định dạng theo cách làm hỏng file cũ: tăng `schemaVersion` và chuyển mọi file trong cùng một PR. App chỉ cần đọc phiên bản mới nhất, vì dữ liệu luôn đi kèm app.
 
-## 8. Quy tắc mở rộng `[ĐỀ XUẤT]`
+## 8. Quy tắc mở rộng `[CHỐT]`
 
 | Muốn thêm | Chỉ được động vào | Không được động vào |
 |---|---|---|
@@ -237,7 +264,7 @@ Dùng `sealed` để khi thêm một loại mới, trình biên dịch chỉ ra 
 
 **Một truyện được coi là xong khi:** test nội dung qua · đã đối chiếu từng trang với câu gốc · chủ dự án đã đọc và xem trên máy thật · nguồn tài nguyên đã ghi.
 
-## 9. Chuẩn code và kiểm thử `[ĐỀ XUẤT]`
+## 9. Chuẩn code và kiểm thử `[CHỐT]`
 
 - Tên file, class, biến: tiếng Anh. Nội dung truyện, tài liệu: tiếng Việt.
 - Chữ trên giao diện gom vào một file `strings.dart`; không viết rải rác trong widget.
@@ -250,20 +277,21 @@ Dùng `sealed` để khi thêm một loại mới, trình biên dịch chỉ ra 
 2. `PixelScale` với các bề ngang 720, 1080, 1220, 1440.
 3. `ReaderController`: trang đầu, trang cuối, đọc xong, mở lại trang dở.
 4. Widget test cho màn đọc với mỗi loại `PageText`.
+5. **Test kiến trúc**: kiểm tra luật phụ thuộc ở mục 5.
 
 **Git**
 - `main` luôn chạy được. Làm trên nhánh `feat/…`, `fix/…`, `story/…`, `docs/…`; gộp qua PR khi CI xanh.
 - Commit theo Conventional Commits: `feat:`, `fix:`, `story:`, `art:`, `docs:`, `test:`, `chore:`.
-- CI chạy `dart format --set-exit-if-changed`, `flutter analyze`, `flutter test`.
+- CI chạy `dart format --set-exit-if-changed`, `flutter analyze`, `flutter test` và build thử APK.
 - Không commit keystore, `key.properties` hay mật khẩu.
 
 ## 10. Phát hành
 
 - Target API: tối thiểu **36 (Android 16)**; Play [bắt buộc với app mới từ 31/08/2026](https://support.google.com/googleplay/android-developer/answer/11926878).
 - Khai báo trẻ em là đối tượng, theo [chính sách Families](https://support.google.com/googleplay/android-developer/answer/9893335); có trang chính sách quyền riêng tư và khai Data safety. Đọc lại bản chính sách mới nhất trước khi nộp.
-- `[ĐỀ XUẤT]` Bản release không xin quyền `INTERNET`, không có SDK phân tích hay quảng cáo.
-- `[ĐỀ XUẤT]` Thiết kế cho màn hình dọc. Máy tính bảng: giữ khung dọc ở giữa, hai bên là nền, vì Android 16 có thể bỏ qua khóa xoay trên màn hình lớn.
-- `[ĐỀ XUẤT]` Phiên bản app theo `MAJOR.MINOR.PATCH+build`: thêm truyện tăng MINOR, sửa lỗi tăng PATCH.
+- `[CHỐT]` Bản release không xin quyền `INTERNET`, không có SDK phân tích hay quảng cáo.
+- `[CHỐT]` Thiết kế cho màn hình dọc. Máy tính bảng: giữ khung dọc ở giữa, hai bên là nền, vì Android 16 có thể bỏ qua khóa xoay trên màn hình lớn.
+- `[CHỐT]` Phiên bản app theo `MAJOR.MINOR.PATCH+build`: thêm truyện tăng MINOR, sửa lỗi tăng PATCH.
 
 ### Câu hỏi còn mở
 | # | Câu hỏi | Tạm dùng |
@@ -282,8 +310,6 @@ Dùng `sealed` để khi thêm một loại mới, trình biên dịch chỉ ra 
 3. **Không xóa hay sửa dòng cũ.** Quyết định bị thay thì ghi dòng mới "thay cho D-xx".
 4. Thay đổi về code và về quy tắc liên quan nằm trong cùng một PR.
 
-Phiên bản 1.0.0 là khi mọi mục `[ĐỀ XUẤT]` đã được duyệt hoặc loại bỏ.
-
 ## 12. Nhật ký quyết định
 
 | Mã | Bản | Ngày | Quyết định | Lý do | Ai quyết |
@@ -298,3 +324,7 @@ Phiên bản 1.0.0 là khi mọi mục `[ĐỀ XUẤT]` đã được duyệt ho
 | D-08 | 0.1.0 | 2026-12-28 | Mọi thay đổi hướng dẫn phải có phiên bản và nhật ký | Theo dõi được quyết định | Chủ dự án |
 | D-09 | 0.2.0 | 2026-12-28 | Application ID là `com.chauvb.biblepixel` (đóng Q2) | Ngắn, hợp lệ, không gắn với tên hiển thị. Không đổi được sau khi lên Play | Chủ dự án |
 | D-10 | 0.3.0 | 2026-12-28 | Tên riêng viết theo cách gọi Công giáo (đóng Q3) | Cần một cách viết thống nhất cho mọi truyện | Chủ dự án |
+| D-11 | 1.0.0 | 2026-12-28 | Duyệt toàn bộ mục `[ĐỀ XUẤT]` của bản 0.3.0 | Đủ để bắt đầu dựng app | Chủ dự án |
+| D-12 | 1.1.0 | 2026-12-28 | Dùng package `material_ui` | Mẫu `flutter create` của 3.50 dùng package này thay cho Material trong SDK | Claude, khi dựng khung |
+| D-13 | 1.1.0 | 2026-12-28 | Bỏ `sprite` khỏi `Character` | `Actor` đã chỉ định sprite; giữ cả hai sẽ có hai nguồn cho một thông tin | Claude, khi dựng khung |
+| D-14 | 1.1.0 | 2026-12-28 | Chốt định dạng `catalog.json`, `characters.json`, `sprites.json`; trường lạ là lỗi | Kim chỉ nam trước đó chỉ mô tả file truyện | Claude, khi dựng khung |
