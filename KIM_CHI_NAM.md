@@ -1,6 +1,6 @@
 # Kim chỉ nam dự án
 
-**Phiên bản:** 1.8.0 · **Ngày:** 2026-12-29 · **Trạng thái:** đã duyệt
+**Phiên bản:** 1.9.0 · **Ngày:** 2026-12-29 · **Trạng thái:** đã duyệt
 
 File này là nguồn quyết định duy nhất của dự án. Code và tài liệu khác mâu thuẫn với nó thì file này đúng, hoặc phải sửa file này trước.
 
@@ -51,7 +51,7 @@ Sách truyện Kinh Thánh bằng pixel art trên điện thoại: chọn một 
 | Khung hình nhân vật | 24 × 24 | Điểm neo: giữa hai bàn chân |
 | Khung hình con vật, đồ vật | Bội số của 8 | Điểm neo: giữa cạnh dưới |
 | Avatar | 48 × 48 | 1 khung hình, không cử động |
-| Bìa truyện | 48 × 48 | Hiện trong danh sách |
+| Bìa truyện | 48 × 48 | Hiện trong danh sách, phóng gần 96 dp nhất theo số nguyên |
 
 - Phóng theo **số nguyên**, `FilterQuality.none`. Bề ngang dư thì cắt đều hai bên, vì vậy mới có vùng an toàn.
 - Cử động: 2–8 khung hình, 6 khung hình/giây, lặp liền mạch.
@@ -139,7 +139,7 @@ test/
 ### models/: dữ liệu bất biến
 | Class | Vai trò |
 |---|---|
-| `Catalog`, `StorySummary` | Danh sách truyện: id, tên, giao ước (Cựu/Tân Ước), ảnh bìa |
+| `Catalog`, `StorySummary` | Danh sách truyện: id, tên, nguồn, số trang, giao ước (Cựu/Tân Ước), ảnh bìa |
 | `Story` | Một truyện: thông tin, nguồn Kinh Thánh, danh sách `StoryPage` |
 | `StoryPage` | Một trang = **một `Scene` + một `PageText`** |
 | `Scene` *(sealed)* | `ChibiScene` (nền + các `Actor`) hoặc `PanoramaScene` (một tranh toàn cảnh) |
@@ -182,13 +182,14 @@ Dùng `sealed` để khi thêm một loại mới, trình biên dịch chỉ ra 
 | `SpriteCache` | Nạp, giữ và giải phóng `ui.Image` |
 | `SceneView` | Widget nhận một `Scene`, giữ **một** `Ticker` duy nhất cho cả cảnh |
 | `ScenePainter` | Vẽ nền, rồi các actor theo thứ tự `y` tăng dần |
-| `PixelPanel`, `PixelButton`, `PixelColors` | Khung vàng, nút bấm, bảng màu |
+| `PixelPanel`, `PixelButton`, `PixelIconView`, `PixelColors` | Khung vàng, nút bấm, biểu tượng, bảng màu |
 | `FutureView` | Chờ nạp dữ liệu; lỗi được báo lên `FlutterError`, người đọc thấy một câu ngắn |
 
 ### features/
 | Class | Vai trò |
 |---|---|
 | `LibraryScreen` | Danh sách truyện chia Cựu Ước / Tân Ước. Mở truyện qua callback `onOpenStory`; `app.dart` nối với màn đọc |
+| `StoryCard` | Thẻ khung vàng của một truyện: bìa, tên, nguồn, trang đang đọc dở, dấu đã đọc. Chạm chỗ nào cũng mở truyện |
 | `ReaderScreen` | `SceneView` ở trên, `PageTextBox` ở dưới |
 | `ReaderController` | Trang hiện tại, tới, lui, báo đọc xong. Không chứa widget |
 | `PageTextBox` | `switch` theo `PageText` để chọn kiểu khung |
@@ -197,7 +198,7 @@ Dùng `sealed` để khi thêm một loại mới, trình biên dịch chỉ ra 
 
 ```json
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "id": "burning_bush",
   "title": "Bụi gai bốc cháy",
   "reference": "Xuất Hành 3,1-12",
@@ -227,18 +228,19 @@ Dùng `sealed` để khi thêm một loại mới, trình biên dịch chỉ ra 
 Ba file dùng chung:
 
 ```json
-// catalog.json: "testament" là "old" hoặc "new"; "title" phải trùng với file truyện
-{ "schemaVersion": 1, "stories": [
-  { "id": "burning_bush", "title": "Bụi gai bốc cháy", "testament": "old", "cover": "burning_bush" }
+// catalog.json: "testament" là "old" hoặc "new"; "title", "reference", "pageCount" phải khớp với file truyện
+{ "schemaVersion": 2, "stories": [
+  { "id": "burning_bush", "title": "Bụi gai bốc cháy", "reference": "Xuất Hành 3,1-12", "pageCount": 10,
+    "testament": "old", "cover": "burning_bush" }
 ] }
 
 // characters.json
-{ "schemaVersion": 1, "characters": {
+{ "schemaVersion": 2, "characters": {
   "moses": { "name": "Mô-sê", "avatar": "moses" }
 } }
 
 // sprites.json: khung hình xếp một hàng ngang, đánh số từ 0
-{ "schemaVersion": 1, "sprites": {
+{ "schemaVersion": 2, "sprites": {
   "moses": { "image": "characters/moses.png", "frameWidth": 24, "frameHeight": 24, "clips": { "idle": [0, 1] } }
 } }
 ```
@@ -279,7 +281,7 @@ Ba file dùng chung:
 - Nút bấm tối thiểu 48 dp; chữ theo cỡ chữ hệ thống, dài quá thì khung chữ cuộn được.
 
 **Test bắt buộc**
-1. **Test nội dung**, tự chạy qua *mọi* truyện: đọc được, id không trùng, mọi sprite, clip, nhân vật, ảnh đều tồn tại, actor nằm trong khung, có nguồn, tối đa 25 từ mỗi trang.
+1. **Test nội dung**, tự chạy qua *mọi* truyện: đọc được, id không trùng, mọi sprite, clip, nhân vật, ảnh đều tồn tại, actor nằm trong khung, có nguồn, khớp với catalog, tối đa 25 từ mỗi trang.
 2. `PixelScale` với các bề ngang 720, 1080, 1220, 1440.
 3. `ReaderController`: trang đầu, trang cuối, đọc xong, mở lại trang dở.
 4. Widget test cho màn đọc với mỗi loại `PageText`.
@@ -348,3 +350,4 @@ Ba file dùng chung:
 | D-23 | 1.6.0 | 2026-12-29 | Chibi đứng yên chỉ gật đầu 1 pixel thay vì nhún cả người | Nhún cả người trông quá mạnh; 1 pixel là mức nhỏ nhất của tranh | Chủ dự án (ý tưởng), Claude (cách làm) |
 | D-24 | 1.7.0 | 2026-12-29 | Giữ nguyên lời trang 6 "Bụi gai bốc cháy" (Xh 3,5), là ngoại lệ cho mục 3.1 | Câu này rất giống một bản dịch tiếng Việt; chủ dự án đã xem hai câu thay thế và chọn giữ câu cũ | Chủ dự án |
 | D-25 | 1.8.0 | 2026-12-29 | CI chạy theo PR, bỏ qua PR chỉ sửa tài liệu, không kiểm lại trên `main` bộ file đã qua, có cache Gradle | Có kết quả nhanh hơn, bớt lượt chạy trùng; theo cách làm của repo busloop | Chủ dự án (yêu cầu), Claude (cách làm) |
+| D-26 | 1.9.0 | 2026-12-29 | Màn danh sách dùng thẻ khung vàng, bìa to, có nguồn và tiến độ đọc. `catalog.json` thêm `reference` và `pageCount`; `schemaVersion` lên 2 | Menu cũ không cùng phong cách với màn đọc; trẻ chọn truyện bằng hình. Ghi trong catalog để một truyện hỏng không làm hỏng cả danh sách | Chủ dự án (duyệt bản mẫu), Claude (cách làm) |

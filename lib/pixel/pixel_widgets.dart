@@ -143,6 +143,55 @@ enum PixelIcon {
   const PixelIcon(this.rows);
 
   final List<String> rows;
+
+  int get columns => rows.first.length;
+
+  void _paint(Canvas canvas, Offset origin, double dot, Color color) {
+    final paint = Paint()
+      ..isAntiAlias = false
+      ..color = color;
+    for (final (y, row) in rows.indexed) {
+      for (var x = 0; x < columns; x++) {
+        if (row[x] == '#') {
+          canvas.drawRect(
+            origin + Offset(x * dot, y * dot) & Size.square(dot),
+            paint,
+          );
+        }
+      }
+    }
+  }
+}
+
+/// Một [PixelIcon] đứng riêng, không bấm được.
+class PixelIconView extends StatelessWidget {
+  const PixelIconView(this.icon, {required this.color, super.key});
+
+  static const double _dot = 2;
+
+  final PixelIcon icon;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) => CustomPaint(
+    size: Size(icon.columns * _dot, icon.rows.length * _dot),
+    painter: _IconPainter(icon, color),
+  );
+}
+
+class _IconPainter extends CustomPainter {
+  const _IconPainter(this.icon, this.color);
+
+  final PixelIcon icon;
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) =>
+      icon._paint(canvas, Offset.zero, PixelIconView._dot, color);
+
+  @override
+  bool shouldRepaint(_IconPainter old) =>
+      old.icon != icon || old.color != color;
 }
 
 class PixelButton extends StatelessWidget {
@@ -216,21 +265,11 @@ class _ButtonPainter extends CustomPainter {
     );
 
     const dot = 3.0;
-    final columns = icon.rows.first.length;
     final origin = Offset(
-      ((size.width - columns * dot) / 2).roundToDouble(),
+      ((size.width - icon.columns * dot) / 2).roundToDouble(),
       ((size.height - icon.rows.length * dot) / 2).roundToDouble(),
     );
-    for (final (y, row) in icon.rows.indexed) {
-      for (var x = 0; x < columns; x++) {
-        if (row[x] == '#') {
-          fill(
-            origin + Offset(x * dot, y * dot) & const Size.square(dot),
-            PixelColors.text,
-          );
-        }
-      }
-    }
+    icon._paint(canvas, origin, dot, PixelColors.text);
   }
 
   @override

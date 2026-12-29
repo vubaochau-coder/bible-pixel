@@ -57,6 +57,15 @@ class _Checker {
       if (story.title != summary.title) {
         errors.add('$id: tên truyện khác tên trong catalog');
       }
+      if (story.reference != summary.reference) {
+        errors.add('$id: nguồn khác nguồn trong catalog');
+      }
+      if (story.pages.length != summary.pageCount) {
+        errors.add(
+          '$id: catalog ghi ${summary.pageCount} trang, '
+          'truyện có ${story.pages.length}',
+        );
+      }
       if (story.pages.length < _minPages || story.pages.length > _maxPages) {
         errors.add(
           '$id: có ${story.pages.length} trang, phải từ $_minPages đến $_maxPages',

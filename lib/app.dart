@@ -5,6 +5,7 @@ import 'package:biblepixel/features/reader/reader_screen.dart';
 import 'package:biblepixel/pixel/pixel_widgets.dart';
 import 'package:biblepixel/pixel/sprite_cache.dart';
 import 'package:biblepixel/strings.dart';
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 class BiblePixelApp extends StatelessWidget {
@@ -31,6 +32,11 @@ class BiblePixelApp extends StatelessWidget {
             brightness: Brightness.dark,
             surface: PixelColors.navy,
           ),
+        ),
+        // Nền luôn tối nên biểu tượng trên thanh trạng thái luôn sáng.
+        builder: (_, child) => AnnotatedRegion<SystemUiOverlayStyle>(
+          value: SystemUiOverlayStyle.light,
+          child: child!,
         ),
         home: Builder(
           builder: (context) => LibraryScreen(

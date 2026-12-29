@@ -13,7 +13,7 @@ import 'package:flutter/services.dart';
 final class StoryRepository {
   const StoryRepository(this._bundle);
 
-  static const int schemaVersion = 1;
+  static const int schemaVersion = 2;
 
   final AssetBundle _bundle;
 
@@ -79,11 +79,20 @@ final class StoryRepository {
   }
 
   StorySummary _summary(JsonNode node) {
-    node.allowOnly({'id', 'title', 'testament', 'cover'});
+    node.allowOnly({
+      'id',
+      'title',
+      'reference',
+      'pageCount',
+      'testament',
+      'cover',
+    });
     final testament = node['testament'];
     return StorySummary(
       id: node['id'].string,
       title: node['title'].string,
+      reference: node['reference'].string,
+      pageCount: node['pageCount'].integer,
       testament: switch (testament.string) {
         'old' => Testament.oldTestament,
         'new' => Testament.newTestament,

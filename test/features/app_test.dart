@@ -24,7 +24,10 @@ Future<void> settle(WidgetTester tester) async {
 
 void main() {
   late ProgressStore progress;
-  setUp(() async => progress = await memoryProgress());
+  setUp(() async {
+    rootBundle.clear(); // bộ nhớ đệm của test trước làm test sau treo
+    progress = await memoryProgress();
+  });
 
   Future<void> open(WidgetTester tester, AssetBundle bundle) async {
     await tester.pumpWidget(BiblePixelApp(bundle: bundle, progress: progress));
@@ -53,6 +56,45 @@ void main() {
       expect(find.text(Strings.oldTestament), findsOneWidget);
       expect(find.text('Bụi gai bốc cháy'), findsOneWidget);
       expect(find.text(Strings.newTestament), findsNothing);
+      expect(find.text('Xuất Hành 3,1-12'), findsOneWidget);
+      expect(find.text(Strings.finished), findsNothing);
+      expect(find.textContaining('Trang'), findsNothing);
+    });
+
+    testWidgets('thẻ hiện trang đọc dở và đã đọc', (tester) async {
+      await progress.markFinished('burning_bush');
+      await progress.savePage('burning_bush', 2); // đang đọc lại
+      await open(tester, SampleContent().bundle());
+      expect(find.text(Strings.pageOf(3, 5)), findsOne);
+      expect(find.text(Strings.finished), findsOne);
+    });
+
+    testWidgets('trang đã lưu vượt quá truyện thì hiện trang cuối', (
+      tester,
+    ) async {
+      await progress.savePage('burning_bush', 8);
+      await open(tester, SampleContent().bundle());
+      expect(find.text(Strings.pageOf(5, 5)), findsOne);
+    });
+
+    testWidgets('chạm vào bìa cũng mở truyện', (tester) async {
+      await open(tester, SampleContent().bundle());
+      await tester.tap(find.byType(Image));
+      await settle(tester);
+      expect(find.byType(SceneView), findsOne);
+    });
+
+    testWidgets('không tràn trên màn hình nhỏ, chữ to', (tester) async {
+      tester.view
+        ..physicalSize = const Size(640, 1136)
+        ..devicePixelRatio = 2;
+      tester.platformDispatcher.textScaleFactorTestValue = 2;
+      addTearDown(tester.view.reset);
+      addTearDown(tester.platformDispatcher.clearAllTestValues);
+      await progress.markFinished('burning_bush');
+      await progress.savePage('burning_bush', 3);
+      await open(tester, rootBundle); // tràn khung là test lỗi
+      expect(find.text(Strings.finished), findsOne);
     });
 
     testWidgets('chưa có truyện', (tester) async {
