@@ -38,7 +38,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
   @override
   Widget build(BuildContext context) {
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle.dark,
+      value: SystemUiOverlayStyle.light,
       child: Scaffold(
         body: FutureView(
           load: widget.repository.loadCatalog,
@@ -76,7 +76,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
             Strings.appName,
             textAlign: TextAlign.center,
             style: TextStyle(
-              color: PixelColors.brown,
+              color: PixelColors.text,
               fontSize: 28,
               fontWeight: FontWeight.bold,
             ),
@@ -115,14 +115,14 @@ class _SectionHeading extends StatelessWidget {
     padding: const EdgeInsets.only(top: 16, bottom: 10),
     child: Row(
       children: [
-        Container(width: 8, height: 8, color: PixelColors.brown),
+        Container(width: 8, height: 8, color: PixelColors.text),
         const SizedBox(width: 10),
         Semantics(
           header: true,
           child: Text(
             title,
             style: const TextStyle(
-              color: PixelColors.brown,
+              color: PixelColors.text,
               fontSize: 18,
               fontWeight: FontWeight.bold,
             ),

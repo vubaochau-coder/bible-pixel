@@ -39,7 +39,7 @@ Sách truyện Kinh Thánh bằng pixel art trên điện thoại: chọn một 
 | Người đang nói | Trong cảnh chibi có mũi tên trắng nhấp nhô trên đầu người đang nói | `[CHỐT]` |
 | Lời Thiên Chúa | Không avatar, không vẽ hình người. Khung chữ sáng có tia sáng, viền kép và tên "Thiên Chúa"; trên tranh có ánh sáng từ trên chiếu xuống | `[CHỐT]` |
 | Ngày và đêm | Mọi tranh trong một truyện cùng thời điểm trong ngày, trừ khi câu chuyện chuyển sang lúc khác | `[CHỐT]` |
-| Nền app và menu | Nền xanh trời nhạt, thẻ màu giấy, chữ nâu. Dấu "Đã đọc" là biểu tượng nét mịn màu xanh lá, không phải pixel | `[CHỐT]` |
+| Nền app và menu | Nền xanh biển vừa `#5189B0`, chữ trên nền màu kem; thẻ màu giấy, chữ nâu. Dấu "Đã đọc" là biểu tượng nét mịn màu xanh lá, không phải pixel | `[CHỐT]` |
 | Thương Khó, Đóng Đinh | Cả truyện dùng Toàn cảnh, ít cử động | `[CHỐT]` |
 
 ### Kích thước chuẩn `[CHỐT]`
@@ -352,4 +352,4 @@ Ba file dùng chung:
 | D-24 | 1.7.0 | 2026-12-29 | Giữ nguyên lời trang 6 "Bụi gai bốc cháy" (Xh 3,5), là ngoại lệ cho mục 3.1 | Câu này rất giống một bản dịch tiếng Việt; chủ dự án đã xem hai câu thay thế và chọn giữ câu cũ | Chủ dự án |
 | D-25 | 1.8.0 | 2026-12-29 | CI chạy theo PR, bỏ qua PR chỉ sửa tài liệu, không kiểm lại trên `main` bộ file đã qua, có cache Gradle | Có kết quả nhanh hơn, bớt lượt chạy trùng; theo cách làm của repo busloop | Chủ dự án (yêu cầu), Claude (cách làm) |
 | D-26 | 1.9.0 | 2026-12-29 | Màn danh sách dùng thẻ khung vàng, bìa to, có nguồn và tiến độ đọc. `catalog.json` thêm `reference` và `pageCount`; `schemaVersion` lên 2 | Menu cũ không cùng phong cách với màn đọc; trẻ chọn truyện bằng hình. Ghi trong catalog để một truyện hỏng không làm hỏng cả danh sách | Chủ dự án (duyệt bản mẫu), Claude (cách làm) |
-| D-27 | 1.10.0 | 2026-12-29 | Nền app đổi từ xanh đậm sang xanh trời nhạt, thẻ truyện màu giấy; dấu "Đã đọc" dùng nét mịn. Khung chữ màn đọc giữ màu tối | Sáng và thân thiện hơn với trẻ. Khung chữ tối giúp lời Thiên Chúa (khung sáng, D-21) vẫn nổi bật | Chủ dự án (yêu cầu), Claude (chọn màu) |
+| D-27 | 1.10.0 | 2026-12-29 | Nền app đổi từ xanh đậm sang xanh biển vừa, thẻ truyện màu giấy; dấu "Đã đọc" dùng nét mịn. Khung chữ màn đọc giữ màu tối | Sáng và thân thiện hơn với trẻ; đã thử xanh trời nhạt nhưng quá sáng. Khung chữ tối giúp lời Thiên Chúa (khung sáng, D-21) vẫn nổi bật | Chủ dự án (chọn màu trong ba phương án) |

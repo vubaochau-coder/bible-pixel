@@ -5,8 +5,8 @@ import 'package:flutter/widgets.dart';
 abstract final class PixelColors {
   static const ink = Color(0xFF1A1024);
   static const navy = Color(0xFF18213F);
-  static const sky = Color(0xFFCBE9F7);
-  static const paper = Color(0xFFFFFBF0);
+  static const sky = Color(0xFF5189B0);
+  static const paper = Color(0xFFFBF1DC);
   static const track = Color(0xFFE6D9BE);
   static const green = Color(0xFF2E7D4F);
   static const gold = Color(0xFFC98A3C);
