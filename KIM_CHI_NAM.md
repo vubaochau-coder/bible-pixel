@@ -1,6 +1,6 @@
 # Kim chỉ nam dự án
 
-**Phiên bản:** 1.7.0 · **Ngày:** 2026-12-29 · **Trạng thái:** đã duyệt
+**Phiên bản:** 1.8.0 · **Ngày:** 2026-12-29 · **Trạng thái:** đã duyệt
 
 File này là nguồn quyết định duy nhất của dự án. Code và tài liệu khác mâu thuẫn với nó thì file này đúng, hoặc phải sửa file này trước.
 
@@ -289,6 +289,9 @@ Ba file dùng chung:
 - `main` luôn chạy được. Làm trên nhánh `feat/…`, `fix/…`, `story/…`, `docs/…`; gộp qua PR khi CI xanh.
 - Commit theo Conventional Commits: `feat:`, `fix:`, `story:`, `art:`, `docs:`, `test:`, `chore:`.
 - CI chạy `dart format --set-exit-if-changed`, `flutter analyze`, `flutter test` và build thử APK.
+- CI chạy cho PR vào `main` và cho `main`, chỉ khi có thay đổi ở code, tài nguyên, cấu hình build hoặc chính CI. PR chỉ sửa tài liệu không cần CI.
+- Sau khi gộp, `main` không kiểm lại bộ file mà CI của PR đã kiểm; khác bộ file, hoặc đổi thứ quyết định cache, thì chạy đầy đủ.
+- Repo là public: workflow chỉ có quyền đọc và không dùng `pull_request_target`.
 - Không commit keystore, `key.properties` hay mật khẩu.
 
 ## 10. Phát hành
@@ -344,3 +347,4 @@ Ba file dùng chung:
 | D-22 | 1.5.0 | 2026-12-29 | Tranh trong một truyện phải cùng thời điểm trong ngày; tranh và bìa "Bụi gai bốc cháy" đổi sang ban ngày | Cảnh chibi ban ngày mà toàn cảnh ban đêm gây khó hiểu | Chủ dự án |
 | D-23 | 1.6.0 | 2026-12-29 | Chibi đứng yên chỉ gật đầu 1 pixel thay vì nhún cả người | Nhún cả người trông quá mạnh; 1 pixel là mức nhỏ nhất của tranh | Chủ dự án (ý tưởng), Claude (cách làm) |
 | D-24 | 1.7.0 | 2026-12-29 | Giữ nguyên lời trang 6 "Bụi gai bốc cháy" (Xh 3,5), là ngoại lệ cho mục 3.1 | Câu này rất giống một bản dịch tiếng Việt; chủ dự án đã xem hai câu thay thế và chọn giữ câu cũ | Chủ dự án |
+| D-25 | 1.8.0 | 2026-12-29 | CI chạy theo PR, bỏ qua PR chỉ sửa tài liệu, không kiểm lại trên `main` bộ file đã qua, có cache Gradle | Có kết quả nhanh hơn, bớt lượt chạy trùng; theo cách làm của repo busloop | Chủ dự án (yêu cầu), Claude (cách làm) |

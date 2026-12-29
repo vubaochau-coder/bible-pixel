@@ -1,20 +1,83 @@
 name: CI
 
+# Chỉ chạy khi thay đổi có thể ảnh hưởng tới format, analyze, test hoặc bản
+# build. Thêm thư mục code mới, hoặc file mà test đọc tới, thì thêm vào `paths`.
+#
+# Repo public: chỉ dùng `pull_request`, không dùng `pull_request_target`, để PR
+# từ fork không có quyền ghi và không đọc được secret.
 on:
+  pull_request:
+    branches: [main]
+    paths: &code
+      - 'lib/**'
+      - 'test/**'
+      - 'assets/**'
+      - 'android/**'
+      - 'pubspec.yaml'
+      - 'pubspec.lock'
+      - 'analysis_options.yaml'
+      - '.github/workflows/ci.yml'
   push:
+    branches: [main]
+    paths: *code
 
 permissions:
   contents: read
 
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
   FLUTTER_VERSION: 3.50.4
 
 jobs:
+  # Sau khi gộp PR, `main` thường có đúng bộ file mà CI của PR vừa kiểm. Job này
+  # so mã cây file với dấu `ci-passed-<tree>` do job `passed` để lại; trùng thì
+  # không kiểm lại.
+  gate:
+    name: Skip if already tested in a PR
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      run: ${{ steps.decide.outputs.run }}
+    steps:
+      - id: decide
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          REPO_ID: ${{ github.repository_id }}
+          BEFORE: ${{ github.event.before }}
+          SHA: ${{ github.sha }}
+        run: |
+          # Gọi API lỗi thì coi như chưa kiểm: chạy đầy đủ.
+          already_tested() {
+            tree=$(gh api "repos/$REPO/commits/$SHA" --jq .commit.tree.sha) || return 1
+            changed=$(gh api "repos/$REPO/compare/$BEFORE...$SHA" --jq '.files[].filename') || return 1
+            # PR chỉ đọc được cache của `main`, nên `main` phải tự làm mới cache
+            # khi các file quyết định khóa cache thay đổi.
+            if grep -qE '^(pubspec\.lock|\.github/workflows/ci\.yml|android/.*gradle.*)$' <<< "$changed"; then
+              echo "Cache inputs changed: full run."
+              return 1
+            fi
+            # Bỏ qua dấu từ fork: PR từ fork có thể tự sửa workflow để tạo dấu giả.
+            found=$(gh api "repos/$REPO/actions/artifacts?name=ci-passed-$tree&per_page=100" \
+              --jq "[.artifacts[] | select((.expired | not) and .workflow_run.head_repository_id == $REPO_ID)] | length") || return 1
+            echo "Tree $tree: $found passing PR run(s)."
+            [ "$found" -gt 0 ]
+          }
+          if already_tested; then run=false; else run=true; fi
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+
   check:
+    name: Format, analyze, test
+    needs: gate
+    # Với PR, `gate` bị bỏ qua nên output rỗng và job này vẫn chạy.
+    if: ${{ !cancelled() && needs.gate.outputs.run != 'false' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -29,6 +92,9 @@ jobs:
       - run: flutter test
 
   android:
+    name: Build APK
+    needs: gate
+    if: ${{ !cancelled() && needs.gate.outputs.run != 'false' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -37,9 +103,34 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
+          cache: gradle
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: ${{ env.FLUTTER_VERSION }}
           cache: true
       - run: flutter pub get --enforce-lockfile
-      - run: flutter build apk --debug
+      # Chỉ để chắc là build được, nên một kiến trúc là đủ.
+      - run: flutter build apk --debug --target-platform android-arm64
+
+  passed:
+    name: Remember tested tree
+    needs: [check, android]
+    # Phải ghi rõ kết quả: `success()` tính cả `gate`, vốn bị bỏ qua ở PR.
+    if: ${{ !cancelled() && github.event_name == 'pull_request' && needs.check.result == 'success' && needs.android.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - id: tree
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # GITHUB_SHA của PR là bản ghép thử với `main`.
+          tree=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq .commit.tree.sha)
+          echo "sha=$tree" >> "$GITHUB_OUTPUT"
+          echo "$tree" > "$RUNNER_TEMP/ci-passed.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ci-passed-${{ steps.tree.outputs.sha }}
+          path: ${{ runner.temp }}/ci-passed.txt
+          retention-days: 7
+          overwrite: true
