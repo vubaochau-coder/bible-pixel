@@ -1,6 +1,6 @@
 # Kim chỉ nam dự án
 
-**Phiên bản:** 1.3.0 · **Ngày:** 2026-12-29 · **Trạng thái:** đã duyệt
+**Phiên bản:** 1.4.0 · **Ngày:** 2026-12-29 · **Trạng thái:** đã duyệt
 
 File này là nguồn quyết định duy nhất của dự án. Code và tài liệu khác mâu thuẫn với nó thì file này đúng, hoặc phải sửa file này trước.
 
@@ -334,3 +334,4 @@ Ba file dùng chung:
 | D-16 | 1.2.0 | 2026-12-29 | Qua trang bằng nút hoặc vuốt ngang, không phải chạm vào hình | Trẻ hay chạm vào nhân vật, dễ qua trang ngoài ý muốn | Claude, khi làm màn đọc |
 | D-17 | 1.2.0 | 2026-12-29 | Mở truyện thì về trang đang đọc dở; đọc xong thì lần sau bắt đầu lại từ đầu | Tiện đọc tiếp, và đọc lại được | Claude, khi làm màn đọc |
 | D-18 | 1.3.0 | 2026-12-29 | "Bụi gai bốc cháy" trang 2 không nhắc thiên sứ của Chúa (Xh 3,2) | Giữ câu ngắn cho trẻ; tranh cũng không vẽ thiên sứ | Chủ dự án |
+| D-19 | 1.4.0 | 2026-12-29 | Ngoại lệ một lần cho mục 9: gộp PR #1 và PR #2 (kèm PR ghi dòng này) khi CI chưa xanh | GitHub Actions không khởi động vì vấn đề thanh toán, không phải lỗi code; format, analyze và test đã chạy lại ngoài CI và đều qua. Các PR sau vẫn cần CI xanh | Chủ dự án |
