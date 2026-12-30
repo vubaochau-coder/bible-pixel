@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:biblepixel/data/progress_store.dart';
 import 'package:biblepixel/data/story_repository.dart';
+import 'package:biblepixel/features/reader/page_dots.dart';
 import 'package:biblepixel/features/reader/page_text_box.dart';
 import 'package:biblepixel/features/reader/reader_controller.dart';
 import 'package:biblepixel/models/character.dart';
@@ -182,20 +183,12 @@ class _ReaderScreenState extends State<ReaderScreen> {
             controller.index + 1,
             controller.story.pages.length,
           ),
-          child: Wrap(
-            alignment: WrapAlignment.center,
-            spacing: 6,
-            runSpacing: 6,
-            children: [
-              for (var i = 0; i < controller.story.pages.length; i++)
-                Container(
-                  width: 8,
-                  height: 8,
-                  color: i == controller.index
-                      ? PixelColors.orange
-                      : const Color(0xFF7682A8),
-                ),
-            ],
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 8),
+            child: PageDots(
+              index: controller.index,
+              count: controller.story.pages.length,
+            ),
           ),
         ),
       ),
