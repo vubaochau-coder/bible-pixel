@@ -504,6 +504,158 @@
           7
         ]
       }
+    },
+    "kneeling_moses": {
+      "image": "characters/kneeling_moses.png",
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "clips": {
+        "pray": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "bow": [
+          2,
+          2,
+          2,
+          2,
+          3,
+          3,
+          3,
+          3
+        ]
+      }
+    },
+    "kneeling_man": {
+      "image": "characters/kneeling_man.png",
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "clips": {
+        "pray": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "bow": [
+          2,
+          2,
+          2,
+          2,
+          3,
+          3,
+          3,
+          3
+        ]
+      }
+    },
+    "kneeling_man_2": {
+      "image": "characters/kneeling_man_2.png",
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "clips": {
+        "pray": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "bow": [
+          2,
+          2,
+          2,
+          2,
+          3,
+          3,
+          3,
+          3
+        ]
+      }
+    },
+    "kneeling_woman": {
+      "image": "characters/kneeling_woman.png",
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "clips": {
+        "pray": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "bow": [
+          2,
+          2,
+          2,
+          2,
+          3,
+          3,
+          3,
+          3
+        ]
+      }
+    },
+    "kneeling_child": {
+      "image": "characters/kneeling_child.png",
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "clips": {
+        "pray": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "bow": [
+          2,
+          2,
+          2,
+          2,
+          3,
+          3,
+          3,
+          3
+        ]
+      }
+    },
+    "army_far": {
+      "image": "props/army_far.png",
+      "frameWidth": 40,
+      "frameHeight": 24,
+      "clips": {
+        "advance": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
     }
   }
 }

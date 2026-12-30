@@ -19,7 +19,7 @@
           {
             "sprite": "cloud_pillar_day",
             "clip": "drift",
-            "x": 72,
+            "x": 74,
             "y": 58
           },
           {
@@ -102,7 +102,7 @@
       },
       "text": {
         "type": "narration",
-        "body": "Vua Pha-ra-ô tiếc vì đã để họ đi. Ông đem đoàn xe ngựa và quân lính đuổi theo."
+        "body": "Vua Pha-ra-ô tiếc vì đã để họ đi. Ông đem đoàn xe ngựa và quân lính đuổi theo, đến tận bờ biển."
       }
     },
     {
@@ -118,39 +118,61 @@
             "y": 40
           },
           {
-            "sprite": "moses_staff",
-            "clip": "idle",
-            "x": 26,
-            "y": 74,
-            "character": "moses"
+            "sprite": "waves_day",
+            "clip": "ripple",
+            "x": 45,
+            "y": 40
+          },
+          {
+            "sprite": "cloud_pillar_day",
+            "clip": "drift",
+            "x": 74,
+            "y": 58
+          },
+          {
+            "sprite": "army_far",
+            "clip": "advance",
+            "x": 18,
+            "y": 60
+          },
+          {
+            "sprite": "tent",
+            "clip": "still",
+            "x": 16,
+            "y": 118
           },
           {
             "sprite": "israelite_man",
             "clip": "point",
-            "x": 55,
-            "y": 74,
-            "character": "israelite",
-            "flip": true
+            "x": 40,
+            "y": 80,
+            "character": "israelite"
           },
           {
             "sprite": "israelite_woman",
             "clip": "idle",
-            "x": 74,
-            "y": 82,
-            "flip": true
+            "x": 20,
+            "y": 86
           },
           {
             "sprite": "israelite_child",
             "clip": "idle",
-            "x": 62,
-            "y": 96,
-            "flip": true
+            "x": 40,
+            "y": 97
           },
           {
             "sprite": "israelite_man_2",
             "clip": "idle",
-            "x": 38,
-            "y": 106
+            "x": 56,
+            "y": 111
+          },
+          {
+            "sprite": "moses_staff",
+            "clip": "idle",
+            "x": 70,
+            "y": 78,
+            "character": "moses",
+            "flip": true
           }
         ]
       },
@@ -173,39 +195,61 @@
             "y": 40
           },
           {
-            "sprite": "moses_staff",
-            "clip": "raise",
-            "x": 26,
-            "y": 74,
-            "character": "moses"
+            "sprite": "waves_day",
+            "clip": "ripple",
+            "x": 45,
+            "y": 40
+          },
+          {
+            "sprite": "cloud_pillar_day",
+            "clip": "drift",
+            "x": 74,
+            "y": 58
+          },
+          {
+            "sprite": "army_far",
+            "clip": "advance",
+            "x": 22,
+            "y": 60
+          },
+          {
+            "sprite": "tent",
+            "clip": "still",
+            "x": 16,
+            "y": 118
           },
           {
             "sprite": "israelite_man",
             "clip": "idle",
-            "x": 55,
-            "y": 74,
-            "character": "israelite",
-            "flip": true
+            "x": 40,
+            "y": 80,
+            "character": "israelite"
           },
           {
             "sprite": "israelite_woman",
             "clip": "idle",
-            "x": 74,
-            "y": 82,
-            "flip": true
+            "x": 20,
+            "y": 86
           },
           {
             "sprite": "israelite_child",
             "clip": "idle",
-            "x": 62,
-            "y": 96,
-            "flip": true
+            "x": 40,
+            "y": 97
           },
           {
             "sprite": "israelite_man_2",
             "clip": "idle",
-            "x": 38,
-            "y": 106
+            "x": 56,
+            "y": 111
+          },
+          {
+            "sprite": "moses_staff",
+            "clip": "raise",
+            "x": 70,
+            "y": 78,
+            "character": "moses",
+            "flip": true
           }
         ]
       },
@@ -228,17 +272,60 @@
             "y": 40
           },
           {
+            "sprite": "cloud_pillar_day",
+            "clip": "drift",
+            "x": 74,
+            "y": 58
+          },
+          {
+            "sprite": "army_far",
+            "clip": "advance",
+            "x": 24,
+            "y": 60
+          },
+          {
+            "sprite": "tent",
+            "clip": "still",
+            "x": 16,
+            "y": 118
+          },
+          {
             "sprite": "moses_staff",
             "clip": "idle",
-            "x": 45,
+            "x": 50,
             "y": 84,
-            "character": "moses"
+            "character": "moses",
+            "flip": true
+          },
+          {
+            "sprite": "israelite_man",
+            "clip": "idle",
+            "x": 12,
+            "y": 82
+          },
+          {
+            "sprite": "israelite_woman",
+            "clip": "idle",
+            "x": 28,
+            "y": 94
+          },
+          {
+            "sprite": "israelite_child",
+            "clip": "idle",
+            "x": 38,
+            "y": 108
+          },
+          {
+            "sprite": "israelite_man_2",
+            "clip": "idle",
+            "x": 56,
+            "y": 114
           },
           {
             "sprite": "divine_light",
             "clip": "shine",
-            "x": 45,
-            "y": 88
+            "x": 49,
+            "y": 87
           }
         ]
       },
@@ -248,7 +335,7 @@
       }
     },
     {
-      "verse": "Xh 14,19-20",
+      "verse": "Xh 13,21; 14,19-20",
       "scene": {
         "type": "chibi",
         "background": "seashore_night",
@@ -312,7 +399,7 @@
       },
       "text": {
         "type": "narration",
-        "body": "Cột mây dời ra phía sau, đứng chắn giữa hai bên. Suốt đêm, quân Ai Cập không thể đến gần."
+        "body": "Cột mây dẫn đường liền dời ra phía sau, chắn giữa hai bên. Suốt đêm, quân Ai Cập không thể đến gần."
       }
     },
     {
@@ -328,7 +415,7 @@
       }
     },
     {
-      "verse": "Xh 14,22",
+      "verse": "Xh 14,22.29",
       "scene": {
         "type": "chibi",
         "background": "sea_path_night",
@@ -386,7 +473,7 @@
       },
       "text": {
         "type": "narration",
-        "body": "Mọi người bước xuống, đi trên lối khô ráo. Hai bên là hai bức tường nước cao vút!"
+        "body": "Mọi người đi qua lòng biển trên lối khô ráo, sang tận bờ bên kia. Hai bên là hai bức tường nước cao vút!"
       }
     },
     {
@@ -414,42 +501,45 @@
             "y": 40
           },
           {
-            "sprite": "moses_staff",
-            "clip": "raise",
+            "sprite": "divine_light",
+            "clip": "shine",
             "x": 45,
-            "y": 74,
-            "character": "moses"
+            "y": 72
           },
           {
-            "sprite": "israelite_man",
-            "clip": "cheer",
-            "x": 22,
-            "y": 82
+            "sprite": "kneeling_man",
+            "clip": "pray",
+            "x": 26,
+            "y": 76
           },
           {
-            "sprite": "israelite_woman",
-            "clip": "cheer",
+            "sprite": "kneeling_woman",
+            "clip": "bow",
+            "x": 64,
+            "y": 76
+          },
+          {
+            "sprite": "kneeling_child",
+            "clip": "pray",
+            "x": 45,
+            "y": 84
+          },
+          {
+            "sprite": "kneeling_moses",
+            "clip": "bow",
             "x": 68,
-            "y": 82,
-            "flip": true
+            "y": 96
           },
           {
-            "sprite": "israelite_child",
-            "clip": "cheer",
+            "sprite": "kneeling_man_2",
+            "clip": "pray",
+            "x": 22,
+            "y": 96
+          },
+          {
+            "sprite": "kneeling_man",
+            "clip": "bow",
             "x": 46,
-            "y": 100
-          },
-          {
-            "sprite": "israelite_man_2",
-            "clip": "cheer",
-            "x": 66,
-            "y": 106,
-            "flip": true
-          },
-          {
-            "sprite": "sheep",
-            "clip": "graze",
-            "x": 24,
             "y": 108
           }
         ]

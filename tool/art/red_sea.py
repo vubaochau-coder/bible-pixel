@@ -112,8 +112,11 @@ def people(colours, face=None):
             figure(colours, pointing), figure(colours, pointing, 1)]
 
 
+CHILD_COLOURS = dict(k=INK, h='6b3f28', s='eeb07c', m='e0b04c', r='b5533f')
+
+
 def child():
-    colours = dict(k=INK, h='6b3f28', s='eeb07c', m='e0b04c', r='b5533f')
+    colours = CHILD_COLOURS
     frames = []
     for legs, bob, cheer in ((None, 0, 0), (None, 1, 0), (0, 0, 0), (1, 1, 0), (None, 0, 1), (None, 1, 1)):
         rows = CHILD[:]
@@ -129,6 +132,64 @@ def child():
                 for y in range(9, 17):
                     put(a, x - 1, y, INK); put(a, x + 1, y, INK); put(a, x, y, 'eeb07c' if y < 11 else 'e0b04c')
                 put(a, x, 8, INK)
+        frames.append(a)
+    return frames
+
+
+KNEEL = '''....kkkkkkk.....
+...kwwwwwwwk....
+..kwwwwwwwwwk...
+..krrrrrrrrrk...
+..kwwwwwwwwwk...
+..kwwwwwwwwwk...
+..kwwwwwwwwwk...
+...kwwwwwwwk....
+..kukwwwwwkuk...
+.kuuukkkkkuuuk..
+.kuuuuuuuuuuuk..
+.kuuuuuuuuuuuk..
+.kmuuuuuuuuumk..
+..kmmmmmmmmmk...
+...kkkkkkkkk....'''.split()
+KNEEL_CHILD = '''...kkkkkk...
+..khhhhhhk..
+.khhhhhhhhk.
+.khhhhhhhhk.
+.khhhhhhhhk.
+..khhhhhhk..
+..kmkkkkmk..
+.kmmmmmmmmk.
+.kmmmmmmmmk.
+.krrrrrrrrk.
+..kkkkkkkk..'''.split()
+
+
+def kneeling(colours, small=False, veil=False):
+    """Quỳ, quay lưng lại: 0-1 giơ tay cầu nguyện, 2-3 cúi lạy."""
+    base = KNEEL_CHILD if small else KNEEL[:]
+    if veil:
+        base[3] = base[2]
+        base[8] = '..kwwwwwwwwwk...'
+        base[9] = '.kuwwwwwwwwwuk..'
+        base[10] = '.kuuwwwwwwwuuk..'
+    neck = 5 if small else 7
+    frames = []
+    for bow in (0, 1, 3, 4):  # đầu hạ thấp bấy nhiêu pixel, thân đứng yên
+        rows = ['.' * len(base[0])] * bow + base[:neck - bow] + base[neck:]
+        a = np.zeros((24, 24, 4), np.uint8)
+        shadow(a, 11, 5.5 if small else 8, 2)
+        if bow < 2:  # hai tay giơ lên cầu nguyện, vẽ trước để thân che vai
+            y, reach, inner = (12, 7, 4) if small else (8, 9, 5)
+            for side in (-1, 1):
+                hand, elbow = (11 + side * reach, y), (11 + side * reach, y + 4)
+                shoulder = (11 + side * inner, y + 8)
+                for dx, dy in ((-1, 0), (1, 0), (0, -1), (0, 1), (-1, 1), (1, 1)):
+                    for p, q in ((hand, elbow), (elbow, shoulder)):
+                        stroke(a, (p[0] + dx, p[1] + dy), (q[0] + dx, q[1] + dy), INK)
+                for dy in (0, 1):
+                    stroke(a, (elbow[0], elbow[1] + dy - 1), (shoulder[0], shoulder[1] + dy - 1), colours['m'])
+                stroke(a, hand, (hand[0], y + 2), colours['s'])
+        over(a, sprite(rows, colours, 24, 24, 5 if small else 4, 22 - len(rows)), 0, 0)
         frames.append(a)
     return frames
 
@@ -529,6 +590,23 @@ def army(c, dy, vx, hy, t):
                     c.px(x + i, y + j - len(rows) + (t // 2 + x) % 2 - dy, '3a2338')
 
 
+def army_far(t):
+    """Quân Ai Cập từ xa kéo đến, bụi mù phía sau."""
+    a = np.zeros((24, 40, 4), np.uint8)
+    r = np.random.RandomState(3)
+    for i in range(12):
+        x, y = 3 + r.uniform(0, 24), 21 - r.uniform(0, 9)
+        q = 1 + .18 * math.sin(2 * math.pi * t / 8 + i)
+        disc(a, x, y, 5 * q, 3 * q, ('c9a261', 'dcc08a', 'ecd8a8')[i % 3])
+    for x, y, near in ((2, 12, 0), (13, 11, 0), (22, 14, 1), (6, 21, 1), (24, 23, 1)):
+        rows = CHARIOT_FAR[near]
+        for j, row in enumerate(rows):
+            for i, ch in enumerate(row):
+                if ch == 'k':
+                    put(a, x + i, y + j - len(rows) + (t // 2 + x) % 2, '5a2f34' if j < 2 else '3a2338')
+    return a
+
+
 def red_sea(t, closing):
     return np.concatenate([draw_sea(t, 0, closing)[:40], draw_sea(t, 40, closing)])
 
@@ -592,6 +670,12 @@ if __name__ == '__main__':
         save(f'props/waves_{kind}', [waves(t, kind) for t in range(8)])
     save('props/water_wall', [water_wall(t) for t in range(8)])
     save('props/tent', [tent()])
+    save('props/army_far', [army_far(t) for t in range(8)])
+    save('characters/kneeling_moses', kneeling(MOSES_COLOURS))
+    save('characters/kneeling_man', kneeling(MAN))
+    save('characters/kneeling_man_2', kneeling(MAN2))
+    save('characters/kneeling_woman', kneeling(WOMAN, veil=True))
+    save('characters/kneeling_child', kneeling(CHILD_COLOURS, small=True))
     save('props/cloud_pillar_day', [cloud_pillar(t, False) for t in range(8)])
     save('props/cloud_pillar_night', [cloud_pillar(t, True) for t in range(8)])
     save('characters/moses_staff', moses_staff())
