@@ -1,0 +1,1154 @@
+{
+  "schemaVersion": 2,
+  "id": "adam_eve",
+  "title": "A-đam và E-và",
+  "reference": "Sáng Thế 2,7 – 3,24",
+  "pages": [
+    {
+      "verse": "St 2,7",
+      "scene": {
+        "type": "chibi",
+        "background": "bare_ground",
+        "actors": [
+          {
+            "sprite": "adam_forming",
+            "clip": "breathe",
+            "x": 45,
+            "y": 82
+          },
+          {
+            "sprite": "divine_light",
+            "clip": "shine",
+            "x": 45,
+            "y": 81
+          }
+        ]
+      },
+      "text": {
+        "type": "narration",
+        "title": "A-đam và E-và",
+        "body": "Thiên Chúa lấy bụi đất nặn ra một con người, rồi thổi hơi thở vào. Thế là người ấy được sống. Đó là A-đam."
+      }
+    },
+    {
+      "verse": "St 2,8-9",
+      "scene": {
+        "type": "panorama",
+        "sprite": "eden_view",
+        "clip": "loop"
+      },
+      "text": {
+        "type": "narration",
+        "body": "Thiên Chúa trồng cho A-đam một khu vườn ở Ê-đen, có đủ thứ cây đẹp và trái ngon. Ngay giữa vườn là cây trường sinh."
+      }
+    },
+    {
+      "verse": "St 2,9.15",
+      "scene": {
+        "type": "chibi",
+        "background": "eden_clearing",
+        "actors": [
+          {
+            "sprite": "tree_of_life",
+            "clip": "glow",
+            "x": 22,
+            "y": 62
+          },
+          {
+            "sprite": "tree_of_knowledge",
+            "clip": "still",
+            "x": 64,
+            "y": 66
+          },
+          {
+            "sprite": "adam_garden",
+            "clip": "point",
+            "x": 40,
+            "y": 94,
+            "character": "adam"
+          },
+          {
+            "sprite": "flower_bed",
+            "clip": "still",
+            "x": 66,
+            "y": 102
+          }
+        ]
+      },
+      "text": {
+        "type": "narration",
+        "body": "Gần đó còn có cây biết điều thiện điều ác. Thiên Chúa giao cho A-đam việc trồng trọt và trông nom khu vườn."
+      }
+    },
+    {
+      "verse": "St 2,16-17",
+      "scene": {
+        "type": "chibi",
+        "background": "eden_clearing",
+        "actors": [
+          {
+            "sprite": "tree_of_life",
+            "clip": "glow",
+            "x": 20,
+            "y": 58
+          },
+          {
+            "sprite": "tree_of_knowledge",
+            "clip": "still",
+            "x": 66,
+            "y": 62
+          },
+          {
+            "sprite": "adam_garden",
+            "clip": "idle",
+            "x": 44,
+            "y": 86,
+            "character": "adam"
+          },
+          {
+            "sprite": "divine_light",
+            "clip": "shine",
+            "x": 44,
+            "y": 87
+          },
+          {
+            "sprite": "flower_bed",
+            "clip": "still",
+            "x": 53,
+            "y": 95
+          }
+        ]
+      },
+      "text": {
+        "type": "divine",
+        "body": "Trái cây trong vườn, con cứ ăn. Riêng cây biết điều thiện điều ác thì đừng. Ngày nào con ăn, chắc chắn con sẽ chết."
+      }
+    },
+    {
+      "verse": "St 2,18",
+      "scene": {
+        "type": "chibi",
+        "background": "eden_clearing",
+        "actors": [
+          {
+            "sprite": "sheep",
+            "clip": "graze",
+            "x": 16,
+            "y": 76
+          },
+          {
+            "sprite": "adam_garden",
+            "clip": "idle",
+            "x": 46,
+            "y": 82,
+            "character": "adam"
+          },
+          {
+            "sprite": "divine_light",
+            "clip": "shine",
+            "x": 46,
+            "y": 83
+          },
+          {
+            "sprite": "flower_bed",
+            "clip": "still",
+            "x": 53,
+            "y": 90
+          }
+        ]
+      },
+      "text": {
+        "type": "divine",
+        "body": "A-đam sống một mình như thế không tốt. Ta sẽ làm ra một người xứng hợp để giúp đỡ A-đam."
+      }
+    },
+    {
+      "verse": "St 2,19-20",
+      "scene": {
+        "type": "panorama",
+        "sprite": "eden_naming",
+        "clip": "loop"
+      },
+      "text": {
+        "type": "narration",
+        "body": "Thiên Chúa lấy đất nặn ra muông thú, chim trời, rồi dẫn đến cho A-đam đặt tên. Nhưng chẳng loài nào xứng hợp với ông."
+      }
+    },
+    {
+      "verse": "St 2,21-22",
+      "scene": {
+        "type": "chibi",
+        "background": "eden_clearing",
+        "actors": [
+          {
+            "sprite": "adam_sleeping",
+            "clip": "breathe",
+            "x": 26,
+            "y": 90
+          },
+          {
+            "sprite": "eve_garden",
+            "clip": "idle",
+            "x": 60,
+            "y": 88,
+            "character": "eve",
+            "flip": true
+          },
+          {
+            "sprite": "divine_light",
+            "clip": "shine",
+            "x": 60,
+            "y": 88
+          },
+          {
+            "sprite": "flower_bed",
+            "clip": "still",
+            "x": 50,
+            "y": 104
+          }
+        ]
+      },
+      "text": {
+        "type": "narration",
+        "body": "Thiên Chúa cho A-đam ngủ thật say. Người lấy một xương sườn của ông, làm thành một người nữ. Đó là E-và."
+      }
+    },
+    {
+      "verse": "St 2,22-23",
+      "scene": {
+        "type": "chibi",
+        "background": "eden_clearing",
+        "actors": [
+          {
+            "sprite": "adam_garden",
+            "clip": "arms_up",
+            "x": 32,
+            "y": 84,
+            "character": "adam"
+          },
+          {
+            "sprite": "eve_garden",
+            "clip": "idle",
+            "x": 58,
+            "y": 84,
+            "character": "eve",
+            "flip": true
+          },
+          {
+            "sprite": "flower_bed",
+            "clip": "still",
+            "x": 53,
+            "y": 94
+          }
+        ]
+      },
+      "text": {
+        "type": "dialogue",
+        "character": "adam",
+        "body": "A, đây rồi! Xương thịt nàng chính là xương thịt của tôi. Nàng được lấy ra từ tôi!"
+      }
+    },
+    {
+      "verse": "St 2,24-25",
+      "scene": {
+        "type": "panorama",
+        "sprite": "eden_together",
+        "clip": "loop"
+      },
+      "text": {
+        "type": "narration",
+        "body": "Vì thế, người nam rời cha mẹ, gắn bó với vợ, hai người nên một. Lúc ấy, họ ở trần mà không xấu hổ."
+      }
+    },
+    {
+      "verse": "St 3,1",
+      "scene": {
+        "type": "chibi",
+        "background": "eden_clearing",
+        "actors": [
+          {
+            "sprite": "tree_of_life",
+            "clip": "glow",
+            "x": 20,
+            "y": 60
+          },
+          {
+            "sprite": "tree_of_knowledge",
+            "clip": "still",
+            "x": 60,
+            "y": 72
+          },
+          {
+            "sprite": "serpent_tree",
+            "clip": "sway",
+            "x": 50,
+            "y": 73,
+            "character": "serpent"
+          },
+          {
+            "sprite": "eve_garden",
+            "clip": "idle",
+            "x": 30,
+            "y": 92,
+            "character": "eve"
+          },
+          {
+            "sprite": "flower_bed",
+            "clip": "still",
+            "x": 53,
+            "y": 102
+          }
+        ]
+      },
+      "text": {
+        "type": "narration",
+        "body": "Trong các loài vật Thiên Chúa làm ra, rắn là loài xảo quyệt nhất. Một hôm, nó đến bắt chuyện với E-và."
+      }
+    },
+    {
+      "verse": "St 3,1",
+      "scene": {
+        "type": "chibi",
+        "background": "eden_clearing",
+        "actors": [
+          {
+            "sprite": "tree_of_life",
+            "clip": "glow",
+            "x": 20,
+            "y": 60
+          },
+          {
+            "sprite": "tree_of_knowledge",
+            "clip": "still",
+            "x": 60,
+            "y": 72
+          },
+          {
+            "sprite": "serpent_tree",
+            "clip": "sway",
+            "x": 50,
+            "y": 73,
+            "character": "serpent"
+          },
+          {
+            "sprite": "eve_garden",
+            "clip": "idle",
+            "x": 33,
+            "y": 92,
+            "character": "eve"
+          },
+          {
+            "sprite": "flower_bed",
+            "clip": "still",
+            "x": 53,
+            "y": 102
+          }
+        ]
+      },
+      "text": {
+        "type": "dialogue",
+        "character": "serpent",
+        "body": "Này bà, Thiên Chúa cấm ông bà ăn tất cả trái cây ở đây, thật vậy sao?"
+      }
+    },
+    {
+      "verse": "St 3,2-3",
+      "scene": {
+        "type": "chibi",
+        "background": "eden_clearing",
+        "actors": [
+          {
+            "sprite": "tree_of_life",
+            "clip": "glow",
+            "x": 20,
+            "y": 60
+          },
+          {
+            "sprite": "tree_of_knowledge",
+            "clip": "still",
+            "x": 60,
+            "y": 72
+          },
+          {
+            "sprite": "serpent_tree",
+            "clip": "sway",
+            "x": 50,
+            "y": 73,
+            "character": "serpent"
+          },
+          {
+            "sprite": "eve_garden",
+            "clip": "point",
+            "x": 33,
+            "y": 92,
+            "character": "eve"
+          },
+          {
+            "sprite": "flower_bed",
+            "clip": "still",
+            "x": 53,
+            "y": 102
+          }
+        ]
+      },
+      "text": {
+        "type": "dialogue",
+        "character": "eve",
+        "body": "Không, chúng tôi được ăn chứ! Chỉ cây ở giữa vườn là Thiên Chúa dặn đừng ăn, đừng đụng vào, kẻo phải chết."
+      }
+    },
+    {
+      "verse": "St 3,4-5",
+      "scene": {
+        "type": "chibi",
+        "background": "eden_clearing",
+        "actors": [
+          {
+            "sprite": "tree_of_life",
+            "clip": "glow",
+            "x": 20,
+            "y": 60
+          },
+          {
+            "sprite": "tree_of_knowledge",
+            "clip": "still",
+            "x": 60,
+            "y": 72
+          },
+          {
+            "sprite": "serpent_tree",
+            "clip": "sway",
+            "x": 50,
+            "y": 73,
+            "character": "serpent"
+          },
+          {
+            "sprite": "eve_garden",
+            "clip": "idle",
+            "x": 36,
+            "y": 92,
+            "character": "eve"
+          },
+          {
+            "sprite": "flower_bed",
+            "clip": "still",
+            "x": 53,
+            "y": 102
+          }
+        ]
+      },
+      "text": {
+        "type": "dialogue",
+        "character": "serpent",
+        "body": "Làm gì mà chết! Thiên Chúa biết hễ ăn vào, mắt ông bà sẽ mở ra, biết điều thiện điều ác như thần thánh."
+      }
+    },
+    {
+      "verse": "St 3,6",
+      "scene": {
+        "type": "chibi",
+        "background": "eden_clearing",
+        "actors": [
+          {
+            "sprite": "tree_of_life",
+            "clip": "glow",
+            "x": 20,
+            "y": 60
+          },
+          {
+            "sprite": "tree_of_knowledge",
+            "clip": "still",
+            "x": 60,
+            "y": 72
+          },
+          {
+            "sprite": "serpent_tree",
+            "clip": "sway",
+            "x": 50,
+            "y": 73,
+            "character": "serpent"
+          },
+          {
+            "sprite": "eve_garden",
+            "clip": "fruit",
+            "x": 32,
+            "y": 92,
+            "character": "eve"
+          },
+          {
+            "sprite": "adam_garden",
+            "clip": "idle",
+            "x": 58,
+            "y": 93,
+            "character": "adam",
+            "flip": true
+          },
+          {
+            "sprite": "flower_bed",
+            "clip": "still",
+            "x": 53,
+            "y": 103
+          }
+        ]
+      },
+      "text": {
+        "type": "narration",
+        "body": "E-và thấy trái cây vừa đẹp vừa ngon mắt, lại làm mình khôn ngoan. Bà hái ăn, rồi đưa cho A-đam. Ông cũng ăn."
+      }
+    },
+    {
+      "verse": "St 3,7",
+      "scene": {
+        "type": "chibi",
+        "background": "eden_clearing",
+        "actors": [
+          {
+            "sprite": "tree_of_life",
+            "clip": "glow",
+            "x": 20,
+            "y": 60
+          },
+          {
+            "sprite": "tree_of_knowledge",
+            "clip": "still",
+            "x": 60,
+            "y": 72
+          },
+          {
+            "sprite": "eve_leaves",
+            "clip": "idle",
+            "x": 32,
+            "y": 94,
+            "character": "eve"
+          },
+          {
+            "sprite": "adam_leaves",
+            "clip": "idle",
+            "x": 56,
+            "y": 96,
+            "character": "adam",
+            "flip": true
+          }
+        ]
+      },
+      "text": {
+        "type": "narration",
+        "body": "Mắt hai người liền mở ra. Nhận ra mình đang ở trần, họ kết lá vả lại để che thân."
+      }
+    },
+    {
+      "verse": "St 3,8",
+      "scene": {
+        "type": "chibi",
+        "background": "eden_grove",
+        "actors": [
+          {
+            "sprite": "eve_leaves",
+            "clip": "idle",
+            "x": 34,
+            "y": 78,
+            "character": "eve"
+          },
+          {
+            "sprite": "adam_leaves",
+            "clip": "idle",
+            "x": 54,
+            "y": 79,
+            "character": "adam"
+          },
+          {
+            "sprite": "hiding_bush",
+            "clip": "still",
+            "x": 45,
+            "y": 88
+          },
+          {
+            "sprite": "wind",
+            "clip": "blow",
+            "x": 45,
+            "y": 112
+          }
+        ]
+      },
+      "text": {
+        "type": "narration",
+        "body": "Gió thổi qua khu vườn. Nghe tiếng Thiên Chúa đang đi dạo, hai vợ chồng vội trốn vào giữa đám cây."
+      }
+    },
+    {
+      "verse": "St 3,9",
+      "scene": {
+        "type": "chibi",
+        "background": "eden_grove",
+        "actors": [
+          {
+            "sprite": "eve_leaves",
+            "clip": "idle",
+            "x": 38,
+            "y": 76,
+            "character": "eve"
+          },
+          {
+            "sprite": "adam_leaves",
+            "clip": "idle",
+            "x": 54,
+            "y": 77,
+            "character": "adam",
+            "flip": true
+          },
+          {
+            "sprite": "hiding_bush",
+            "clip": "still",
+            "x": 45,
+            "y": 88
+          },
+          {
+            "sprite": "divine_light",
+            "clip": "shine",
+            "x": 45,
+            "y": 88
+          }
+        ]
+      },
+      "text": {
+        "type": "divine",
+        "body": "A-đam, con đang ở đâu?"
+      }
+    },
+    {
+      "verse": "St 3,10",
+      "scene": {
+        "type": "chibi",
+        "background": "eden_grove",
+        "actors": [
+          {
+            "sprite": "eve_leaves",
+            "clip": "idle",
+            "x": 28,
+            "y": 78,
+            "character": "eve"
+          },
+          {
+            "sprite": "hiding_bush",
+            "clip": "still",
+            "x": 28,
+            "y": 88
+          },
+          {
+            "sprite": "adam_leaves",
+            "clip": "idle",
+            "x": 58,
+            "y": 92,
+            "character": "adam"
+          }
+        ]
+      },
+      "text": {
+        "type": "dialogue",
+        "character": "adam",
+        "body": "Con nghe tiếng Ngài trong vườn. Con sợ, vì con đang ở trần, nên con đi trốn."
+      }
+    },
+    {
+      "verse": "St 3,11",
+      "scene": {
+        "type": "chibi",
+        "background": "eden_grove",
+        "actors": [
+          {
+            "sprite": "eve_leaves",
+            "clip": "idle",
+            "x": 28,
+            "y": 78,
+            "character": "eve"
+          },
+          {
+            "sprite": "hiding_bush",
+            "clip": "still",
+            "x": 28,
+            "y": 88
+          },
+          {
+            "sprite": "adam_leaves",
+            "clip": "idle",
+            "x": 58,
+            "y": 92,
+            "character": "adam"
+          },
+          {
+            "sprite": "divine_light",
+            "clip": "shine",
+            "x": 58,
+            "y": 88
+          }
+        ]
+      },
+      "text": {
+        "type": "divine",
+        "body": "Ai nói cho con biết là con ở trần? Con đã ăn trái cây Ta dặn đừng ăn, phải không?"
+      }
+    },
+    {
+      "verse": "St 3,12",
+      "scene": {
+        "type": "chibi",
+        "background": "eden_grove",
+        "actors": [
+          {
+            "sprite": "eve_leaves",
+            "clip": "idle",
+            "x": 28,
+            "y": 86,
+            "character": "eve"
+          },
+          {
+            "sprite": "adam_leaves",
+            "clip": "point",
+            "x": 56,
+            "y": 92,
+            "character": "adam",
+            "flip": true
+          }
+        ]
+      },
+      "text": {
+        "type": "dialogue",
+        "character": "adam",
+        "body": "Người nữ mà Ngài cho ở với con đã đưa trái cây ấy cho con, nên con mới ăn."
+      }
+    },
+    {
+      "verse": "St 3,13",
+      "scene": {
+        "type": "chibi",
+        "background": "eden_grove",
+        "actors": [
+          {
+            "sprite": "eve_leaves",
+            "clip": "idle",
+            "x": 34,
+            "y": 88,
+            "character": "eve"
+          },
+          {
+            "sprite": "adam_leaves",
+            "clip": "idle",
+            "x": 62,
+            "y": 86,
+            "character": "adam",
+            "flip": true
+          },
+          {
+            "sprite": "divine_light",
+            "clip": "shine",
+            "x": 34,
+            "y": 88
+          }
+        ]
+      },
+      "text": {
+        "type": "divine",
+        "body": "E-và, con đã làm gì vậy?"
+      }
+    },
+    {
+      "verse": "St 3,13",
+      "scene": {
+        "type": "chibi",
+        "background": "eden_grove",
+        "actors": [
+          {
+            "sprite": "eve_leaves",
+            "clip": "point",
+            "x": 36,
+            "y": 88,
+            "character": "eve"
+          },
+          {
+            "sprite": "adam_leaves",
+            "clip": "idle",
+            "x": 16,
+            "y": 82,
+            "character": "adam"
+          },
+          {
+            "sprite": "serpent_ground",
+            "clip": "crawl",
+            "x": 66,
+            "y": 92,
+            "character": "serpent"
+          }
+        ]
+      },
+      "text": {
+        "type": "dialogue",
+        "character": "eve",
+        "body": "Tại con rắn đánh lừa con, nên con mới ăn."
+      }
+    },
+    {
+      "verse": "St 3,14",
+      "scene": {
+        "type": "chibi",
+        "background": "eden_grove",
+        "actors": [
+          {
+            "sprite": "eve_leaves",
+            "clip": "idle",
+            "x": 28,
+            "y": 76,
+            "character": "eve"
+          },
+          {
+            "sprite": "adam_leaves",
+            "clip": "idle",
+            "x": 14,
+            "y": 84,
+            "character": "adam"
+          },
+          {
+            "sprite": "serpent_ground",
+            "clip": "crawl",
+            "x": 56,
+            "y": 86,
+            "character": "serpent"
+          },
+          {
+            "sprite": "divine_light",
+            "clip": "shine",
+            "x": 56,
+            "y": 87
+          }
+        ]
+      },
+      "text": {
+        "type": "divine",
+        "body": "Rắn kia, vì ngươi đã làm thế, ngươi bị nguyền rủa hơn mọi loài vật. Suốt đời, ngươi phải bò bằng bụng, ăn bụi đất."
+      }
+    },
+    {
+      "verse": "St 3,15",
+      "scene": {
+        "type": "chibi",
+        "background": "eden_grove",
+        "actors": [
+          {
+            "sprite": "eve_leaves",
+            "clip": "idle",
+            "x": 30,
+            "y": 86,
+            "character": "eve"
+          },
+          {
+            "sprite": "serpent_ground",
+            "clip": "crawl",
+            "x": 60,
+            "y": 87,
+            "character": "serpent",
+            "flip": true
+          },
+          {
+            "sprite": "divine_light",
+            "clip": "shine",
+            "x": 46,
+            "y": 88
+          }
+        ]
+      },
+      "text": {
+        "type": "divine",
+        "body": "Ta đặt mối thù giữa ngươi và người nữ, giữa dòng dõi hai bên. Dòng dõi bà sẽ đánh đầu ngươi, ngươi cắn gót họ."
+      }
+    },
+    {
+      "verse": "St 3,16",
+      "scene": {
+        "type": "chibi",
+        "background": "eden_grove",
+        "actors": [
+          {
+            "sprite": "eve_leaves",
+            "clip": "idle",
+            "x": 45,
+            "y": 86,
+            "character": "eve"
+          },
+          {
+            "sprite": "adam_leaves",
+            "clip": "idle",
+            "x": 20,
+            "y": 92,
+            "character": "adam"
+          },
+          {
+            "sprite": "divine_light",
+            "clip": "shine",
+            "x": 45,
+            "y": 87
+          }
+        ]
+      },
+      "text": {
+        "type": "divine",
+        "body": "E-và, từ nay con sẽ rất vất vả khi mang thai, và phải đau đớn khi sinh con."
+      }
+    },
+    {
+      "verse": "St 3,17-19",
+      "scene": {
+        "type": "chibi",
+        "background": "eden_grove",
+        "actors": [
+          {
+            "sprite": "eve_leaves",
+            "clip": "idle",
+            "x": 18,
+            "y": 84,
+            "character": "eve"
+          },
+          {
+            "sprite": "adam_leaves",
+            "clip": "idle",
+            "x": 44,
+            "y": 88,
+            "character": "adam"
+          },
+          {
+            "sprite": "thorns",
+            "clip": "still",
+            "x": 70,
+            "y": 82
+          },
+          {
+            "sprite": "thorns",
+            "clip": "still",
+            "x": 68,
+            "y": 108
+          },
+          {
+            "sprite": "thorns",
+            "clip": "still",
+            "x": 24,
+            "y": 112
+          },
+          {
+            "sprite": "divine_light",
+            "clip": "shine",
+            "x": 44,
+            "y": 88
+          }
+        ]
+      },
+      "text": {
+        "type": "divine",
+        "body": "A-đam, vì con đã ăn trái Ta cấm, đất bị nguyền rủa, mọc đầy gai góc. Con phải đổ mồ hôi mới có cái ăn."
+      }
+    },
+    {
+      "verse": "St 3,19",
+      "scene": {
+        "type": "chibi",
+        "background": "eden_grove",
+        "actors": [
+          {
+            "sprite": "eve_leaves",
+            "clip": "idle",
+            "x": 26,
+            "y": 86,
+            "character": "eve"
+          },
+          {
+            "sprite": "adam_leaves",
+            "clip": "idle",
+            "x": 50,
+            "y": 88,
+            "character": "adam",
+            "flip": true
+          },
+          {
+            "sprite": "thorns",
+            "clip": "still",
+            "x": 70,
+            "y": 78
+          },
+          {
+            "sprite": "thorns",
+            "clip": "still",
+            "x": 70,
+            "y": 108
+          },
+          {
+            "sprite": "thorns",
+            "clip": "still",
+            "x": 20,
+            "y": 112
+          },
+          {
+            "sprite": "divine_light",
+            "clip": "shine",
+            "x": 48,
+            "y": 88
+          }
+        ]
+      },
+      "text": {
+        "type": "divine",
+        "body": "Rồi có ngày con sẽ trở về với đất, vì con được làm nên từ bụi đất."
+      }
+    },
+    {
+      "verse": "St 3,20",
+      "scene": {
+        "type": "chibi",
+        "background": "eden_clearing",
+        "actors": [
+          {
+            "sprite": "adam_leaves",
+            "clip": "point",
+            "x": 34,
+            "y": 84,
+            "character": "adam"
+          },
+          {
+            "sprite": "eve_leaves",
+            "clip": "idle",
+            "x": 60,
+            "y": 84,
+            "character": "eve",
+            "flip": true
+          },
+          {
+            "sprite": "sheep",
+            "clip": "graze",
+            "x": 70,
+            "y": 108,
+            "flip": true
+          },
+          {
+            "sprite": "flower_bed",
+            "clip": "still",
+            "x": 53,
+            "y": 95
+          }
+        ]
+      },
+      "text": {
+        "type": "narration",
+        "body": "A-đam gọi vợ là E-và, vì bà là mẹ của tất cả mọi người."
+      }
+    },
+    {
+      "verse": "St 3,21",
+      "scene": {
+        "type": "chibi",
+        "background": "eden_clearing",
+        "actors": [
+          {
+            "sprite": "adam_fur",
+            "clip": "idle",
+            "x": 32,
+            "y": 84,
+            "character": "adam"
+          },
+          {
+            "sprite": "eve_fur",
+            "clip": "idle",
+            "x": 56,
+            "y": 84,
+            "character": "eve",
+            "flip": true
+          },
+          {
+            "sprite": "divine_light",
+            "clip": "shine",
+            "x": 44,
+            "y": 87
+          }
+        ]
+      },
+      "text": {
+        "type": "narration",
+        "body": "Thiên Chúa làm áo bằng da cho hai vợ chồng, rồi mặc cho họ."
+      }
+    },
+    {
+      "verse": "St 3,22",
+      "scene": {
+        "type": "chibi",
+        "background": "eden_clearing",
+        "actors": [
+          {
+            "sprite": "tree_of_life",
+            "clip": "glow",
+            "x": 44,
+            "y": 72
+          },
+          {
+            "sprite": "adam_fur",
+            "clip": "idle",
+            "x": 66,
+            "y": 102,
+            "character": "adam",
+            "flip": true
+          },
+          {
+            "sprite": "eve_fur",
+            "clip": "idle",
+            "x": 26,
+            "y": 102,
+            "character": "eve"
+          },
+          {
+            "sprite": "divine_light",
+            "clip": "shine",
+            "x": 44,
+            "y": 73
+          }
+        ]
+      },
+      "text": {
+        "type": "divine",
+        "body": "Con người đã biết điều thiện điều ác như Chúng Ta. Đừng để họ hái cả trái cây trường sinh mà ăn, rồi sống mãi."
+      }
+    },
+    {
+      "verse": "St 3,23",
+      "scene": {
+        "type": "chibi",
+        "background": "eden_edge",
+        "actors": [
+          {
+            "sprite": "eve_fur",
+            "clip": "walk",
+            "x": 46,
+            "y": 80,
+            "character": "eve"
+          },
+          {
+            "sprite": "adam_fur",
+            "clip": "walk",
+            "x": 64,
+            "y": 86,
+            "character": "adam"
+          }
+        ]
+      },
+      "text": {
+        "type": "narration",
+        "body": "Thế rồi Thiên Chúa đuổi hai người ra khỏi vườn Ê-đen. Từ đây, A-đam phải cày cấy chính đất đã làm nên ông."
+      }
+    },
+    {
+      "verse": "St 3,24",
+      "scene": {
+        "type": "panorama",
+        "sprite": "eden_guarded",
+        "clip": "loop"
+      },
+      "text": {
+        "type": "narration",
+        "body": "Ở phía đông khu vườn, Người đặt các thiên thần Kê-ru-bim cùng lưỡi gươm sáng lóe, canh giữ đường đến cây trường sinh."
+      }
+    }
+  ]
+}

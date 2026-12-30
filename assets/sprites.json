@@ -969,6 +969,494 @@
           7
         ]
       }
+    },
+    "adam_garden": {
+      "image": "characters/adam_garden.png",
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "clips": {
+        "idle": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          10,
+          0
+        ],
+        "point": [
+          2,
+          2,
+          2,
+          3,
+          3,
+          3
+        ],
+        "arms_up": [
+          4,
+          4,
+          4,
+          5,
+          5,
+          5
+        ],
+        "fruit": [
+          6,
+          6,
+          6,
+          7,
+          7,
+          7
+        ]
+      }
+    },
+    "adam_leaves": {
+      "image": "characters/adam_leaves.png",
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "clips": {
+        "idle": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          10,
+          0
+        ],
+        "point": [
+          2,
+          2,
+          2,
+          3,
+          3,
+          3
+        ],
+        "arms_up": [
+          4,
+          4,
+          4,
+          5,
+          5,
+          5
+        ],
+        "fruit": [
+          6,
+          6,
+          6,
+          7,
+          7,
+          7
+        ],
+        "walk": [
+          0,
+          8,
+          8,
+          0,
+          9,
+          9
+        ]
+      }
+    },
+    "adam_fur": {
+      "image": "characters/adam_fur.png",
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "clips": {
+        "idle": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          10,
+          0
+        ],
+        "point": [
+          2,
+          2,
+          2,
+          3,
+          3,
+          3
+        ],
+        "arms_up": [
+          4,
+          4,
+          4,
+          5,
+          5,
+          5
+        ],
+        "fruit": [
+          6,
+          6,
+          6,
+          7,
+          7,
+          7
+        ],
+        "walk": [
+          0,
+          8,
+          8,
+          0,
+          9,
+          9
+        ]
+      }
+    },
+    "eve_garden": {
+      "image": "characters/eve_garden.png",
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "clips": {
+        "idle": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "point": [
+          2,
+          2,
+          2,
+          3,
+          3,
+          3
+        ],
+        "arms_up": [
+          4,
+          4,
+          4,
+          5,
+          5,
+          5
+        ],
+        "fruit": [
+          6,
+          6,
+          6,
+          7,
+          7,
+          7
+        ]
+      }
+    },
+    "eve_leaves": {
+      "image": "characters/eve_leaves.png",
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "clips": {
+        "idle": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "point": [
+          2,
+          2,
+          2,
+          3,
+          3,
+          3
+        ],
+        "arms_up": [
+          4,
+          4,
+          4,
+          5,
+          5,
+          5
+        ],
+        "fruit": [
+          6,
+          6,
+          6,
+          7,
+          7,
+          7
+        ],
+        "walk": [
+          0,
+          8,
+          8,
+          0,
+          9,
+          9
+        ]
+      }
+    },
+    "eve_fur": {
+      "image": "characters/eve_fur.png",
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "clips": {
+        "idle": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "point": [
+          2,
+          2,
+          2,
+          3,
+          3,
+          3
+        ],
+        "arms_up": [
+          4,
+          4,
+          4,
+          5,
+          5,
+          5
+        ],
+        "fruit": [
+          6,
+          6,
+          6,
+          7,
+          7,
+          7
+        ],
+        "walk": [
+          0,
+          8,
+          8,
+          0,
+          9,
+          9
+        ]
+      }
+    },
+    "adam_sleeping": {
+      "image": "characters/adam_sleeping.png",
+      "frameWidth": 40,
+      "frameHeight": 24,
+      "clips": {
+        "breathe": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "adam_forming": {
+      "image": "characters/adam_forming.png",
+      "frameWidth": 48,
+      "frameHeight": 40,
+      "clips": {
+        "breathe": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "serpent_tree": {
+      "image": "characters/serpent_tree.png",
+      "frameWidth": 56,
+      "frameHeight": 32,
+      "clips": {
+        "sway": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "serpent_ground": {
+      "image": "characters/serpent_ground.png",
+      "frameWidth": 32,
+      "frameHeight": 16,
+      "clips": {
+        "crawl": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "tree_of_life": {
+      "image": "props/tree_of_life.png",
+      "frameWidth": 56,
+      "frameHeight": 64,
+      "clips": {
+        "glow": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "tree_of_knowledge": {
+      "image": "props/tree_of_knowledge.png",
+      "frameWidth": 56,
+      "frameHeight": 64,
+      "clips": {
+        "still": [
+          0
+        ]
+      }
+    },
+    "hiding_bush": {
+      "image": "props/hiding_bush.png",
+      "frameWidth": 56,
+      "frameHeight": 24,
+      "clips": {
+        "still": [
+          0
+        ]
+      }
+    },
+    "flower_bed": {
+      "image": "props/flower_bed.png",
+      "frameWidth": 80,
+      "frameHeight": 16,
+      "clips": {
+        "still": [
+          0
+        ]
+      }
+    },
+    "thorns": {
+      "image": "props/thorns.png",
+      "frameWidth": 32,
+      "frameHeight": 24,
+      "clips": {
+        "still": [
+          0
+        ]
+      }
+    },
+    "wind": {
+      "image": "props/wind.png",
+      "frameWidth": 88,
+      "frameHeight": 64,
+      "clips": {
+        "blow": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "eden_view": {
+      "image": "panoramas/eden_view.png",
+      "frameWidth": 180,
+      "frameHeight": 240,
+      "clips": {
+        "loop": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "eden_naming": {
+      "image": "panoramas/eden_naming.png",
+      "frameWidth": 180,
+      "frameHeight": 240,
+      "clips": {
+        "loop": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "eden_together": {
+      "image": "panoramas/eden_together.png",
+      "frameWidth": 180,
+      "frameHeight": 240,
+      "clips": {
+        "loop": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "eden_guarded": {
+      "image": "panoramas/eden_guarded.png",
+      "frameWidth": 180,
+      "frameHeight": 240,
+      "clips": {
+        "loop": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
     }
   }
 }

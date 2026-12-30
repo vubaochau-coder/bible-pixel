@@ -1,6 +1,6 @@
 # Kim chỉ nam dự án
 
-**Phiên bản:** 1.15.0 · **Ngày:** 2026-12-30 · **Trạng thái:** đã duyệt
+**Phiên bản:** 1.16.0 · **Ngày:** 2026-12-30 · **Trạng thái:** đã duyệt
 
 File này là nguồn quyết định duy nhất của dự án. Code và tài liệu khác mâu thuẫn với nó thì file này đúng, hoặc phải sửa file này trước.
 
@@ -258,7 +258,7 @@ Ba file dùng chung:
 - Ảnh nền, bìa, avatar được gọi bằng tên file không đuôi; riêng `image` của sprite là đường dẫn từ `assets/art/`.
 - Trường lạ bị coi là lỗi, để không bỏ sót chỗ gõ sai.
 - `id` viết `snake_case` tiếng Anh, **không bao giờ đổi** sau khi phát hành vì tiến độ đọc được lưu theo nó.
-- `character` của actor là id trong `characters.json`, chỉ ghi cho người. Trang chibi có `dialogue` thì người nói phải gắn với đúng một actor, để mũi tên chỉ đúng.
+- `character` của actor là id trong `characters.json`, chỉ ghi cho người, hoặc con vật biết nói trong câu chuyện. Trang chibi có `dialogue` thì người nói phải gắn với đúng một actor, để mũi tên chỉ đúng.
 - `x`, `y` là vị trí điểm neo trên lưới 90 × 120.
 - Đổi định dạng theo cách làm hỏng file cũ: tăng `schemaVersion` và chuyển mọi file trong cùng một PR. App chỉ cần đọc phiên bản mới nhất, vì dữ liệu luôn đi kèm app.
 
@@ -364,3 +364,5 @@ Ba file dùng chung:
 | D-30 | 1.13.0 | 2026-12-29 | Hai nút trang chủ có khung vàng, họa tiết nền và huy hiệu: Cựu Ước đỏ với hai bia đá, Tân Ước xanh với thập giá | Nút trơn chưa cùng độ trang trí với tranh trang chủ | Chủ dự án (yêu cầu), Claude (thiết kế) |
 | D-31 | 1.14.0 | 2026-12-30 | Bỏ giới hạn tối đa 10 trang mỗi truyện; vẫn tối thiểu 5 trang | "Rẽ Biển Đỏ" phải lược nhiều đoạn và kém liền mạch khi gói trong 10 trang | Chủ dự án |
 | D-32 | 1.15.0 | 2026-12-30 | Dãy ô chỉ trang luôn nằm một hàng, truyện dài thì ô thu nhỏ | Từ D-31 truyện không giới hạn số trang; "Bảy ngày sáng tạo" có 17 trang làm dãy ô xuống hai hàng | Chủ dự án (nêu vấn đề), Claude (cách làm) |
+| D-33 | 1.16.0 | 2026-12-30 | Con vật biết nói trong câu chuyện cũng có tên và avatar trong khung hội thoại | Con rắn nói chuyện với E-và (St 3,1-5); trước đó `character` chỉ dành cho người | Chủ dự án |
+| D-34 | 1.16.0 | 2026-12-30 | "A-đam và E-và" bỏ ý người vợ thèm muốn chồng và chồng thống trị vợ (St 3,16) | Khó hiểu với trẻ 6–10 tuổi | Chủ dự án |

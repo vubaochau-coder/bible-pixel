@@ -460,8 +460,8 @@ def turtle(t):
     return s
 
 
-def couple(c, th, t, x, y, tint=None):
-    """Hai người đầu tiên đứng nắm tay, quay lưng lại nhìn ra biển; hoa cỏ cao ngang hông."""
+def couple(c, th, t, x, y, tint=None, alone=False):
+    """Hai người đầu tiên đứng nắm tay, quay lưng lại; hoa cỏ cao ngang hông. [alone]: chỉ có người nam."""
     s = Stamp(60, 62)
     skin, skin2 = '9c5a38 c47e50 e6a470 f4bc8a', 'a8643e d08c5c eeb07c fccc9c'
     n, m = nod(t, 0), nod(t, 2)
@@ -471,13 +471,16 @@ def couple(c, th, t, x, y, tint=None):
     s.line([(19, 24), (19, 38)], 'c47e50')
     s.poly([(17, 15 + n), (22, 15 + n), (22, 21), (17, 21)], skin, .4)
     s.oval(19.5, 11 + n, 5.6, 6.4, '3a2420 5a3a2c 7a5238')
-    # người nữ: tóc dài phủ kín lưng
-    s.poly([(35, 24), (47, 24), (48, 28), (46, 38), (48, 46), (48, 61), (34, 61), (34, 46), (36, 38), (34, 28)], skin2, .8 - (s.x - 34) / 34)
-    s.poly([(46, 24), (49, 27), (51, 42), (49, 44), (46, 32)], skin2, .5)
-    s.oval(41, 15 + m, 5.6, 6.2, '5a2c1c 86482a b06a3c')
-    s.poly([(35.5, 15 + m), (46.5, 15 + m), (48, 30), (47, 44), (41, 47), (35, 44), (34, 30)], '5a2c1c 86482a b06a3c', .55 + np.sin(s.x * 1.5) * .35)
-    # hai tay nắm nhau
-    s.line([(26, 23), (30, 38)], 'd89460', 3); s.line([(35, 27), (31, 38)], 'eeb07c', 3)
+    if alone:
+        s.line([(26, 23), (30, 31), (29, 39)], 'd89460', 3)
+    else:
+        # người nữ: tóc dài phủ kín lưng
+        s.poly([(35, 24), (47, 24), (48, 28), (46, 38), (48, 46), (48, 61), (34, 61), (34, 46), (36, 38), (34, 28)], skin2, .8 - (s.x - 34) / 34)
+        s.poly([(46, 24), (49, 27), (51, 42), (49, 44), (46, 32)], skin2, .5)
+        s.oval(41, 15 + m, 5.6, 6.2, '5a2c1c 86482a b06a3c')
+        s.poly([(35.5, 15 + m), (46.5, 15 + m), (48, 30), (47, 44), (41, 47), (35, 44), (34, 30)], '5a2c1c 86482a b06a3c', .55 + np.sin(s.x * 1.5) * .35)
+        # hai tay nắm nhau
+        s.line([(26, 23), (30, 38)], 'd89460', 3); s.line([(35, 27), (31, 38)], 'eeb07c', 3)
     s.outline(); s.a[52:] = 0  # phần dưới khuất hẳn sau hoa cỏ
     s.on(c, x, y + 4, tint=tint, amount=.25)
     c.paint(((X - x) / 31) ** 2 + ((Y - y + 6) / 9) ** 2 + (noise(64, 3, 3) - .5) * .7 <= 1, th['leaf'], .45 - (Y - y + 6) / 30 + (noise(65, 3, 2) - .5) * .5)

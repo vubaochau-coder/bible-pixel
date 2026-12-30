@@ -253,6 +253,7 @@ void main() {
 
     for (final (title, lastLine) in [
       ('Bảy ngày sáng tạo', 'Trời đất đã hoàn thành.'),
+      ('A-đam và E-và', 'Ở phía đông khu vườn'),
       ('Bụi gai bốc cháy', 'Ta sẽ ở với con.'),
     ]) {
       testWidgets('"$title" đọc được trên màn hình nhỏ, chữ to', (
