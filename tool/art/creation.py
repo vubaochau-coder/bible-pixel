@@ -207,17 +207,18 @@ def bush(c, th, x, y, rx, ry, seed, berries=None):
         c.px(x + r.uniform(-.8, .8) * rx, y + r.uniform(-.6, .7) * ry, berries)
 
 
-def garden(c, th, m, t, near=True):
-    """Cây cối ở xa, rồi cây lớn đứng bên phải."""
+def garden(c, th, m, t, behind=None):
+    """Cây cối ở xa, rồi cây lớn đứng bên phải. [behind] vẽ con vật đứng xa hơn cây lớn, để tán lá che lên nó."""
     for x, y, s, q in ((118, 124, 5, 1), (128, 126, 6, 2), (142, 125, 5, 3), (156, 128, 7, 4), (172, 128, 7, 5), (106, 131, 6, 6),
                        (134, 135, 8, 7), (168, 140, 10, 8), (112, 144, 9, 9), (92, 152, 8, 12)):
         tree(c, th, x, y, s, q, t)
     palm(c, th, 58, 176, 40, t)
     meadow(c, th, m, t)
-    if near:
-        tree(c, th, 152, 206, 34, 21, t, 'e0483c ff9a70' if th is not THEMES['night'] else '4a3a6a 6a5a8a')
-        bush(c, th, 6, 226, 16, 11, 40, 'f27a7a')
-        bush(c, th, 172, 226, 18, 12, 41, 'fbd65a')
+    if behind:
+        behind()
+    tree(c, th, 152, 206, 34, 21, t, 'e0483c ff9a70' if th is not THEMES['night'] else '4a3a6a 6a5a8a')
+    bush(c, th, 6, 226, 16, 11, 40, 'f27a7a')
+    bush(c, th, 172, 226, 18, 12, 41, 'fbd65a')
 
 
 # ---------- Hình có viền: muông thú, chim, cá, người ----------
@@ -707,8 +708,7 @@ def nod(t, i):
 
 
 def herd(c, t):
-    elephant(nod(t, 0)).on(c, 104, 180, True)
-    deer(nod(t, 1)).on(c, 56, 192)
+    deer(nod(t, 1)).on(c, 47, 194)
     lion(nod(t, 2)).on(c, 118, 212, True)
     cow(nod(t, 3)).on(c, 34, 222)
     ewe(nod(t, 4)).on(c, 74, 224)
@@ -721,15 +721,19 @@ FLOCK = [(84, 60, 0, 0, False, True), (112, 44, 2, 3, True, True), (40, 82, 0, 2
 
 
 def animals(t):
-    c, th = scene('day'); sky(c, th); clouds(c, th, t); sea(c, th, t); garden(c, th, land(c, th, t, True), t)
+    c, th = scene('day'); sky(c, th); clouds(c, th, t); sea(c, th, t)
+    garden(c, th, land(c, th, t, True), t, lambda: elephant(nod(t, 0)).on(c, 98, 180, True))
     birds(c, t, FLOCK); herd(c, t)
     return c.a
+
+
+def far_elephant(c, t, tint=None):
+    elephant(nod(t, 0)).on(c, 108, 168, True, tint=tint, amount=.22)
 
 
 def around(c, t, tint=None):
     """Vài con vật đứng quanh khoảng trống ở giữa, nơi con người sẽ đứng."""
     k = dict(tint=tint, amount=.22)
-    elephant(nod(t, 0)).on(c, 118, 168, True, **k)
     deer(nod(t, 1)).on(c, 26, 200, **k)
     ewe(nod(t, 4)).on(c, 30, 226, **k)
     lion(nod(t, 2)).on(c, 144, 222, True, **k)
@@ -737,13 +741,15 @@ def around(c, t, tint=None):
 
 
 def before_people(t):
-    c, th = scene('day'); sky(c, th); clouds(c, th, t); sea(c, th, t); garden(c, th, land(c, th, t, True), t)
+    c, th = scene('day'); sky(c, th); clouds(c, th, t); sea(c, th, t)
+    garden(c, th, land(c, th, t, True), t, lambda: far_elephant(c, t))
     birds(c, t, FLOCK); around(c, t); rays(c, t, 90, reach=235)
     return c.a
 
 
 def people(t, divine=False):
-    c, th = scene('day'); sky(c, th); clouds(c, th, t); sea(c, th, t); garden(c, th, land(c, th, t, True), t)
+    c, th = scene('day'); sky(c, th); clouds(c, th, t); sea(c, th, t)
+    garden(c, th, land(c, th, t, True), t, lambda: far_elephant(c, t))
     birds(c, t, FLOCK); around(c, t); couple(c, th, t, 90, 214)
     if divine:
         rays(c, t, 90, reach=235)
@@ -763,7 +769,7 @@ def evening(t):
         if (i + t) % 8 < 5:
             for q in range(3 + int((y - HY) / 9)):
                 c.px(x + q, y, 'ffe8a8')
-    garden(c, th, land(c, th, t, True), t)
+    garden(c, th, land(c, th, t, True), t, lambda: far_elephant(c, t, 'c86a70'))
     birds(c, t, FLOCK, 'e8957e'); around(c, t, 'c86a70'); couple(c, th, t, 90, 214, 'e88a60')
     return c.a
 
