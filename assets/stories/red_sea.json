@@ -1,0 +1,745 @@
+{
+  "schemaVersion": 2,
+  "id": "red_sea",
+  "title": "Rẽ Biển Đỏ",
+  "reference": "Xuất Hành 14,1-31",
+  "pages": [
+    {
+      "verse": "Xh 14,1-2",
+      "scene": {
+        "type": "chibi",
+        "background": "seashore_day",
+        "actors": [
+          {
+            "sprite": "waves_day",
+            "clip": "ripple",
+            "x": 45,
+            "y": 40
+          },
+          {
+            "sprite": "cloud_pillar_day",
+            "clip": "drift",
+            "x": 74,
+            "y": 58
+          },
+          {
+            "sprite": "moses_staff",
+            "clip": "idle",
+            "x": 38,
+            "y": 68,
+            "character": "moses"
+          },
+          {
+            "sprite": "tent",
+            "clip": "still",
+            "x": 20,
+            "y": 90
+          },
+          {
+            "sprite": "tent",
+            "clip": "still",
+            "x": 70,
+            "y": 92
+          },
+          {
+            "sprite": "israelite_woman",
+            "clip": "idle",
+            "x": 45,
+            "y": 102
+          },
+          {
+            "sprite": "israelite_child",
+            "clip": "idle",
+            "x": 30,
+            "y": 110
+          },
+          {
+            "sprite": "israelite_man",
+            "clip": "idle",
+            "x": 62,
+            "y": 112,
+            "flip": true
+          }
+        ]
+      },
+      "text": {
+        "type": "narration",
+        "title": "Rẽ Biển Đỏ",
+        "body": "Mô-sê dẫn dân Ít-ra-en rời Ai Cập. Theo lời Thiên Chúa, họ dựng trại bên bờ Biển Đỏ."
+      }
+    },
+    {
+      "verse": "Xh 14,5-9",
+      "scene": {
+        "type": "chibi",
+        "background": "egypt_gate",
+        "actors": [
+          {
+            "sprite": "pharaoh_chariot",
+            "clip": "run",
+            "x": 50,
+            "y": 70
+          },
+          {
+            "sprite": "egyptian_chariot",
+            "clip": "run",
+            "x": 34,
+            "y": 106
+          },
+          {
+            "sprite": "egyptian_soldier",
+            "clip": "walk",
+            "x": 76,
+            "y": 92
+          },
+          {
+            "sprite": "egyptian_soldier",
+            "clip": "walk",
+            "x": 76,
+            "y": 114
+          }
+        ]
+      },
+      "text": {
+        "type": "narration",
+        "body": "Vua Pha-ra-ô tiếc vì đã để họ đi. Ông đem đoàn xe ngựa và quân lính đuổi theo."
+      }
+    },
+    {
+      "verse": "Xh 14,10",
+      "scene": {
+        "type": "chibi",
+        "background": "seashore_day",
+        "actors": [
+          {
+            "sprite": "waves_day",
+            "clip": "ripple",
+            "x": 45,
+            "y": 40
+          },
+          {
+            "sprite": "cloud_pillar_day",
+            "clip": "drift",
+            "x": 74,
+            "y": 58
+          },
+          {
+            "sprite": "army_far",
+            "clip": "advance",
+            "x": 14,
+            "y": 60
+          },
+          {
+            "sprite": "tent",
+            "clip": "still",
+            "x": 16,
+            "y": 118
+          },
+          {
+            "sprite": "israelite_man",
+            "clip": "arms_up",
+            "x": 40,
+            "y": 80,
+            "character": "israelite",
+            "flip": true
+          },
+          {
+            "sprite": "israelite_woman",
+            "clip": "idle",
+            "x": 20,
+            "y": 86,
+            "flip": true
+          },
+          {
+            "sprite": "israelite_child",
+            "clip": "arms_up",
+            "x": 40,
+            "y": 99,
+            "flip": true
+          },
+          {
+            "sprite": "israelite_man_2",
+            "clip": "arms_up",
+            "x": 58,
+            "y": 111,
+            "flip": true
+          },
+          {
+            "sprite": "moses_staff",
+            "clip": "idle",
+            "x": 70,
+            "y": 78,
+            "character": "moses",
+            "flip": true
+          }
+        ]
+      },
+      "text": {
+        "type": "narration",
+        "body": "Quân Ai Cập kéo đến gần bờ biển. Dân Ít-ra-en nhìn thấy thì hoảng sợ, kêu cầu Thiên Chúa."
+      }
+    },
+    {
+      "verse": "Xh 14,11-12",
+      "scene": {
+        "type": "chibi",
+        "background": "seashore_day",
+        "actors": [
+          {
+            "sprite": "waves_day",
+            "clip": "ripple",
+            "x": 45,
+            "y": 40
+          },
+          {
+            "sprite": "waves_day",
+            "clip": "ripple",
+            "x": 45,
+            "y": 40
+          },
+          {
+            "sprite": "cloud_pillar_day",
+            "clip": "drift",
+            "x": 74,
+            "y": 58
+          },
+          {
+            "sprite": "army_far",
+            "clip": "advance",
+            "x": 18,
+            "y": 60
+          },
+          {
+            "sprite": "tent",
+            "clip": "still",
+            "x": 16,
+            "y": 118
+          },
+          {
+            "sprite": "israelite_man",
+            "clip": "point",
+            "x": 40,
+            "y": 80,
+            "character": "israelite"
+          },
+          {
+            "sprite": "israelite_woman",
+            "clip": "idle",
+            "x": 20,
+            "y": 86
+          },
+          {
+            "sprite": "israelite_child",
+            "clip": "idle",
+            "x": 40,
+            "y": 97
+          },
+          {
+            "sprite": "israelite_man_2",
+            "clip": "idle",
+            "x": 56,
+            "y": 111
+          },
+          {
+            "sprite": "moses_staff",
+            "clip": "idle",
+            "x": 70,
+            "y": 78,
+            "character": "moses",
+            "flip": true
+          }
+        ]
+      },
+      "text": {
+        "type": "dialogue",
+        "character": "israelite",
+        "body": "Ông dẫn chúng tôi ra sa mạc để chết sao? Ở lại Ai Cập làm nô lệ mà được sống còn hơn!"
+      }
+    },
+    {
+      "verse": "Xh 14,13-14",
+      "scene": {
+        "type": "chibi",
+        "background": "seashore_day",
+        "actors": [
+          {
+            "sprite": "waves_day",
+            "clip": "ripple",
+            "x": 45,
+            "y": 40
+          },
+          {
+            "sprite": "waves_day",
+            "clip": "ripple",
+            "x": 45,
+            "y": 40
+          },
+          {
+            "sprite": "cloud_pillar_day",
+            "clip": "drift",
+            "x": 74,
+            "y": 58
+          },
+          {
+            "sprite": "army_far",
+            "clip": "advance",
+            "x": 22,
+            "y": 60
+          },
+          {
+            "sprite": "tent",
+            "clip": "still",
+            "x": 16,
+            "y": 118
+          },
+          {
+            "sprite": "israelite_man",
+            "clip": "idle",
+            "x": 40,
+            "y": 80,
+            "character": "israelite"
+          },
+          {
+            "sprite": "israelite_woman",
+            "clip": "idle",
+            "x": 20,
+            "y": 86
+          },
+          {
+            "sprite": "israelite_child",
+            "clip": "idle",
+            "x": 40,
+            "y": 97
+          },
+          {
+            "sprite": "israelite_man_2",
+            "clip": "idle",
+            "x": 56,
+            "y": 111
+          },
+          {
+            "sprite": "moses_staff",
+            "clip": "raise",
+            "x": 70,
+            "y": 78,
+            "character": "moses",
+            "flip": true
+          }
+        ]
+      },
+      "text": {
+        "type": "dialogue",
+        "character": "moses",
+        "body": "Mọi người đừng sợ! Hãy bình tĩnh mà xem: hôm nay chính Thiên Chúa sẽ cứu chúng ta."
+      }
+    },
+    {
+      "verse": "Xh 14,15-16",
+      "scene": {
+        "type": "chibi",
+        "background": "seashore_day",
+        "actors": [
+          {
+            "sprite": "waves_day",
+            "clip": "ripple",
+            "x": 45,
+            "y": 40
+          },
+          {
+            "sprite": "cloud_pillar_day",
+            "clip": "drift",
+            "x": 74,
+            "y": 58
+          },
+          {
+            "sprite": "army_far",
+            "clip": "advance",
+            "x": 24,
+            "y": 60
+          },
+          {
+            "sprite": "tent",
+            "clip": "still",
+            "x": 16,
+            "y": 118
+          },
+          {
+            "sprite": "moses_staff",
+            "clip": "idle",
+            "x": 50,
+            "y": 84,
+            "character": "moses",
+            "flip": true
+          },
+          {
+            "sprite": "israelite_man",
+            "clip": "idle",
+            "x": 12,
+            "y": 82
+          },
+          {
+            "sprite": "israelite_woman",
+            "clip": "idle",
+            "x": 28,
+            "y": 94
+          },
+          {
+            "sprite": "israelite_child",
+            "clip": "idle",
+            "x": 38,
+            "y": 108
+          },
+          {
+            "sprite": "israelite_man_2",
+            "clip": "idle",
+            "x": 56,
+            "y": 114
+          },
+          {
+            "sprite": "divine_light",
+            "clip": "shine",
+            "x": 49,
+            "y": 87
+          }
+        ]
+      },
+      "text": {
+        "type": "divine",
+        "body": "Hãy bảo dân lên đường! Con hãy giơ gậy về phía biển. Nước sẽ tách đôi, và dân sẽ đi qua trên đất khô."
+      }
+    },
+    {
+      "verse": "Xh 14,17-18",
+      "scene": {
+        "type": "chibi",
+        "background": "seashore_day",
+        "actors": [
+          {
+            "sprite": "waves_day",
+            "clip": "ripple",
+            "x": 45,
+            "y": 40
+          },
+          {
+            "sprite": "cloud_pillar_day",
+            "clip": "drift",
+            "x": 74,
+            "y": 58
+          },
+          {
+            "sprite": "army_far",
+            "clip": "advance",
+            "x": 30,
+            "y": 60
+          },
+          {
+            "sprite": "tent",
+            "clip": "still",
+            "x": 16,
+            "y": 118
+          },
+          {
+            "sprite": "moses_staff",
+            "clip": "idle",
+            "x": 50,
+            "y": 84,
+            "character": "moses",
+            "flip": true
+          },
+          {
+            "sprite": "israelite_man",
+            "clip": "idle",
+            "x": 12,
+            "y": 82
+          },
+          {
+            "sprite": "israelite_woman",
+            "clip": "idle",
+            "x": 28,
+            "y": 94
+          },
+          {
+            "sprite": "israelite_child",
+            "clip": "idle",
+            "x": 38,
+            "y": 108
+          },
+          {
+            "sprite": "israelite_man_2",
+            "clip": "idle",
+            "x": 56,
+            "y": 114
+          },
+          {
+            "sprite": "divine_light",
+            "clip": "shine",
+            "x": 49,
+            "y": 87
+          }
+        ]
+      },
+      "text": {
+        "type": "divine",
+        "body": "Ta sẽ khiến quân Ai Cập cứng lòng mà đuổi theo. Ta sẽ chiến thắng vẻ vang, và họ sẽ biết Ta là Thiên Chúa."
+      }
+    },
+    {
+      "verse": "Xh 13,21; 14,19-20",
+      "scene": {
+        "type": "chibi",
+        "background": "seashore_night",
+        "actors": [
+          {
+            "sprite": "waves_night",
+            "clip": "ripple",
+            "x": 45,
+            "y": 40
+          },
+          {
+            "sprite": "cloud_pillar_night",
+            "clip": "drift",
+            "x": 45,
+            "y": 112
+          },
+          {
+            "sprite": "egyptian_soldier",
+            "clip": "idle",
+            "x": 20,
+            "y": 66
+          },
+          {
+            "sprite": "egyptian_chariot",
+            "clip": "stand",
+            "x": 4,
+            "y": 90
+          },
+          {
+            "sprite": "egyptian_soldier",
+            "clip": "idle",
+            "x": 16,
+            "y": 112
+          },
+          {
+            "sprite": "israelite_man_2",
+            "clip": "idle",
+            "x": 72,
+            "y": 66
+          },
+          {
+            "sprite": "israelite_woman",
+            "clip": "idle",
+            "x": 78,
+            "y": 88
+          },
+          {
+            "sprite": "israelite_child",
+            "clip": "idle",
+            "x": 68,
+            "y": 98
+          },
+          {
+            "sprite": "moses_staff",
+            "clip": "idle",
+            "x": 74,
+            "y": 114,
+            "character": "moses"
+          }
+        ]
+      },
+      "text": {
+        "type": "narration",
+        "body": "Cột mây dẫn đường liền dời ra phía sau, chắn giữa hai bên. Suốt đêm, quân Ai Cập không thể đến gần."
+      }
+    },
+    {
+      "verse": "Xh 14,21",
+      "scene": {
+        "type": "panorama",
+        "sprite": "red_sea_parting",
+        "clip": "loop"
+      },
+      "text": {
+        "type": "narration",
+        "body": "Mô-sê đưa tay về phía biển. Cả đêm, Thiên Chúa dùng gió đông đẩy nước ra xa, và biển tách làm hai!"
+      }
+    },
+    {
+      "verse": "Xh 14,22.29",
+      "scene": {
+        "type": "chibi",
+        "background": "sea_path_night",
+        "actors": [
+          {
+            "sprite": "water_wall",
+            "clip": "flow",
+            "x": 45,
+            "y": 52
+          },
+          {
+            "sprite": "moses_staff",
+            "clip": "idle",
+            "x": 76,
+            "y": 84,
+            "character": "moses"
+          },
+          {
+            "sprite": "israelite_man",
+            "clip": "walk",
+            "x": 56,
+            "y": 76
+          },
+          {
+            "sprite": "israelite_woman",
+            "clip": "walk",
+            "x": 38,
+            "y": 84
+          },
+          {
+            "sprite": "israelite_child",
+            "clip": "walk",
+            "x": 56,
+            "y": 95
+          },
+          {
+            "sprite": "israelite_man_2",
+            "clip": "walk",
+            "x": 20,
+            "y": 76
+          },
+          {
+            "sprite": "sheep",
+            "clip": "graze",
+            "x": 36,
+            "y": 97
+          },
+          {
+            "sprite": "sheep",
+            "clip": "graze",
+            "x": 14,
+            "y": 92
+          }
+        ]
+      },
+      "text": {
+        "type": "narration",
+        "body": "Mọi người đi qua lòng biển trên lối khô ráo, sang tận bờ bên kia. Hai bên là hai bức tường nước cao vút!"
+      }
+    },
+    {
+      "verse": "Xh 14,23-25",
+      "scene": {
+        "type": "chibi",
+        "background": "sea_path_night",
+        "actors": [
+          {
+            "sprite": "water_wall",
+            "clip": "flow",
+            "x": 45,
+            "y": 52
+          },
+          {
+            "sprite": "egyptian_chariot",
+            "clip": "stuck",
+            "x": 31,
+            "y": 75
+          },
+          {
+            "sprite": "egyptian_chariot",
+            "clip": "stuck",
+            "x": 60,
+            "y": 99
+          },
+          {
+            "sprite": "egyptian_soldier",
+            "clip": "arms_up",
+            "x": 74,
+            "y": 76
+          },
+          {
+            "sprite": "egyptian_soldier",
+            "clip": "arms_up",
+            "x": 18,
+            "y": 97
+          }
+        ]
+      },
+      "text": {
+        "type": "narration",
+        "body": "Quân Ai Cập đuổi theo xuống lòng biển. Gần sáng, Thiên Chúa làm họ rối loạn, bánh xe kẹt cứng, không chạy nổi."
+      }
+    },
+    {
+      "verse": "Xh 14,26-28",
+      "scene": {
+        "type": "panorama",
+        "sprite": "red_sea_closing",
+        "clip": "loop"
+      },
+      "text": {
+        "type": "narration",
+        "body": "Trời vừa sáng, vâng lời Thiên Chúa, Mô-sê lại đưa tay. Nước ập về, nhấn chìm cả đoàn quân. Không ai sống sót."
+      }
+    },
+    {
+      "verse": "Xh 14,29-31",
+      "scene": {
+        "type": "chibi",
+        "background": "seashore_dawn",
+        "actors": [
+          {
+            "sprite": "waves_dawn",
+            "clip": "ripple",
+            "x": 45,
+            "y": 40
+          },
+          {
+            "sprite": "divine_light",
+            "clip": "shine",
+            "x": 45,
+            "y": 72
+          },
+          {
+            "sprite": "kneeling_man",
+            "clip": "pray",
+            "x": 26,
+            "y": 76
+          },
+          {
+            "sprite": "kneeling_woman",
+            "clip": "bow",
+            "x": 64,
+            "y": 76
+          },
+          {
+            "sprite": "kneeling_child",
+            "clip": "pray",
+            "x": 45,
+            "y": 84
+          },
+          {
+            "sprite": "kneeling_moses",
+            "clip": "bow",
+            "x": 68,
+            "y": 96
+          },
+          {
+            "sprite": "kneeling_man_2",
+            "clip": "pray",
+            "x": 22,
+            "y": 96
+          },
+          {
+            "sprite": "kneeling_man",
+            "clip": "bow",
+            "x": 46,
+            "y": 108
+          }
+        ]
+      },
+      "text": {
+        "type": "narration",
+        "body": "Thế là Thiên Chúa đã cứu dân Ít-ra-en. Thấy việc lớn lao Người làm, họ kính sợ và tin Người, tin cả Mô-sê."
+      }
+    }
+  ]
+}

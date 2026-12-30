@@ -8,6 +8,14 @@
       "pageCount": 10,
       "testament": "old",
       "cover": "burning_bush"
+    },
+    {
+      "id": "red_sea",
+      "title": "Rẽ Biển Đỏ",
+      "reference": "Xuất Hành 14,1-31",
+      "pageCount": 13,
+      "testament": "old",
+      "cover": "red_sea"
     }
   ]
 }

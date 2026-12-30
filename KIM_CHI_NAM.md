@@ -1,6 +1,6 @@
 # Kim chỉ nam dự án
 
-**Phiên bản:** 1.13.0 · **Ngày:** 2026-12-29 · **Trạng thái:** đã duyệt
+**Phiên bản:** 1.14.0 · **Ngày:** 2026-12-30 · **Trạng thái:** đã duyệt
 
 File này là nguồn quyết định duy nhất của dự án. Code và tài liệu khác mâu thuẫn với nó thì file này đúng, hoặc phải sửa file này trước.
 
@@ -70,7 +70,7 @@ Sách truyện Kinh Thánh bằng pixel art trên điện thoại: từ trang ch
 2. Bám sát đoạn Kinh Thánh; **kể lại, không giảng giải**. `[CHỐT]`
 3. Câu thoại được phép phóng tác cho trẻ dễ hiểu, nhưng không thêm sự kiện. Riêng **lời Thiên Chúa và Chúa Giê-su** phải bám sát ý câu gốc. `[CHỐT]`
 4. Mỗi truyện ghi nguồn (sách, chương, câu); mỗi trang ghi câu gốc trong dữ liệu để đối chiếu. `[CHỐT]`
-5. Mỗi trang **tối đa 25 từ**; mỗi truyện 5–10 trang. `[CHỐT]`
+5. Mỗi trang **tối đa 25 từ**; mỗi truyện ít nhất 5 trang, không giới hạn tối đa. `[CHỐT]`
 6. Chỉ chọn truyện mà Công giáo và Tin Lành đều có. `[CHỐT]`
 7. Cảnh bạo lực được kể nhẹ đi, không tả chi tiết, nhưng không đổi nội dung. `[CHỐT]`
 8. Tên riêng và tên sách viết theo cách gọi **Công giáo**: Mô-sê, Khô-rếp, Xuất Hành. `[CHỐT]`
@@ -361,3 +361,4 @@ Ba file dùng chung:
 | D-28 | 1.11.0 | 2026-12-29 | Mở app thấy trang chủ trước, bấm "Đọc truyện" mới vào danh sách. Icon app và trang chủ dùng chung hình quyển sách mở với thập giá vàng | Mở app gặp ngay danh sách thì thiếu một trang chủ đúng nghĩa; icon cũ là icon mặc định của Flutter | Chủ dự án (yêu cầu), Claude (thiết kế, cách làm) |
 | D-29 | 1.12.0 | 2026-12-29 | Trang chủ có hai nút Cựu Ước và Tân Ước, mỗi nút mở danh sách của phần đó. Thay cho nút "Đọc truyện" ở D-28 | Vào thẳng phần muốn đọc | Chủ dự án (yêu cầu), Claude (cách làm) |
 | D-30 | 1.13.0 | 2026-12-29 | Hai nút trang chủ có khung vàng, họa tiết nền và huy hiệu: Cựu Ước đỏ với hai bia đá, Tân Ước xanh với thập giá | Nút trơn chưa cùng độ trang trí với tranh trang chủ | Chủ dự án (yêu cầu), Claude (thiết kế) |
+| D-31 | 1.14.0 | 2026-12-30 | Bỏ giới hạn tối đa 10 trang mỗi truyện; vẫn tối thiểu 5 trang | "Rẽ Biển Đỏ" phải lược nhiều đoạn và kém liền mạch khi gói trong 10 trang | Chủ dự án |

@@ -16,7 +16,6 @@ Future<List<String>> checkContent(AssetBundle bundle) async {
 
 const _maxWordsPerPage = 25;
 const _minPages = 5;
-const _maxPages = 10;
 const _maxFrames = 8;
 final _idPattern = RegExp(r'^[a-z][a-z0-9_]*$');
 
@@ -66,9 +65,9 @@ class _Checker {
           'truyện có ${story.pages.length}',
         );
       }
-      if (story.pages.length < _minPages || story.pages.length > _maxPages) {
+      if (story.pages.length < _minPages) {
         errors.add(
-          '$id: có ${story.pages.length} trang, phải từ $_minPages đến $_maxPages',
+          '$id: có ${story.pages.length} trang, ít nhất phải $_minPages',
         );
       }
       for (final (i, page) in story.pages.indexed) {
