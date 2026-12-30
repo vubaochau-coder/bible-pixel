@@ -52,8 +52,14 @@ void main() {
     await tester.pump();
   }
 
-  Future<void> openStory(WidgetTester tester) async {
-    await tester.tap(find.text('Bụi gai bốc cháy'));
+  /// Mở truyện; danh sách dài thì cuộn tới trước.
+  Future<void> openStory(
+    WidgetTester tester, [
+    String title = 'Bụi gai bốc cháy',
+  ]) async {
+    await tester.scrollUntilVisible(find.text(title), 200);
+    await tester.pump();
+    await tester.tap(find.text(title));
     await settle(tester);
   }
 
@@ -164,6 +170,7 @@ void main() {
       await progress.markFinished('burning_bush');
       await progress.savePage('burning_bush', 3);
       await open(tester, rootBundle); // tràn khung là test lỗi
+      await tester.scrollUntilVisible(find.text(Strings.finished), 200);
       expect(find.text(Strings.finished), findsOne);
     });
 
@@ -244,21 +251,26 @@ void main() {
       expect(find.text(Strings.storyLoadFailed), findsOne);
     });
 
-    testWidgets('truyện thật đọc được trên màn hình nhỏ, chữ to', (
-      tester,
-    ) async {
-      tester.view
-        ..physicalSize = const Size(720, 1280)
-        ..devicePixelRatio = 2;
-      tester.platformDispatcher.textScaleFactorTestValue = 2;
-      addTearDown(tester.view.reset);
-      addTearDown(tester.platformDispatcher.clearAllTestValues);
-      await open(tester, rootBundle);
-      await openStory(tester);
-      while (button(PixelIcon.next).evaluate().isNotEmpty) {
-        await tapButton(tester, PixelIcon.next); // tràn khung là test lỗi
-      }
-      expect(find.text('Ta sẽ ở với con.'), findsOne);
-    });
+    for (final (title, lastLine) in [
+      ('Bảy ngày sáng tạo', 'Trời đất đã hoàn thành.'),
+      ('Bụi gai bốc cháy', 'Ta sẽ ở với con.'),
+    ]) {
+      testWidgets('"$title" đọc được trên màn hình nhỏ, chữ to', (
+        tester,
+      ) async {
+        tester.view
+          ..physicalSize = const Size(720, 1280)
+          ..devicePixelRatio = 2;
+        tester.platformDispatcher.textScaleFactorTestValue = 2;
+        addTearDown(tester.view.reset);
+        addTearDown(tester.platformDispatcher.clearAllTestValues);
+        await open(tester, rootBundle);
+        await openStory(tester, title);
+        while (button(PixelIcon.next).evaluate().isNotEmpty) {
+          await tapButton(tester, PixelIcon.next); // tràn khung là test lỗi
+        }
+        expect(find.textContaining(lastLine), findsOne);
+      });
+    }
   });
 }

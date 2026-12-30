@@ -12,6 +12,12 @@ def noise(seed,cx,cy):
     fx=fx*fx*(3-2*fx);fy=fy*fy*(3-2*fy)
     return (g[yi,xi]*(1-fx)+g[yi,xi+1]*fx)*(1-fy)+(g[yi+1,xi]*(1-fx)+g[yi+1,xi+1]*fx)*fy
 def fbm(seed,cx,cy): return (noise(seed,cx,cy)*4+noise(seed+1,cx/2,cy/2)*2+noise(seed+2,cx/4,cy/4))/7
+def set_canvas(w,h):
+    """Đổi cỡ khung vẽ. Gọi trước khi `from pixelart import *`, vì các script lấy X, Y, W, H lúc import."""
+    global W,H,X,Y,BAY
+    W,H=w,h
+    Y,X=np.mgrid[0:H,0:W].astype(float)
+    BAY=np.tile(B,(H//4+1,W//4+1))[:H,:W]
 class C:
     def __init__(s): s.a=np.zeros((H,W,3),np.uint8)
     def paint(s,m,ramp,v,d=1.0):
