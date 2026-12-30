@@ -118,6 +118,392 @@
           7
         ]
       }
+    },
+    "moses_staff": {
+      "image": "characters/moses_staff.png",
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "clips": {
+        "idle": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ],
+        "raise": [
+          2,
+          2,
+          2,
+          3,
+          3,
+          3
+        ]
+      }
+    },
+    "israelite_man": {
+      "image": "characters/israelite_man.png",
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "clips": {
+        "idle": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "walk": [
+          0,
+          2,
+          2,
+          0,
+          3,
+          3
+        ],
+        "point": [
+          6,
+          6,
+          6,
+          7,
+          7,
+          7
+        ],
+        "cheer": [
+          4,
+          4,
+          5,
+          0,
+          4,
+          5
+        ]
+      }
+    },
+    "israelite_man_2": {
+      "image": "characters/israelite_man_2.png",
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "clips": {
+        "idle": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "walk": [
+          0,
+          2,
+          2,
+          0,
+          3,
+          3
+        ],
+        "point": [
+          6,
+          6,
+          6,
+          7,
+          7,
+          7
+        ],
+        "cheer": [
+          4,
+          4,
+          5,
+          0,
+          4,
+          5
+        ]
+      }
+    },
+    "israelite_woman": {
+      "image": "characters/israelite_woman.png",
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "clips": {
+        "idle": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "walk": [
+          0,
+          2,
+          2,
+          0,
+          3,
+          3
+        ],
+        "point": [
+          6,
+          6,
+          6,
+          7,
+          7,
+          7
+        ],
+        "cheer": [
+          4,
+          4,
+          5,
+          0,
+          4,
+          5
+        ]
+      }
+    },
+    "egyptian_soldier": {
+      "image": "characters/egyptian_soldier.png",
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "clips": {
+        "idle": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "walk": [
+          0,
+          2,
+          2,
+          0,
+          3,
+          3
+        ],
+        "point": [
+          6,
+          6,
+          6,
+          7,
+          7,
+          7
+        ]
+      }
+    },
+    "israelite_child": {
+      "image": "characters/israelite_child.png",
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "clips": {
+        "idle": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "walk": [
+          0,
+          2,
+          2,
+          0,
+          3,
+          3
+        ],
+        "cheer": [
+          4,
+          5
+        ]
+      }
+    },
+    "pharaoh_chariot": {
+      "image": "characters/pharaoh_chariot.png",
+      "frameWidth": 56,
+      "frameHeight": 32,
+      "clips": {
+        "run": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "stand": [
+          0
+        ]
+      }
+    },
+    "egyptian_chariot": {
+      "image": "characters/egyptian_chariot.png",
+      "frameWidth": 56,
+      "frameHeight": 32,
+      "clips": {
+        "run": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "stand": [
+          0
+        ]
+      }
+    },
+    "tent": {
+      "image": "props/tent.png",
+      "frameWidth": 40,
+      "frameHeight": 32,
+      "clips": {
+        "still": [
+          0
+        ]
+      }
+    },
+    "cloud_pillar_day": {
+      "image": "props/cloud_pillar_day.png",
+      "frameWidth": 40,
+      "frameHeight": 104,
+      "clips": {
+        "drift": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "cloud_pillar_night": {
+      "image": "props/cloud_pillar_night.png",
+      "frameWidth": 40,
+      "frameHeight": 104,
+      "clips": {
+        "drift": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "waves_day": {
+      "image": "props/waves_day.png",
+      "frameWidth": 88,
+      "frameHeight": 40,
+      "clips": {
+        "ripple": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "waves_night": {
+      "image": "props/waves_night.png",
+      "frameWidth": 88,
+      "frameHeight": 40,
+      "clips": {
+        "ripple": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "waves_dawn": {
+      "image": "props/waves_dawn.png",
+      "frameWidth": 88,
+      "frameHeight": 40,
+      "clips": {
+        "ripple": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "water_wall": {
+      "image": "props/water_wall.png",
+      "frameWidth": 88,
+      "frameHeight": 32,
+      "clips": {
+        "flow": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "red_sea_parting": {
+      "image": "panoramas/red_sea_parting.png",
+      "frameWidth": 180,
+      "frameHeight": 240,
+      "clips": {
+        "loop": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "red_sea_closing": {
+      "image": "panoramas/red_sea_closing.png",
+      "frameWidth": 180,
+      "frameHeight": 240,
+      "clips": {
+        "loop": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
     }
   }
 }
