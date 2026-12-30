@@ -8,6 +8,18 @@
     "israelite": {
       "name": "Người dân",
       "avatar": "israelite"
+    },
+    "adam": {
+      "name": "A-đam",
+      "avatar": "adam"
+    },
+    "eve": {
+      "name": "E-và",
+      "avatar": "eve"
+    },
+    "serpent": {
+      "name": "Con rắn",
+      "avatar": "serpent"
     }
   }
 }
