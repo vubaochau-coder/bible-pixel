@@ -680,6 +680,295 @@
           7
         ]
       }
+    },
+    "creation_deep": {
+      "image": "panoramas/creation_deep.png",
+      "frameWidth": 180,
+      "frameHeight": 240,
+      "clips": {
+        "loop": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "creation_light": {
+      "image": "panoramas/creation_light.png",
+      "frameWidth": 180,
+      "frameHeight": 240,
+      "clips": {
+        "loop": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "creation_day_night": {
+      "image": "panoramas/creation_day_night.png",
+      "frameWidth": 180,
+      "frameHeight": 240,
+      "clips": {
+        "loop": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "creation_sky": {
+      "image": "panoramas/creation_sky.png",
+      "frameWidth": 180,
+      "frameHeight": 240,
+      "clips": {
+        "loop": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "creation_gathering": {
+      "image": "panoramas/creation_gathering.png",
+      "frameWidth": 180,
+      "frameHeight": 240,
+      "clips": {
+        "loop": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "creation_land": {
+      "image": "panoramas/creation_land.png",
+      "frameWidth": 180,
+      "frameHeight": 240,
+      "clips": {
+        "loop": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "creation_plants": {
+      "image": "panoramas/creation_plants.png",
+      "frameWidth": 180,
+      "frameHeight": 240,
+      "clips": {
+        "loop": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "creation_sun": {
+      "image": "panoramas/creation_sun.png",
+      "frameWidth": 180,
+      "frameHeight": 240,
+      "clips": {
+        "loop": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "creation_moon": {
+      "image": "panoramas/creation_moon.png",
+      "frameWidth": 180,
+      "frameHeight": 240,
+      "clips": {
+        "loop": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "creation_sea_life": {
+      "image": "panoramas/creation_sea_life.png",
+      "frameWidth": 180,
+      "frameHeight": 240,
+      "clips": {
+        "loop": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "creation_sea_blessing": {
+      "image": "panoramas/creation_sea_blessing.png",
+      "frameWidth": 180,
+      "frameHeight": 240,
+      "clips": {
+        "loop": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "creation_animals": {
+      "image": "panoramas/creation_animals.png",
+      "frameWidth": 180,
+      "frameHeight": 240,
+      "clips": {
+        "loop": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "creation_before_people": {
+      "image": "panoramas/creation_before_people.png",
+      "frameWidth": 180,
+      "frameHeight": 240,
+      "clips": {
+        "loop": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "creation_people": {
+      "image": "panoramas/creation_people.png",
+      "frameWidth": 180,
+      "frameHeight": 240,
+      "clips": {
+        "loop": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "creation_people_blessing": {
+      "image": "panoramas/creation_people_blessing.png",
+      "frameWidth": 180,
+      "frameHeight": 240,
+      "clips": {
+        "loop": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "creation_evening": {
+      "image": "panoramas/creation_evening.png",
+      "frameWidth": 180,
+      "frameHeight": 240,
+      "clips": {
+        "loop": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "creation_seventh_day": {
+      "image": "panoramas/creation_seventh_day.png",
+      "frameWidth": 180,
+      "frameHeight": 240,
+      "clips": {
+        "loop": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
     }
   }
 }

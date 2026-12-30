@@ -1,0 +1,213 @@
+{
+  "schemaVersion": 2,
+  "id": "creation",
+  "title": "Bảy ngày sáng tạo",
+  "reference": "Sáng Thế 1,1 – 2,3",
+  "pages": [
+    {
+      "verse": "St 1,1-2",
+      "scene": {
+        "type": "panorama",
+        "sprite": "creation_deep",
+        "clip": "loop"
+      },
+      "text": {
+        "type": "narration",
+        "title": "Bảy ngày sáng tạo",
+        "body": "Thuở ban đầu, Thiên Chúa dựng nên trời đất. Đất còn trống trơn, ngập nước, tối om. Thần Khí Thiên Chúa lướt trên làn nước."
+      }
+    },
+    {
+      "verse": "St 1,3",
+      "scene": {
+        "type": "panorama",
+        "sprite": "creation_light",
+        "clip": "loop"
+      },
+      "text": {
+        "type": "divine",
+        "body": "Hãy có ánh sáng!"
+      }
+    },
+    {
+      "verse": "St 1,3-5",
+      "scene": {
+        "type": "panorama",
+        "sprite": "creation_day_night",
+        "clip": "loop"
+      },
+      "text": {
+        "type": "narration",
+        "body": "Ánh sáng liền bừng lên, thật tốt đẹp! Thiên Chúa tách sáng khỏi tối, đặt tên là ngày và đêm. Đó là ngày thứ nhất."
+      }
+    },
+    {
+      "verse": "St 1,6-8",
+      "scene": {
+        "type": "panorama",
+        "sprite": "creation_sky",
+        "clip": "loop"
+      },
+      "text": {
+        "type": "narration",
+        "body": "Ngày thứ hai, Thiên Chúa làm ra bầu trời. Người chia nước làm đôi: một phần bên dưới, một phần phía trên bầu trời."
+      }
+    },
+    {
+      "verse": "St 1,9",
+      "scene": {
+        "type": "panorama",
+        "sprite": "creation_gathering",
+        "clip": "loop"
+      },
+      "text": {
+        "type": "divine",
+        "body": "Nước bên dưới bầu trời hãy dồn về một chỗ, cho đất khô hiện ra!"
+      }
+    },
+    {
+      "verse": "St 1,9-10",
+      "scene": {
+        "type": "panorama",
+        "sprite": "creation_land",
+        "clip": "loop"
+      },
+      "text": {
+        "type": "narration",
+        "body": "Đó là ngày thứ ba. Đất liền nhô lên, biển cả xanh thẳm vây quanh. Thiên Chúa thấy thật tốt đẹp."
+      }
+    },
+    {
+      "verse": "St 1,11-13",
+      "scene": {
+        "type": "panorama",
+        "sprite": "creation_plants",
+        "clip": "loop"
+      },
+      "text": {
+        "type": "narration",
+        "body": "Cùng ngày ấy, Thiên Chúa cho đất mọc đầy cây cỏ. Cỏ kết hạt, cây ra trái, mỗi loài một vẻ."
+      }
+    },
+    {
+      "verse": "St 1,14-16",
+      "scene": {
+        "type": "panorama",
+        "sprite": "creation_sun",
+        "clip": "loop"
+      },
+      "text": {
+        "type": "narration",
+        "body": "Ngày thứ tư, Thiên Chúa đặt mặt trời lên cao để soi sáng ban ngày."
+      }
+    },
+    {
+      "verse": "St 1,14-19",
+      "scene": {
+        "type": "panorama",
+        "sprite": "creation_moon",
+        "clip": "loop"
+      },
+      "text": {
+        "type": "narration",
+        "body": "Người cho mặt trăng soi sáng ban đêm, cùng muôn vàn ngôi sao. Nhờ những vầng sáng ấy, ta biết tính ngày, tính năm."
+      }
+    },
+    {
+      "verse": "St 1,20-21",
+      "scene": {
+        "type": "panorama",
+        "sprite": "creation_sea_life",
+        "clip": "loop"
+      },
+      "text": {
+        "type": "narration",
+        "body": "Ngày thứ năm, Thiên Chúa tạo nên muôn loài dưới nước, có cả những con thật khổng lồ, và đủ loài chim bay trên trời."
+      }
+    },
+    {
+      "verse": "St 1,22",
+      "scene": {
+        "type": "panorama",
+        "sprite": "creation_sea_blessing",
+        "clip": "loop"
+      },
+      "text": {
+        "type": "divine",
+        "body": "Hãy sinh thật nhiều con cháu! Cá hãy bơi đầy biển cả, chim hãy đông thêm trên mặt đất!"
+      }
+    },
+    {
+      "verse": "St 1,24-25",
+      "scene": {
+        "type": "panorama",
+        "sprite": "creation_animals",
+        "clip": "loop"
+      },
+      "text": {
+        "type": "narration",
+        "body": "Ngày thứ sáu, Thiên Chúa làm ra các loài vật trên đất: thú rừng, vật nuôi và cả những con bò sát."
+      }
+    },
+    {
+      "verse": "St 1,26",
+      "scene": {
+        "type": "panorama",
+        "sprite": "creation_before_people",
+        "clip": "loop"
+      },
+      "text": {
+        "type": "divine",
+        "body": "Chúng Ta hãy dựng nên con người giống hình ảnh Chúng Ta, để họ cai quản cá biển, chim trời và mọi loài trên đất."
+      }
+    },
+    {
+      "verse": "St 1,27-28",
+      "scene": {
+        "type": "panorama",
+        "sprite": "creation_people",
+        "clip": "loop"
+      },
+      "text": {
+        "type": "narration",
+        "body": "Thế là Thiên Chúa dựng nên con người giống hình ảnh Người, cả người nam lẫn người nữ. Rồi Người chúc phúc cho họ."
+      }
+    },
+    {
+      "verse": "St 1,28-29",
+      "scene": {
+        "type": "panorama",
+        "sprite": "creation_people_blessing",
+        "clip": "loop"
+      },
+      "text": {
+        "type": "divine",
+        "body": "Các con hãy sinh con cháu đầy mặt đất và cai quản muôn loài. Ta ban hạt và trái cây làm thức ăn."
+      }
+    },
+    {
+      "verse": "St 1,31",
+      "scene": {
+        "type": "panorama",
+        "sprite": "creation_evening",
+        "clip": "loop"
+      },
+      "text": {
+        "type": "narration",
+        "body": "Thiên Chúa ngắm nhìn mọi thứ Người đã làm ra. Tất cả đều rất tốt đẹp! Ngày thứ sáu khép lại."
+      }
+    },
+    {
+      "verse": "St 2,1-3",
+      "scene": {
+        "type": "panorama",
+        "sprite": "creation_seventh_day",
+        "clip": "loop"
+      },
+      "text": {
+        "type": "narration",
+        "body": "Trời đất đã hoàn thành. Ngày thứ bảy, Thiên Chúa nghỉ ngơi. Người chúc phúc cho ngày ấy và cho nó nên ngày thánh."
+      }
+    }
+  ]
+}
