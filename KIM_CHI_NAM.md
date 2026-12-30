@@ -1,6 +1,6 @@
 # Kim chỉ nam dự án
 
-**Phiên bản:** 1.14.0 · **Ngày:** 2026-12-30 · **Trạng thái:** đã duyệt
+**Phiên bản:** 1.15.0 · **Ngày:** 2026-12-30 · **Trạng thái:** đã duyệt
 
 File này là nguồn quyết định duy nhất của dự án. Code và tài liệu khác mâu thuẫn với nó thì file này đúng, hoặc phải sửa file này trước.
 
@@ -199,6 +199,7 @@ Dùng `sealed` để khi thêm một loại mới, trình biên dịch chỉ ra 
 | `ReaderScreen` | `SceneView` ở trên, `PageTextBox` ở dưới |
 | `ReaderController` | Trang hiện tại, tới, lui, báo đọc xong. Không chứa widget |
 | `PageTextBox` | `switch` theo `PageText` để chọn kiểu khung |
+| `PageDots` | Dãy ô chỉ trang, luôn một hàng; truyện dài thì ô thu nhỏ lại |
 
 ## 7. Định dạng truyện `[CHỐT]`
 
@@ -362,3 +363,4 @@ Ba file dùng chung:
 | D-29 | 1.12.0 | 2026-12-29 | Trang chủ có hai nút Cựu Ước và Tân Ước, mỗi nút mở danh sách của phần đó. Thay cho nút "Đọc truyện" ở D-28 | Vào thẳng phần muốn đọc | Chủ dự án (yêu cầu), Claude (cách làm) |
 | D-30 | 1.13.0 | 2026-12-29 | Hai nút trang chủ có khung vàng, họa tiết nền và huy hiệu: Cựu Ước đỏ với hai bia đá, Tân Ước xanh với thập giá | Nút trơn chưa cùng độ trang trí với tranh trang chủ | Chủ dự án (yêu cầu), Claude (thiết kế) |
 | D-31 | 1.14.0 | 2026-12-30 | Bỏ giới hạn tối đa 10 trang mỗi truyện; vẫn tối thiểu 5 trang | "Rẽ Biển Đỏ" phải lược nhiều đoạn và kém liền mạch khi gói trong 10 trang | Chủ dự án |
+| D-32 | 1.15.0 | 2026-12-30 | Dãy ô chỉ trang luôn nằm một hàng, truyện dài thì ô thu nhỏ | Từ D-31 truyện không giới hạn số trang; "Bảy ngày sáng tạo" có 17 trang làm dãy ô xuống hai hàng | Chủ dự án (nêu vấn đề), Claude (cách làm) |
