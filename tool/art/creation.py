@@ -432,20 +432,37 @@ def turtle(t):
 
 
 def couple(c, th, t, x, y, tint=None):
-    """Hai người đầu tiên ở xa, quay lưng lại; bụi lá che từ ngang vai xuống."""
-    for i, (dx, hair, long, skin) in enumerate(((-9, '3a2420 5a3a2c 7a5238', False, 'a8643c cf8a58 eeb07c'),
-                                                (9, '5a2c1c 86482a b06a3c', True, 'b87048 dc9c68 f8c494'))):
-        s = Stamp(24, 44)
-        n = 1 if (t + i * 3) % N < 3 else 0
-        s.poly([(9, 14), (15, 14), (21, 19), (22, 40), (2, 40), (3, 19)], skin, .7 - (s.x - 4) / 34)
-        s.oval(12, 9 + n, 5.4, 6.2, hair)
-        if long:
-            s.poly([(6, 9 + n), (18, 9 + n), (19, 34), (5, 34)], hair, .6 + np.sin(s.x * 1.4) * .3)
-        else:
-            s.poly([(8, 12 + n), (16, 12 + n), (15, 16), (9, 16)], hair, .4)
-        s.outline(); s.on(c, x + dx, y + (3 if long else 0), tint=tint, amount=.25)
-    for bx, by, q, k in ((x - 23, y - 10, 13, 60), (x + 23, y - 10, 13, 61), (x - 9, y - 13, 14, 62), (x + 10, y - 13, 14, 63), (x, y - 3, 16, 64)):
-        bush(c, th, bx, by, q, 11, k, 'fff0f0')
+    """Hai người đầu tiên đứng nắm tay, quay lưng lại nhìn ra biển; hoa cỏ cao ngang hông."""
+    s = Stamp(60, 62)
+    skin, skin2 = '9c5a38 c47e50 e6a470 f4bc8a', 'a8643e d08c5c eeb07c fccc9c'
+    n, m = nod(t, 0), nod(t, 2)
+    # người nam: tay trái giơ lên chỉ ra biển
+    s.poly([(14, 25), (10, 25), (2, 15), (4, 13), (13, 20)], skin, .75); s.oval(3, 13, 2, 2, skin)
+    s.poly([(12, 20), (26, 20), (28, 24), (25, 38), (25, 61), (14, 61), (14, 38), (11, 25)], skin, .8 - (s.x - 11) / 34)
+    s.line([(19, 24), (19, 38)], 'c47e50')
+    s.poly([(17, 15 + n), (22, 15 + n), (22, 21), (17, 21)], skin, .4)
+    s.oval(19.5, 11 + n, 5.6, 6.4, '3a2420 5a3a2c 7a5238')
+    # người nữ: tóc dài phủ kín lưng
+    s.poly([(35, 24), (47, 24), (48, 28), (46, 38), (48, 46), (48, 61), (34, 61), (34, 46), (36, 38), (34, 28)], skin2, .8 - (s.x - 34) / 34)
+    s.poly([(46, 24), (49, 27), (51, 42), (49, 44), (46, 32)], skin2, .5)
+    s.oval(41, 15 + m, 5.6, 6.2, '5a2c1c 86482a b06a3c')
+    s.poly([(35.5, 15 + m), (46.5, 15 + m), (48, 30), (47, 44), (41, 47), (35, 44), (34, 30)], '5a2c1c 86482a b06a3c', .55 + np.sin(s.x * 1.5) * .35)
+    # hai tay nắm nhau
+    s.line([(26, 23), (30, 38)], 'd89460', 3); s.line([(35, 27), (31, 38)], 'eeb07c', 3)
+    s.outline(); s.a[52:] = 0  # phần dưới khuất hẳn sau hoa cỏ
+    s.on(c, x, y + 4, tint=tint, amount=.25)
+    c.paint(((X - x) / 31) ** 2 + ((Y - y + 6) / 9) ** 2 + (noise(64, 3, 3) - .5) * .7 <= 1, th['leaf'], .45 - (Y - y + 6) / 30 + (noise(65, 3, 2) - .5) * .5)
+    leaf = th['leaf'].split(); r = np.random.RandomState(33)
+    for k in range(120):  # hoa cỏ mọc che từ hông trở xuống, hàng sau trước, hàng trước sau
+        u = r.uniform(-1, 1); base = y - 8 + (k / 10 + r.uniform(-1.5, 1.5)) * (1 - .6 * u * u)
+        gx, hgt = x + u * 29, (20 - 9 * u * u) * r.uniform(.5, 1.05)
+        lean = r.uniform(-5, 5) + .8 * math.sin(phase(t) + gx * .15)
+        c.line([(gx, base), (gx + lean * .4, base - hgt * .6), (gx + lean, base - hgt)], leaf[1 + k % 4], 2 if k % 3 else 1)
+        if k % 5 == 0:
+            a = ('fff6f0', 'f79ab0', 'fbd65a', 'd0a0ec')[k // 5 % 4]
+            for ox, oy in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+                c.px(gx + lean + ox, base - hgt + oy, a)
+            c.px(gx + lean, base - hgt, 'f0a030')
 
 
 # ---------- Từng trang ----------
@@ -685,10 +702,10 @@ def around(c, t, tint=None):
     """Vài con vật đứng quanh khoảng trống ở giữa, nơi con người sẽ đứng."""
     k = dict(tint=tint, amount=.22)
     elephant(nod(t, 0)).on(c, 118, 168, True, **k)
-    deer(nod(t, 1)).on(c, 32, 200, **k)
+    deer(nod(t, 1)).on(c, 26, 200, **k)
     ewe(nod(t, 4)).on(c, 30, 226, **k)
-    lion(nod(t, 2)).on(c, 136, 220, True, **k)
-    rabbit(nod(t, 5)).on(c, 108, 234, True, **k)
+    lion(nod(t, 2)).on(c, 144, 222, True, **k)
+    rabbit(nod(t, 5)).on(c, 104, 237, True, **k)
 
 
 def before_people(t):
@@ -699,7 +716,7 @@ def before_people(t):
 
 def people(t, divine=False):
     c, th = scene('day'); sky(c, th); clouds(c, th, t); sea(c, th, t); garden(c, th, land(c, th, t, True), t)
-    birds(c, t, FLOCK); around(c, t); couple(c, th, t, 80, 214)
+    birds(c, t, FLOCK); around(c, t); couple(c, th, t, 90, 214)
     if divine:
         rays(c, t, 90, reach=235)
     return c.a
@@ -719,7 +736,7 @@ def evening(t):
             for q in range(3 + int((y - HY) / 9)):
                 c.px(x + q, y, 'ffe8a8')
     garden(c, th, land(c, th, t, True), t)
-    birds(c, t, FLOCK, 'e8957e'); around(c, t, 'c86a70'); couple(c, th, t, 80, 214, 'e88a60')
+    birds(c, t, FLOCK, 'e8957e'); around(c, t, 'c86a70'); couple(c, th, t, 90, 214, 'e88a60')
     return c.a
 
 
@@ -730,10 +747,10 @@ def seventh_day(t):
     glow(c, cx, cy, 80 + 2 * math.sin(ph), 'fae8c0 fff2cc fffae4 fffef8', .9)
     sea(c, th, t); garden(c, th, land(c, th, t, True), t)
     birds(c, t, [(108, 48, 0, 0, True, True), (126, 62, 0, 4, True, True)])
-    couple(c, th, t, 76, 214)
+    couple(c, th, t, 90, 214)
     k = dict(tint='fff0c0', amount=.15)
-    deer(nod(t, 1)).on(c, 32, 198, **k)
-    ewe(nod(t, 4)).on(c, 128, 218, True, **k); ewe(nod(t, 2)).on(c, 24, 226, **k); rabbit(nod(t, 5)).on(c, 100, 236, True, **k)
+    deer(nod(t, 1)).on(c, 26, 198, **k)
+    ewe(nod(t, 4)).on(c, 138, 222, True, **k); ewe(nod(t, 2)).on(c, 24, 226, **k); rabbit(nod(t, 5)).on(c, 100, 236, True, **k)
     rays(c, t, 62, -60, 200, 'fffbe0', .5)
     return c.a
 
