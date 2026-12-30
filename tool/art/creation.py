@@ -405,20 +405,48 @@ def fish(colour, fin, wag, size=1.0):
 
 
 def whale(t):
-    s = Stamp(104, 58); g = '22386c 2f5590 4478b0 6ea4cc'
-    w = 2.5 * math.sin(phase(t))
-    s.poly([(26, 28), (10, 20 + w), (2, 8 + w), (12, 12 + w), (18, 6 + w), (20, 16 + w), (34, 22)], g, .45)
-    shade = .62 - (s.y - 26) / 34
-    s.poly([(20, 23), (32, 17), (50, 12), (50, 46), (34, 38), (22, 29)], g, shade)
-    s.fill(((s.x - 58) / 38) ** 2 + ((s.y - 30) / 18) ** 2 <= 1, g, shade)
-    m = ((s.x - 62) / 35) ** 2 + ((s.y - 31) / 17) ** 2 <= 1
-    m &= s.y > 34 + (s.x - 60) * -.04
-    s.fill(m, 'a8c4d4 d4e4e8 f4faf6', .9 - (s.y - 34) / 20)
-    for q in range(5):
-        s.line([(62 + q * 6, 38 + q % 2), (50 + q * 7, 47 - q)], '8caec4')
-    s.poly([(52, 40), (62, 40), (52, 54 + w * .6), (44, 55 + w * .6)], g, .35)
-    s.line([(76, 36), (86, 34), (93, 30)], '22386c')
-    s.outline('16244c'); s.oval(79, 29, 2, 2, 'fffaf0 fffaf0'); s.dot(79, 29, INK); s.dot(80, 29, INK)
+    """Cá voi lưng gù nhìn ngang, đầu bên phải. Thân là vùng giữa hai đường cong lưng và bụng."""
+    s = Stamp(124, 66); g = '1c3060 27467e 38669e 5488bc 7eb0d4'
+    w = 2.2 * math.sin(phase(t))
+    xs = np.arange(-12, 136)
+
+    def curve(points):
+        y = np.interp(xs, *zip(*points))
+        for _ in range(3):
+            y = np.convolve(np.pad(y, 4, 'edge'), np.ones(9) / 9, 'valid')
+        return y[12:12 + s.w][None, :]
+
+    k = np.clip((40 - s.x) / 30, 0, 1) ** 1.5 * w  # chỉ phần đuôi đưa lên xuống
+    top = curve([(8, 22), (22, 25), (40, 21), (58, 14), (76, 11), (94, 14), (108, 21), (120, 30)]) + k
+    low = curve([(8, 26), (22, 31), (40, 38), (58, 45), (76, 48), (94, 46), (108, 40), (120, 32)]) + k
+    u = (s.y - top) / np.maximum(low - top, 1)
+    body = (s.x >= 14) & (s.x <= 117) & (u >= 0) & (u <= 1)
+    body &= (s.x < 104) | (((s.x - 104) / 14) ** 2 + ((s.y - 30) / 13) ** 2 <= 1)  # mõm tròn
+    # vây đuôi: hai thuỳ cong, khuyết ở giữa
+    s.poly([(20, 25 + w), (13, 21 + w), (9, 13 + w), (3, 7 + w), (1, 8 + w), (2, 16 + w), (7, 23 + w), (13, 28 + w), (20, 30 + w)], g, .6)
+    s.poly([(18, 26 + w), (11, 26 + w), (4, 30 + w), (0, 36 + w), (2, 38 + w), (10, 36 + w), (17, 32 + w), (21, 30 + w)], g, .3)
+    s.poly([(38, 24), (36, 17), (39, 16), (48, 21)], g, .55)  # vây lưng nhỏ
+    s.fill(body, g, .95 - u * .85)
+    # hàm dưới và bụng trắng, có các rãnh dọc chạy theo thân
+    jaw = np.interp(s.x, [44, 60, 76, 86, 96, 108, 118], [47, 41, 37, 36, 34, 32, 30])
+    pale = body & (s.y > jaw) & (s.x > 46)
+    s.fill(pale, '8cacc8 b8d0de dce8ec f6faf6', 1.05 - (s.y - jaw) / 17)
+    for q in (.3, .52, .74):
+        line = jaw + (low - jaw) * q
+        s.a[pale & (np.abs(s.y - line) < .5) & (s.x > 56) & (s.x < 112 - q * 8)] = (*hx('8cacc8')[0], 255)
+    s.a[body & (np.abs(s.y - jaw) < .6) & (s.x > 84)] = (*hx('1c3060')[0], 255)  # miệng
+    s.line([(84, 36), (81, 34)], '1c3060')
+    # vây ngực dài, cong về phía sau
+    f = 1.5 * math.sin(phase(t) + 1)
+    s.poly([(80, 41), (73, 40), (64, 46), (56, 54 + f), (50, 62 + f), (54, 63 + f), (64, 58 + f), (74, 51)], g, .75 - (s.y - 40) / 40)
+    s.outline('14224a')
+    s.line([(73, 40), (64, 46), (57, 53 + f)], '14224a')
+    for x, y in ((79, 30), (80, 30), (81, 30), (79, 31), (80, 31), (81, 31), (80, 32)):  # mắt nhỏ, có đốm sáng
+        s.dot(x, y, '0c1430')
+    s.dot(80, 30, 'fffaf0'); s.line([(78, 28), (82, 28)], '7eb0d4')
+    r = np.random.RandomState(9)
+    for _ in range(9):  # đốm sáng trên lưng
+        x = r.randint(48, 98); s.dot(x, top[0, x] + r.randint(4, 9), 'a4cce4')
     return s
 
 
@@ -651,11 +679,11 @@ def sea_and_birds(t, divine=False):
             tip = (px + math.sin(a) * k * 1.2, py - math.cos(a) * k * 1.7)
             c.line([(px, py), tip], col.split()[0], 4); c.line([(px, py), tip], col.split()[1], 2)
             c.px(*tip, col.split()[2])
-    whale(t).on(c, 84 + 2 * math.sin(ph), 180 + round(2 * math.sin(ph)), False)
+    whale(t).on(c, 82 + 2 * math.sin(ph), 186 + round(2 * math.sin(ph)), False)
     shoal = [(34, 208, 0, 0, 1), (150, 134, 1, 0, 1), (128, 208, 2, 1, 1), (60, 212, 3, 0, 1), (30, 124, 3, 1, 1), (92, 200, 1, 0, .6)]
     shoal += [(138 + dx, 176 + dy, 0, 1, .6) for dx, dy in ((0, 0), (12, 5), (14, -5), (25, 1), (27, 10))]
     if divine:
-        shoal += [(20, 176, 1, 0, 1), (160, 154, 2, 1, 1), (100, 220, 0, 0, 1)]
+        shoal += [(18, 192, 1, 0, 1), (160, 154, 2, 1, 1), (100, 220, 0, 0, 1)]
         shoal += [(52 + dx, 116 + dy, 1, 0, .6) for dx, dy in ((0, 0), (12, 5), (14, -4), (25, 1), (38, 4), (36, -4))]
     for i, (fx, fy, k, flip, size) in enumerate(shoal):
         wag = 1.6 * math.sin(phase((t * 2 + i) % N))
