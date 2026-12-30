@@ -112,26 +112,37 @@ def people(colours, face=None):
             figure(colours, pointing), figure(colours, pointing, 1)]
 
 
+CHILD_ARMS_UP = '''.....kkkkkk.....
+....khhhhhhk....
+...khhhhhhhhk...
+.kkkhhsssssk.kk.
+ksskhssksskskssk
+ksskhssksskskssk
+kmmkkssssssskmmk
+.kmmkksssskkmmk.
+..kmmmmmmmmmmk..
+...kkmmmmmmkk...
+....kmmmmmmk....
+....krrrrrrk....
+....kmmmmmmk....
+.....kkkkkk.....
+.....ksk.ksk....
+.....kkk.kkk....'''.split()
 CHILD_COLOURS = dict(k=INK, h='6b3f28', s='eeb07c', m='e0b04c', r='b5533f')
 
 
 def child():
     colours = CHILD_COLOURS
     frames = []
-    for legs, bob, cheer in ((None, 0, 0), (None, 1, 0), (0, 0, 0), (1, 1, 0), (None, 0, 1), (None, 1, 1)):
-        rows = CHILD[:]
+    for legs, bob, arms_up in ((None, 0, 0), (None, 1, 0), (0, 0, 0), (1, 1, 0), (None, 0, 1), (None, 1, 1)):
+        rows = CHILD_ARMS_UP[:] if arms_up else CHILD[:]
         if legs is not None:
             rows[14:] = (['...ksk......', '...kkkksk...'], ['......ksk...', '..ksk.kkk...'])[legs]
         if bob:
-            rows = ['.' * 12] + rows[:6] + rows[7:]
+            rows = ['.' * len(rows[0])] + rows[:6] + rows[7:]
         a = np.zeros((24, 24, 4), np.uint8)
         shadow(a, 11, 5, 1.6)
-        over(a, sprite(rows, colours, 24, 24, 6, 6), 0, 0)
-        if cheer:
-            for x in (6, 17):
-                for y in range(9, 17):
-                    put(a, x - 1, y, INK); put(a, x + 1, y, INK); put(a, x, y, 'eeb07c' if y < 11 else 'e0b04c')
-                put(a, x, 8, INK)
+        over(a, sprite(rows, colours, 24, 24, 4 if arms_up else 6, 6), 0, 0)
         frames.append(a)
     return frames
 
@@ -151,6 +162,34 @@ KNEEL = '''....kkkkkkk.....
 .kmuuuuuuuuumk..
 ..kmmmmmmmmmk...
 ...kkkkkkkkk....'''.split()
+# Nửa trái của người quỳ giơ tay; nửa phải là hình soi gương.
+PRAY_HALF = '''......kkkk
+.....kwwww
+....kwwwww
+.kk.krrrrr
+ksskkwwwww
+ksskkwwwww
+kmmkkwwwww
+kmmmkkwwww
+.kmmmkkwww
+..kmmukkkk
+...kuuuuuu
+...kuuuuuu
+...kuuuuuu
+...kmuuuuu
+....kmmmmm
+....kkkkkk'''.split()
+PRAY_HALF_CHILD = '''....kkkk
+...khhhh
+.kkkhhhh
+ksskhhhh
+ksskhhhh
+kmmkkhhh
+.kmmkkkk
+..kmmmmm
+..kmmmmm
+..krrrrr
+...kkkkk'''.split()
 KNEEL_CHILD = '''...kkkkkk...
 ..khhhhhhk..
 .khhhhhhhhk.
@@ -165,7 +204,7 @@ KNEEL_CHILD = '''...kkkkkk...
 
 
 def kneeling(colours, small=False, veil=False):
-    """Quỳ, quay lưng lại: 0-1 giơ tay cầu nguyện, 2-3 cúi lạy."""
+    """Quỳ, quay lưng lại: 0-1 giơ hai tay cầu nguyện, 2-3 cúi lạy."""
     base = KNEEL_CHILD if small else KNEEL[:]
     if veil:
         base[3] = base[2]
@@ -174,21 +213,22 @@ def kneeling(colours, small=False, veil=False):
         base[10] = '.kuuwwwwwwwuuk..'
     neck = 5 if small else 7
     frames = []
-    for bow in (0, 1, 3, 4):  # đầu hạ thấp bấy nhiêu pixel, thân đứng yên
+    half = PRAY_HALF_CHILD if small else PRAY_HALF
+    for bob in (0, 1):  # gật đầu 1 pixel, tay và thân đứng yên
+        a = np.zeros((24, 24, 4), np.uint8)
+        shadow(a, 11, 5.5 if small else 8, 2)
+        body = sprite([r + r[-2::-1] for r in half], colours, 24, 24, 4 if small else 2, 22 - len(half))
+        if bob:
+            head = body.copy()
+            top, x0, x1 = 22 - len(half), (7 if small else 6), (15 if small else 16)
+            body[top:top + neck, x0:x1 + 1] = 0
+            body[top + 1:top + neck, x0:x1 + 1] = head[top:top + neck - 1, x0:x1 + 1]
+        over(a, body, 0, 0)
+        frames.append(a)
+    for bow in (2, 3):  # đầu hạ thấp bấy nhiêu pixel, thân đứng yên
         rows = ['.' * len(base[0])] * bow + base[:neck - bow] + base[neck:]
         a = np.zeros((24, 24, 4), np.uint8)
         shadow(a, 11, 5.5 if small else 8, 2)
-        if bow < 2:  # hai tay giơ lên cầu nguyện, vẽ trước để thân che vai
-            y, reach, inner = (12, 7, 4) if small else (8, 9, 5)
-            for side in (-1, 1):
-                hand, elbow = (11 + side * reach, y), (11 + side * reach, y + 4)
-                shoulder = (11 + side * inner, y + 8)
-                for dx, dy in ((-1, 0), (1, 0), (0, -1), (0, 1), (-1, 1), (1, 1)):
-                    for p, q in ((hand, elbow), (elbow, shoulder)):
-                        stroke(a, (p[0] + dx, p[1] + dy), (q[0] + dx, q[1] + dy), INK)
-                for dy in (0, 1):
-                    stroke(a, (elbow[0], elbow[1] + dy - 1), (shoulder[0], shoulder[1] + dy - 1), colours['m'])
-                stroke(a, hand, (hand[0], y + 2), colours['s'])
         over(a, sprite(rows, colours, 24, 24, 5 if small else 4, 22 - len(rows)), 0, 0)
         frames.append(a)
     return frames
@@ -267,6 +307,13 @@ def chariot(rider, face, body, horse):
             dx, dy = math.cos(g) * 4, math.sin(g) * 4
             stroke(a, (13 - dx, 24 - dy), (13 + dx, 24 + dy), 'f7d774')
         put(a, 13, 24, INK)
+        frames.append(a)
+    for t in (0, 1):  # kẹt trong bùn: bánh lún xuống, ngựa giậm chân tại chỗ
+        a = np.zeros((32, 56, 4), np.uint8)
+        over(a, frames[t], 0, 4)
+        a[30:] = 0
+        for x, rx in ((13, 12), (42, 10)):
+            disc(a, x, 29, rx, 2.4, '4a4258'); disc(a, x - 1, 28.6, rx - 3, 1.3, '6d6478')
         frames.append(a)
     return frames
 

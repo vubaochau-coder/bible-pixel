@@ -102,11 +102,85 @@
       },
       "text": {
         "type": "narration",
-        "body": "Vua Pha-ra-ô tiếc vì đã để họ đi. Ông đem đoàn xe ngựa và quân lính đuổi theo, đến tận bờ biển."
+        "body": "Vua Pha-ra-ô tiếc vì đã để họ đi. Ông đem đoàn xe ngựa và quân lính đuổi theo."
       }
     },
     {
-      "verse": "Xh 14,10-12",
+      "verse": "Xh 14,10",
+      "scene": {
+        "type": "chibi",
+        "background": "seashore_day",
+        "actors": [
+          {
+            "sprite": "waves_day",
+            "clip": "ripple",
+            "x": 45,
+            "y": 40
+          },
+          {
+            "sprite": "cloud_pillar_day",
+            "clip": "drift",
+            "x": 74,
+            "y": 58
+          },
+          {
+            "sprite": "army_far",
+            "clip": "advance",
+            "x": 14,
+            "y": 60
+          },
+          {
+            "sprite": "tent",
+            "clip": "still",
+            "x": 16,
+            "y": 118
+          },
+          {
+            "sprite": "israelite_man",
+            "clip": "arms_up",
+            "x": 40,
+            "y": 80,
+            "character": "israelite",
+            "flip": true
+          },
+          {
+            "sprite": "israelite_woman",
+            "clip": "idle",
+            "x": 20,
+            "y": 86,
+            "flip": true
+          },
+          {
+            "sprite": "israelite_child",
+            "clip": "arms_up",
+            "x": 40,
+            "y": 99,
+            "flip": true
+          },
+          {
+            "sprite": "israelite_man_2",
+            "clip": "arms_up",
+            "x": 58,
+            "y": 111,
+            "flip": true
+          },
+          {
+            "sprite": "moses_staff",
+            "clip": "idle",
+            "x": 70,
+            "y": 78,
+            "character": "moses",
+            "flip": true
+          }
+        ]
+      },
+      "text": {
+        "type": "narration",
+        "body": "Quân Ai Cập kéo đến gần bờ biển. Dân Ít-ra-en nhìn thấy thì hoảng sợ, kêu cầu Thiên Chúa."
+      }
+    },
+    {
+      "verse": "Xh 14,11-12",
       "scene": {
         "type": "chibi",
         "background": "seashore_day",
@@ -335,6 +409,81 @@
       }
     },
     {
+      "verse": "Xh 14,17-18",
+      "scene": {
+        "type": "chibi",
+        "background": "seashore_day",
+        "actors": [
+          {
+            "sprite": "waves_day",
+            "clip": "ripple",
+            "x": 45,
+            "y": 40
+          },
+          {
+            "sprite": "cloud_pillar_day",
+            "clip": "drift",
+            "x": 74,
+            "y": 58
+          },
+          {
+            "sprite": "army_far",
+            "clip": "advance",
+            "x": 30,
+            "y": 60
+          },
+          {
+            "sprite": "tent",
+            "clip": "still",
+            "x": 16,
+            "y": 118
+          },
+          {
+            "sprite": "moses_staff",
+            "clip": "idle",
+            "x": 50,
+            "y": 84,
+            "character": "moses",
+            "flip": true
+          },
+          {
+            "sprite": "israelite_man",
+            "clip": "idle",
+            "x": 12,
+            "y": 82
+          },
+          {
+            "sprite": "israelite_woman",
+            "clip": "idle",
+            "x": 28,
+            "y": 94
+          },
+          {
+            "sprite": "israelite_child",
+            "clip": "idle",
+            "x": 38,
+            "y": 108
+          },
+          {
+            "sprite": "israelite_man_2",
+            "clip": "idle",
+            "x": 56,
+            "y": 114
+          },
+          {
+            "sprite": "divine_light",
+            "clip": "shine",
+            "x": 49,
+            "y": 87
+          }
+        ]
+      },
+      "text": {
+        "type": "divine",
+        "body": "Ta sẽ khiến quân Ai Cập cứng lòng mà đuổi theo. Ta sẽ chiến thắng vẻ vang, và họ sẽ biết Ta là Thiên Chúa."
+      }
+    },
+    {
       "verse": "Xh 13,21; 14,19-20",
       "scene": {
         "type": "chibi",
@@ -477,7 +626,50 @@
       }
     },
     {
-      "verse": "Xh 14,23-28",
+      "verse": "Xh 14,23-25",
+      "scene": {
+        "type": "chibi",
+        "background": "sea_path_night",
+        "actors": [
+          {
+            "sprite": "water_wall",
+            "clip": "flow",
+            "x": 45,
+            "y": 52
+          },
+          {
+            "sprite": "egyptian_chariot",
+            "clip": "stuck",
+            "x": 31,
+            "y": 75
+          },
+          {
+            "sprite": "egyptian_chariot",
+            "clip": "stuck",
+            "x": 60,
+            "y": 99
+          },
+          {
+            "sprite": "egyptian_soldier",
+            "clip": "arms_up",
+            "x": 74,
+            "y": 76
+          },
+          {
+            "sprite": "egyptian_soldier",
+            "clip": "arms_up",
+            "x": 18,
+            "y": 97
+          }
+        ]
+      },
+      "text": {
+        "type": "narration",
+        "body": "Quân Ai Cập đuổi theo xuống lòng biển. Gần sáng, Thiên Chúa làm họ rối loạn, bánh xe kẹt cứng, không chạy nổi."
+      }
+    },
+    {
+      "verse": "Xh 14,26-28",
       "scene": {
         "type": "panorama",
         "sprite": "red_sea_closing",
@@ -485,7 +677,7 @@
       },
       "text": {
         "type": "narration",
-        "body": "Quân Ai Cập đuổi theo xuống biển. Trời sáng, Mô-sê lại đưa tay, nước ập về, nhấn chìm cả đoàn quân. Không ai sống sót."
+        "body": "Trời vừa sáng, vâng lời Thiên Chúa, Mô-sê lại đưa tay. Nước ập về, nhấn chìm cả đoàn quân. Không ai sống sót."
       }
     },
     {
