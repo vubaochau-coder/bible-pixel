@@ -3196,6 +3196,592 @@
           0
         ]
       }
+    },
+    "gaspar": {
+      "image": "characters/gaspar.png",
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "clips": {
+        "idle": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "walk": [
+          0,
+          2,
+          2,
+          0,
+          3,
+          3
+        ],
+        "point": [
+          6,
+          6,
+          6,
+          7,
+          7,
+          7
+        ],
+        "arms_up": [
+          4,
+          4,
+          4,
+          5,
+          5,
+          5
+        ]
+      }
+    },
+    "kneeling_gaspar": {
+      "image": "characters/kneeling_gaspar.png",
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "clips": {
+        "pray": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "bow": [
+          2,
+          2,
+          2,
+          2,
+          3,
+          3,
+          3,
+          3
+        ]
+      }
+    },
+    "gaspar_camel": {
+      "image": "characters/gaspar_camel.png",
+      "frameWidth": 48,
+      "frameHeight": 56,
+      "clips": {
+        "walk": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    "gaspar_asleep": {
+      "image": "characters/gaspar_asleep.png",
+      "frameWidth": 32,
+      "frameHeight": 16,
+      "clips": {
+        "sleep": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "melchior": {
+      "image": "characters/melchior.png",
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "clips": {
+        "idle": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "walk": [
+          0,
+          2,
+          2,
+          0,
+          3,
+          3
+        ],
+        "point": [
+          6,
+          6,
+          6,
+          7,
+          7,
+          7
+        ],
+        "arms_up": [
+          4,
+          4,
+          4,
+          5,
+          5,
+          5
+        ]
+      }
+    },
+    "kneeling_melchior": {
+      "image": "characters/kneeling_melchior.png",
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "clips": {
+        "pray": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "bow": [
+          2,
+          2,
+          2,
+          2,
+          3,
+          3,
+          3,
+          3
+        ]
+      }
+    },
+    "melchior_camel": {
+      "image": "characters/melchior_camel.png",
+      "frameWidth": 48,
+      "frameHeight": 56,
+      "clips": {
+        "walk": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    "melchior_asleep": {
+      "image": "characters/melchior_asleep.png",
+      "frameWidth": 32,
+      "frameHeight": 16,
+      "clips": {
+        "sleep": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "balthasar": {
+      "image": "characters/balthasar.png",
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "clips": {
+        "idle": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "walk": [
+          0,
+          2,
+          2,
+          0,
+          3,
+          3
+        ],
+        "point": [
+          6,
+          6,
+          6,
+          7,
+          7,
+          7
+        ],
+        "arms_up": [
+          4,
+          4,
+          4,
+          5,
+          5,
+          5
+        ]
+      }
+    },
+    "kneeling_balthasar": {
+      "image": "characters/kneeling_balthasar.png",
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "clips": {
+        "pray": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "bow": [
+          2,
+          2,
+          2,
+          2,
+          3,
+          3,
+          3,
+          3
+        ]
+      }
+    },
+    "balthasar_camel": {
+      "image": "characters/balthasar_camel.png",
+      "frameWidth": 48,
+      "frameHeight": 56,
+      "clips": {
+        "walk": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    "balthasar_asleep": {
+      "image": "characters/balthasar_asleep.png",
+      "frameWidth": 32,
+      "frameHeight": 16,
+      "clips": {
+        "sleep": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "camel": {
+      "image": "characters/camel.png",
+      "frameWidth": 48,
+      "frameHeight": 56,
+      "clips": {
+        "stand": [
+          0
+        ],
+        "walk": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    "herod": {
+      "image": "characters/herod.png",
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "clips": {
+        "idle": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "walk": [
+          0,
+          2,
+          2,
+          0,
+          3,
+          3
+        ],
+        "point": [
+          6,
+          6,
+          6,
+          7,
+          7,
+          7
+        ],
+        "arms_up": [
+          4,
+          4,
+          4,
+          5,
+          5,
+          5
+        ]
+      }
+    },
+    "priest": {
+      "image": "characters/priest.png",
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "clips": {
+        "idle": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "walk": [
+          0,
+          2,
+          2,
+          0,
+          3,
+          3
+        ],
+        "point": [
+          6,
+          6,
+          6,
+          7,
+          7,
+          7
+        ],
+        "arms_up": [
+          4,
+          4,
+          4,
+          5,
+          5,
+          5
+        ]
+      }
+    },
+    "scribe": {
+      "image": "characters/scribe.png",
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "clips": {
+        "idle": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "walk": [
+          0,
+          2,
+          2,
+          0,
+          3,
+          3
+        ],
+        "point": [
+          6,
+          6,
+          6,
+          7,
+          7,
+          7
+        ],
+        "arms_up": [
+          4,
+          4,
+          4,
+          5,
+          5,
+          5
+        ]
+      }
+    },
+    "scribe_reading": {
+      "image": "characters/scribe_reading.png",
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "clips": {
+        "read": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0
+        ]
+      }
+    },
+    "mary_child": {
+      "image": "characters/mary_child.png",
+      "frameWidth": 32,
+      "frameHeight": 40,
+      "clips": {
+        "idle": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "gift_gold": {
+      "image": "props/gift_gold.png",
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "clips": {
+        "shine": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "gift_incense": {
+      "image": "props/gift_incense.png",
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "clips": {
+        "shine": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "gift_myrrh": {
+      "image": "props/gift_myrrh.png",
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "clips": {
+        "shine": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "guiding_star": {
+      "image": "props/guiding_star.png",
+      "frameWidth": 40,
+      "frameHeight": 48,
+      "clips": {
+        "shine": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "magi_caravan": {
+      "image": "panoramas/magi_caravan.png",
+      "frameWidth": 180,
+      "frameHeight": 240,
+      "clips": {
+        "loop": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "magi_star": {
+      "image": "panoramas/magi_star.png",
+      "frameWidth": 180,
+      "frameHeight": 240,
+      "clips": {
+        "loop": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "magi_homeward": {
+      "image": "panoramas/magi_homeward.png",
+      "frameWidth": 180,
+      "frameHeight": 240,
+      "clips": {
+        "loop": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
     }
   }
 }

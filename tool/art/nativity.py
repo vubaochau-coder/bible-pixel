@@ -116,16 +116,16 @@ def mary_donkey(t, riding=True):
     lift = t % 2
     s = Stamp(48, 48); g = '6e6268 90848a b0a4a8'
     swing = (0, 2, 0, -2)[t]
-    for x, k, d in ((11, '6e6268', -swing), (30, '6e6268', swing), (7, '90848a', swing), (26, '90848a', -swing)):  # chân
-        s.line([(x, 37 - lift), (x + d, 43)], k, 3); s.line([(x + d - 1, 44), (x + d + 1, 44)], '4a3e46')
-    s.line([(4, 32 - lift), (2, 35 - lift), (2, 39 - lift)], '6e6268', 2); s.dot(2, 40 - lift, '4a3e46')
-    s.oval(18.5, 34.5 - lift, 15, 5.8, g)
-    s.poly([(27, 37 - lift), (26, 30 - lift), (33, 23 - lift), (39, 25 - lift), (34, 35 - lift)], g, .6)
-    s.line([(27, 29 - lift), (33, 22 - lift)], '4a3e46', 2)  # bờm
+    for x, k, d in ((13, '6e6268', -swing), (29, '6e6268', swing), (9, '90848a', swing), (25, '90848a', -swing)):  # chân
+        s.line([(x, 33 - lift), (x, 37 - lift), (x + d, 43)], k, 3); s.line([(x + d - 1, 44), (x + d + 1, 44)], '4a3e46')
+    s.line([(7, 30 - lift), (5, 33 - lift), (5, 37 - lift)], '6e6268', 2); s.dot(5, 38 - lift, '4a3e46')
+    s.oval(19, 32 - lift, 12.5, 4.4, g)
+    s.poly([(26, 34 - lift), (25, 29 - lift), (33, 23 - lift), (38, 25 - lift), (33, 32 - lift)], g, .6)
+    s.line([(26, 28 - lift), (33, 22 - lift)], '4a3e46', 2)  # bờm
     s.line([(33, 22 - lift), (31, 16 - lift)], '90848a', 2); s.line([(37, 21 - lift), (37, 15 - lift)], 'b0a4a8', 2)  # tai
-    s.oval(38, 25 - lift, 5.5, 4, g); s.oval(43, 27 - lift, 2.8, 2.6, 'd8ccc4 ece4dc')
-    s.poly([(6, 29 - lift), (26, 29 - lift), (26, 35 - lift), (6, 35 - lift)], 'a83238 c8484a', .7)  # tấm phủ lưng
-    s.line([(6, 35 - lift), (26, 35 - lift)], 'f0c860')
+    s.oval(38, 25 - lift, 5, 3.6, g); s.oval(43, 27 - lift, 2.6, 2.4, 'd8ccc4 ece4dc')
+    s.poly([(9, 28 - lift), (25, 28 - lift), (25, 33 - lift), (9, 33 - lift)], 'a83238 c8484a', .7)  # tấm phủ lưng
+    s.line([(9, 33 - lift), (25, 33 - lift)], 'f0c860')
     s.outline()
     s.dot(39, 23 - lift, INK); s.dot(39, 24 - lift, INK); s.dot(44, 26 - lift, INK)
     s.line([(41, 23 - lift), (40, 28 - lift)], 'c2413f'); s.line([(40, 28 - lift), (24, 26 - lift)], 'c2413f')  # dây cương

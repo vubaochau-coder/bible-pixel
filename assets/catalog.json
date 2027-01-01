@@ -48,6 +48,14 @@
       "pageCount": 20,
       "testament": "new",
       "cover": "nativity"
+    },
+    {
+      "id": "magi",
+      "title": "Ngôi Sao Dẫn Đường",
+      "reference": "Mát-thêu 2,1-12",
+      "pageCount": 15,
+      "testament": "new",
+      "cover": "magi"
     }
   ]
 }

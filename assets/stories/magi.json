@@ -1,0 +1,531 @@
+{
+  "schemaVersion": 2,
+  "id": "magi",
+  "title": "Ngôi Sao Dẫn Đường",
+  "reference": "Mát-thêu 2,1-12",
+  "pages": [
+    {
+      "verse": "Mt 2,1",
+      "scene": {
+        "type": "chibi",
+        "background": "palace_day",
+        "actors": [
+          {
+            "sprite": "herod",
+            "clip": "idle",
+            "x": 45,
+            "y": 68
+          },
+          {
+            "sprite": "priest",
+            "clip": "idle",
+            "x": 16,
+            "y": 84
+          },
+          {
+            "sprite": "scribe",
+            "clip": "idle",
+            "x": 74,
+            "y": 86,
+            "flip": true
+          }
+        ]
+      },
+      "text": {
+        "type": "narration",
+        "title": "Ngôi Sao Dẫn Đường",
+        "body": "Chúa Giê-su ra đời tại Bê-lem vào thời vua Hê-rô-đê cai trị."
+      }
+    },
+    {
+      "verse": "Mt 2,1-2",
+      "scene": {
+        "type": "chibi",
+        "background": "rooftop_night",
+        "actors": [
+          {
+            "sprite": "guiding_star",
+            "clip": "shine",
+            "x": 62,
+            "y": 54
+          },
+          {
+            "sprite": "gaspar",
+            "clip": "point",
+            "x": 24,
+            "y": 98
+          },
+          {
+            "sprite": "melchior",
+            "clip": "arms_up",
+            "x": 46,
+            "y": 104
+          },
+          {
+            "sprite": "balthasar",
+            "clip": "idle",
+            "x": 66,
+            "y": 100,
+            "flip": true
+          }
+        ]
+      },
+      "text": {
+        "type": "narration",
+        "body": "Ở phương Đông xa xôi có mấy nhà chiêm tinh, những người chuyên xem các vì sao. Một đêm, họ thấy một ngôi sao mới."
+      }
+    },
+    {
+      "verse": "Mt 2,1-2",
+      "scene": {
+        "type": "panorama",
+        "sprite": "magi_caravan",
+        "clip": "loop"
+      },
+      "text": {
+        "type": "narration",
+        "body": "Họ biết một vị vua vừa chào đời. Thế là họ lên đường, đi mãi đến thành Giê-ru-sa-lem."
+      }
+    },
+    {
+      "verse": "Mt 2,2",
+      "scene": {
+        "type": "chibi",
+        "background": "city_square_day",
+        "actors": [
+          {
+            "sprite": "melchior",
+            "clip": "idle",
+            "x": 26,
+            "y": 78
+          },
+          {
+            "sprite": "gaspar",
+            "clip": "point",
+            "x": 44,
+            "y": 86,
+            "character": "magus"
+          },
+          {
+            "sprite": "balthasar",
+            "clip": "idle",
+            "x": 28,
+            "y": 100
+          },
+          {
+            "sprite": "israelite_man",
+            "clip": "idle",
+            "x": 68,
+            "y": 82,
+            "flip": true
+          },
+          {
+            "sprite": "israelite_woman",
+            "clip": "idle",
+            "x": 76,
+            "y": 98,
+            "flip": true
+          },
+          {
+            "sprite": "israelite_child",
+            "clip": "idle",
+            "x": 60,
+            "y": 104,
+            "flip": true
+          }
+        ]
+      },
+      "text": {
+        "type": "dialogue",
+        "character": "magus",
+        "body": "Vua mới sinh của dân Do-thái ở đâu? Chúng tôi thấy ngôi sao của Người bên phương Đông, nên tìm đến để bái lạy."
+      }
+    },
+    {
+      "verse": "Mt 2,3",
+      "scene": {
+        "type": "chibi",
+        "background": "palace_day",
+        "actors": [
+          {
+            "sprite": "herod",
+            "clip": "arms_up",
+            "x": 45,
+            "y": 68
+          },
+          {
+            "sprite": "priest",
+            "clip": "idle",
+            "x": 16,
+            "y": 88
+          },
+          {
+            "sprite": "scribe",
+            "clip": "arms_up",
+            "x": 74,
+            "y": 90,
+            "flip": true
+          }
+        ]
+      },
+      "text": {
+        "type": "narration",
+        "body": "Nghe chuyện ấy, vua Hê-rô-đê lo lắng không yên. Cả thành cũng xôn xao."
+      }
+    },
+    {
+      "verse": "Mt 2,4",
+      "scene": {
+        "type": "chibi",
+        "background": "palace_day",
+        "actors": [
+          {
+            "sprite": "herod",
+            "clip": "point",
+            "x": 45,
+            "y": 68
+          },
+          {
+            "sprite": "priest",
+            "clip": "idle",
+            "x": 18,
+            "y": 86
+          },
+          {
+            "sprite": "priest",
+            "clip": "idle",
+            "x": 26,
+            "y": 104
+          },
+          {
+            "sprite": "scribe",
+            "clip": "idle",
+            "x": 72,
+            "y": 86,
+            "flip": true
+          },
+          {
+            "sprite": "scribe_reading",
+            "clip": "read",
+            "x": 64,
+            "y": 106,
+            "flip": true
+          }
+        ]
+      },
+      "text": {
+        "type": "narration",
+        "body": "Vua gọi các thượng tế và những thầy thông thạo Kinh Thánh đến. Vua hỏi họ Đấng Ki-tô phải sinh ra ở đâu."
+      }
+    },
+    {
+      "verse": "Mt 2,5-6",
+      "scene": {
+        "type": "chibi",
+        "background": "palace_day",
+        "actors": [
+          {
+            "sprite": "herod",
+            "clip": "idle",
+            "x": 45,
+            "y": 68
+          },
+          {
+            "sprite": "priest",
+            "clip": "idle",
+            "x": 18,
+            "y": 90
+          },
+          {
+            "sprite": "scribe_reading",
+            "clip": "read",
+            "x": 62,
+            "y": 92,
+            "character": "scribe",
+            "flip": true
+          },
+          {
+            "sprite": "scribe",
+            "clip": "idle",
+            "x": 76,
+            "y": 106,
+            "flip": true
+          }
+        ]
+      },
+      "text": {
+        "type": "dialogue",
+        "character": "scribe",
+        "body": "Thưa, tại Bê-lem. Sách ngôn sứ chép: từ Bê-lem sẽ xuất hiện một vị lãnh đạo, Người chăn dắt Ít-ra-en, dân của Chúa."
+      }
+    },
+    {
+      "verse": "Mt 2,7",
+      "scene": {
+        "type": "chibi",
+        "background": "palace_night",
+        "actors": [
+          {
+            "sprite": "herod",
+            "clip": "idle",
+            "x": 45,
+            "y": 68
+          },
+          {
+            "sprite": "gaspar",
+            "clip": "idle",
+            "x": 34,
+            "y": 102
+          },
+          {
+            "sprite": "melchior",
+            "clip": "idle",
+            "x": 18,
+            "y": 90
+          },
+          {
+            "sprite": "balthasar",
+            "clip": "idle",
+            "x": 68,
+            "y": 92,
+            "flip": true
+          }
+        ]
+      },
+      "text": {
+        "type": "narration",
+        "body": "Vua lén mời các nhà chiêm tinh đến. Vua hỏi thật kỹ xem ngôi sao đã hiện ra từ lúc nào."
+      }
+    },
+    {
+      "verse": "Mt 2,8",
+      "scene": {
+        "type": "chibi",
+        "background": "palace_night",
+        "actors": [
+          {
+            "sprite": "herod",
+            "clip": "point",
+            "x": 45,
+            "y": 68,
+            "character": "herod"
+          },
+          {
+            "sprite": "gaspar",
+            "clip": "idle",
+            "x": 34,
+            "y": 102
+          },
+          {
+            "sprite": "melchior",
+            "clip": "idle",
+            "x": 18,
+            "y": 90
+          },
+          {
+            "sprite": "balthasar",
+            "clip": "idle",
+            "x": 68,
+            "y": 92,
+            "flip": true
+          }
+        ]
+      },
+      "text": {
+        "type": "dialogue",
+        "character": "herod",
+        "body": "Các ông hãy đến Bê-lem, tìm Hài Nhi cho kỹ. Tìm được thì về báo tôi biết, để tôi cũng đến bái lạy Người."
+      }
+    },
+    {
+      "verse": "Mt 2,9",
+      "scene": {
+        "type": "chibi",
+        "background": "hill_road_night",
+        "actors": [
+          {
+            "sprite": "guiding_star",
+            "clip": "shine",
+            "x": 68,
+            "y": 50
+          },
+          {
+            "sprite": "balthasar_camel",
+            "clip": "walk",
+            "x": 24,
+            "y": 82
+          },
+          {
+            "sprite": "melchior_camel",
+            "clip": "walk",
+            "x": 60,
+            "y": 94
+          },
+          {
+            "sprite": "gaspar_camel",
+            "clip": "walk",
+            "x": 28,
+            "y": 116
+          }
+        ]
+      },
+      "text": {
+        "type": "narration",
+        "body": "Các nhà chiêm tinh ra đi. Kìa, ngôi sao họ từng thấy ở phương Đông lại đi trước dẫn đường!"
+      }
+    },
+    {
+      "verse": "Mt 2,9-10",
+      "scene": {
+        "type": "panorama",
+        "sprite": "magi_star",
+        "clip": "loop"
+      },
+      "text": {
+        "type": "narration",
+        "body": "Đến nơi Hài Nhi ở, ngôi sao dừng lại. Thấy ngôi sao, họ vui mừng khôn xiết."
+      }
+    },
+    {
+      "verse": "Mt 2,11",
+      "scene": {
+        "type": "chibi",
+        "background": "house_night",
+        "actors": [
+          {
+            "sprite": "mary_child",
+            "clip": "idle",
+            "x": 45,
+            "y": 80
+          },
+          {
+            "sprite": "kneeling_melchior",
+            "clip": "bow",
+            "x": 20,
+            "y": 102
+          },
+          {
+            "sprite": "kneeling_gaspar",
+            "clip": "bow",
+            "x": 45,
+            "y": 112
+          },
+          {
+            "sprite": "kneeling_balthasar",
+            "clip": "bow",
+            "x": 70,
+            "y": 102
+          }
+        ]
+      },
+      "text": {
+        "type": "narration",
+        "body": "Bước vào nhà, họ gặp Hài Nhi và mẹ Người là bà Ma-ri-a. Họ liền quỳ xuống, cúi sát đất bái lạy Người."
+      }
+    },
+    {
+      "verse": "Mt 2,11",
+      "scene": {
+        "type": "chibi",
+        "background": "house_night",
+        "actors": [
+          {
+            "sprite": "mary_child",
+            "clip": "idle",
+            "x": 45,
+            "y": 78
+          },
+          {
+            "sprite": "gift_gold",
+            "clip": "shine",
+            "x": 30,
+            "y": 92
+          },
+          {
+            "sprite": "gift_incense",
+            "clip": "shine",
+            "x": 46,
+            "y": 94
+          },
+          {
+            "sprite": "gift_myrrh",
+            "clip": "shine",
+            "x": 61,
+            "y": 92
+          },
+          {
+            "sprite": "kneeling_melchior",
+            "clip": "pray",
+            "x": 18,
+            "y": 108
+          },
+          {
+            "sprite": "kneeling_gaspar",
+            "clip": "pray",
+            "x": 45,
+            "y": 116
+          },
+          {
+            "sprite": "kneeling_balthasar",
+            "clip": "pray",
+            "x": 72,
+            "y": 108
+          }
+        ]
+      },
+      "text": {
+        "type": "narration",
+        "body": "Rồi họ mở rương báu, dâng lên Người những món quà quý: vàng, nhũ hương và mộc dược."
+      }
+    },
+    {
+      "verse": "Mt 2,12",
+      "scene": {
+        "type": "chibi",
+        "background": "camp_night",
+        "actors": [
+          {
+            "sprite": "camel",
+            "clip": "stand",
+            "x": 64,
+            "y": 118
+          },
+          {
+            "sprite": "melchior_asleep",
+            "clip": "sleep",
+            "x": 28,
+            "y": 82
+          },
+          {
+            "sprite": "gaspar_asleep",
+            "clip": "sleep",
+            "x": 66,
+            "y": 76
+          },
+          {
+            "sprite": "balthasar_asleep",
+            "clip": "sleep",
+            "x": 22,
+            "y": 104
+          }
+        ]
+      },
+      "text": {
+        "type": "narration",
+        "body": "Sau đó, trong giấc mơ, họ được dặn đừng quay về chỗ vua Hê-rô-đê."
+      }
+    },
+    {
+      "verse": "Mt 2,12",
+      "scene": {
+        "type": "panorama",
+        "sprite": "magi_homeward",
+        "clip": "loop"
+      },
+      "text": {
+        "type": "narration",
+        "body": "Vì thế, họ chọn một con đường khác để về quê hương."
+      }
+    }
+  ]
+}
