@@ -780,23 +780,32 @@ def shepherd_avatar():
     return c.a[:48, :48]
 
 
-def angel_face(c, cx, cy, hair, k=1.0):
-    """Khuôn mặt thiên thần, tâm (cx, cy), cỡ [k]."""
-    q = lambda pts: [(cx + x * k, cy + y * k) for x, y in pts]
-    c.paint(el(cx, cy - 1 * k, 13 * k, 14.5 * k) | pm(q([(-13, 0), (13, 0), (14, 15), (9, 19), (-9, 19), (-14, 15)])), hair, .35 + (X - cx) / 50 + np.sin((X - cx) * .8 / k + np.sin(Y * .35)) * .28)
-    c.paint(el(cx, cy + 3 * k, 9 * k, 11 * k), 'd89468 f4bc8c fcd4ac ffe8cc', .6 + (X - cx) / 40 - (Y - cy) / 50, .4)
-    c.poly(q([(-10, 3), (-10, -7), (0, -13), (10, -7), (10, 3), (7, -4), (1, -7), (-6, -4)]), hair, .6 + np.sin((X - cx) * .9 / k - Y * .4) * .3)
-
-
-def angel_eyes(c, x0, y, w=4, singing=False):
-    for x in (x0 - 7, x0 + 3):
-        if singing:  # mắt khép khi hát
-            c.line([(x, y), (x + 1, y + 1), (x + 3, y + 1), (x + 4, y)], '6a4030')
-            continue
-        c.line([(x, y - 4), (x + w, y - 4)], 'b07830'); c.line([(x, y - 1), (x + w, y - 1)], '6a4030')
-        for j in (0, 1, 2):
-            c.line([(x, y + j), (x + w, y + j)], 'fffdf8'); c.line([(x + 2, y + j), (x + 3, y + j)], '3a6ab0')
-        c.px(x + 3, y, 'fffdf8')
+def angel_face(c, cx, cy, hair, k=1.0, singing=False):
+    """Khuôn mặt thiên thần tròn và hiền như trẻ nhỏ, tâm (cx, cy), cỡ [k]. Tóc ngắn, không che cằm."""
+    for x, y, r in ((-11, -3, 5), (11, -3, 5), (-11.5, 3, 4.5), (11.5, 3, 4.5), (-8, -9, 5.5), (8, -9, 5.5), (0, -11, 6.5)):
+        d = ((X - cx - x * k) / (r * k)) ** 2 + ((Y - cy - y * k) / (r * k)) ** 2
+        c.paint(d <= 1, hair, .72 - (X - cx - x * k) / (r * k) * .2 - (Y - cy - y * k) / (r * k) * .35, .3)
+    c.paint(el(cx, cy + 2 * k, 11 * k, 10.5 * k), 'eeb088 fccca4 ffe0c0', .85 - ((X - cx) / (11 * k)) ** 2 * .35 - (Y - cy) / (40 * k), .25)
+    for x, y, r in ((-6, -7, 4.2), (0, -8.5, 4.6), (6, -7, 4.2)):  # tóc mái
+        d = ((X - cx - x * k) / (r * k)) ** 2 + ((Y - cy - y * k) / (r * .8 * k)) ** 2
+        c.paint(d <= 1, hair, .8 - (Y - cy - y * k) / (r * k) * .4, .3)
+    dx, eye = round(5 * k), round(cy + 2 * k)
+    for side in (-1, 1):
+        x = round(cx) + side * dx
+        if singing:  # mắt khép cong như đang cười
+            c.line([(x - 2, eye + 1), (x - 1, eye), (x + 1, eye), (x + 2, eye + 1)], '5a3424')
+        else:
+            for j in range(-2, 3):
+                c.line([(x - (abs(j) < 2), eye + j), (x + 1, eye + j)], '4a2c28')
+            c.px(x, eye - 1, 'ffffff'); c.px(x, eye - 2, 'ffffff'); c.px(x + 1, eye + 1, '9a6448')
+            c.line([(x - 1, eye - 5), (x + 1, eye - 5)], hair.split()[0])
+        b = x + side * round(2.4 * k)
+        c.line([(b - 1, eye + 4), (b + 1, eye + 4)], 'f8a898')  # má hồng
+    m = round(cy + 7 * k)
+    if singing:
+        c.paint(el(round(cx), m + .5, 1.6, 1.9), 'b04850 d87070', (Y - m + 1) / 3)
+    else:
+        c.line([(round(cx) - 2, m), (round(cx) - 1, m + 1), (round(cx) + 1, m + 1), (round(cx) + 2, m)], 'b85850')
 
 
 def halo(c, cx, cy, rx, ry):
@@ -806,7 +815,7 @@ def halo(c, cx, cy, rx, ry):
 
 def angel_backdrop(c):
     d = np.hypot(X - 24, Y - 20)
-    c.paint(X < 48, '7a8cc8 b8b4d4 f0d0a8 fce8a8 fffbe0', 1.15 - d / 34, .8)
+    c.paint(X < 48, '4a62b0 6c88cc 94b0e0 bcd4f0 e0eefa', 1.15 - d / 34, .8)
 
 
 def angel_avatar():
@@ -816,27 +825,23 @@ def angel_avatar():
             c.poly([(24 + side * 8, 46), (24 + side * 11, 32), (24 + side * x, y), (24 + side * (x - 3), y + 12), (24 + side * 14, 48)], WING, .35 + i * .28)
             c.line([(24 + side * 12, 38), (24 + side * (x - 2), y + 11)], 'a0b0dc')
     c.poly([(6, 48), (10, 40), (18, 36), (30, 36), (38, 40), (42, 48)], 'c8cce8 eceefa ffffff', .8 - np.abs(X - 22) / 36 + np.sin(X * .9) * .12)
-    c.poly([(20, 30), (28, 30), (29, 38), (24, 41), (19, 38)], 'd89468 f4bc8c', .6)
-    c.line([(16, 37), (24, 43), (32, 37)], 'f0b840', 2)
-    angel_face(c, 24, 19, 'a86a28 d89838 f4c858 fff0a0')
-    angel_eyes(c, 24, 21)
-    c.line([(24, 22), (23, 26)], 'd89468'); c.line([(22, 27), (25, 27)], 'c07c58')
-    c.line([(21, 30), (28, 30)], 'b84c50'); c.line([(22, 31), (27, 31)], 'e88880'); c.px(20, 29, 'b84c50'); c.px(29, 29, 'b84c50')
-    halo(c, 24, 4, 13, 3.4)
+    c.poly([(20, 32), (28, 32), (29, 37), (24, 40), (19, 37)], 'e0a078 f4bc90', .6)
+    c.line([(17, 37), (24, 42), (31, 37)], 'f0b840', 2)
+    angel_face(c, 24, 21, 'b87828 e0a440 f8cc60 ffe894')
+    halo(c, 24, 4.5, 11, 3)
     return c.a[:48, :48]
 
 
 def angels_avatar():
     """Ba thiên thần cùng hát."""
     c = C(); angel_backdrop(c)
-    for cx, cy, hair, k in ((10, 17, '4a281c 7a4828 a87040', .72), (38, 17, '2f1c1a 5a3a2c 7a5238', .72), (24, 26, 'a86a28 d89838 f4c858 fff0a0', .86)):
-        w = 15 * k
-        c.poly([(cx - w, 48), (cx - w * .7, cy + 15 * k), (cx + w * .7, cy + 15 * k), (cx + w, 48)], 'c8cce8 eceefa ffffff', .8 - np.abs(X - cx) / 30 + np.sin(X) * .1)
-        angel_face(c, cx, cy, hair, k)
-        for x in (round(cx - 6 * k), round(cx + 2.4 * k)):
-            c.line([(x, cy + 2), (x + 1, cy + 3), (x + 2, cy + 3), (x + 3, cy + 2)], '6a4030')
-        c.paint(el(cx, cy + 9 * k, 2.2, 2.4), '8a2f34 c8585c', (Y - cy - 6) / 6)
-        halo(c, cx, cy - 15 * k, 9 * k + 1, 2.6)
+    for cx, cy, hair, k in ((10, 16, '5a3020 8a5430 b07840 cc9858', .64), (38, 16, '3a2420 5a3a2c 7a5238 987048', .64),
+                            (24, 30, 'b87828 e0a440 f8cc60 ffe894', .78)):
+        w = 16 * k
+        c.poly([(cx - w, 48), (cx - w * .8, cy + 14 * k), (cx - w * .4, cy + 11 * k), (cx + w * .4, cy + 11 * k), (cx + w * .8, cy + 14 * k), (cx + w, 48)],
+               'c8cce8 eceefa ffffff', .8 - np.abs(X - cx) / 30)
+        angel_face(c, cx, cy, hair, k, singing=True)
+        halo(c, cx, cy - 16 * k, 8 * k + 1, 2.4)
     return c.a[:48, :48]
 
 
