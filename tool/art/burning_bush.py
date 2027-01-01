@@ -297,9 +297,9 @@ def burning_bush(t):
     return a
 
 
-def divine_light(t):
-    """Ánh sáng từ trên chiếu xuống, đặt chồng lên cảnh chibi khi Thiên Chúa nói."""
-    h, w = 88, 64
+def divine_light(t, h=88):
+    """Ánh sáng từ trên chiếu xuống, đặt chồng lên cảnh chibi khi Thiên Chúa nói. Mép trên phải chạm mép trời."""
+    w = 64
     y, x = np.mgrid[0:h, 0:w].astype(float)
     ph = 2 * math.pi * t / 8
     a = np.zeros((h, w, 4), np.uint8)

@@ -1457,6 +1457,1242 @@
           7
         ]
       }
+    },
+    "noah_warning": {
+      "image": "panoramas/noah_warning.png",
+      "frameWidth": 180,
+      "frameHeight": 240,
+      "clips": {
+        "loop": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "noah_building": {
+      "image": "panoramas/noah_building.png",
+      "frameWidth": 180,
+      "frameHeight": 240,
+      "clips": {
+        "loop": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "noah_boarding": {
+      "image": "panoramas/noah_boarding.png",
+      "frameWidth": 180,
+      "frameHeight": 240,
+      "clips": {
+        "loop": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "noah_rain": {
+      "image": "panoramas/noah_rain.png",
+      "frameWidth": 180,
+      "frameHeight": 240,
+      "clips": {
+        "loop": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "noah_afloat": {
+      "image": "panoramas/noah_afloat.png",
+      "frameWidth": 180,
+      "frameHeight": 240,
+      "clips": {
+        "loop": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "noah_covered": {
+      "image": "panoramas/noah_covered.png",
+      "frameWidth": 180,
+      "frameHeight": 240,
+      "clips": {
+        "loop": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "noah_wind": {
+      "image": "panoramas/noah_wind.png",
+      "frameWidth": 180,
+      "frameHeight": 240,
+      "clips": {
+        "loop": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "noah_ararat": {
+      "image": "panoramas/noah_ararat.png",
+      "frameWidth": 180,
+      "frameHeight": 240,
+      "clips": {
+        "loop": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "noah_roof_off": {
+      "image": "panoramas/noah_roof_off.png",
+      "frameWidth": 180,
+      "frameHeight": 240,
+      "clips": {
+        "loop": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "noah_leaving": {
+      "image": "panoramas/noah_leaving.png",
+      "frameWidth": 180,
+      "frameHeight": 240,
+      "clips": {
+        "loop": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "noah_seasons": {
+      "image": "panoramas/noah_seasons.png",
+      "frameWidth": 180,
+      "frameHeight": 240,
+      "clips": {
+        "loop": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "noah_promise": {
+      "image": "panoramas/noah_promise.png",
+      "frameWidth": 180,
+      "frameHeight": 240,
+      "clips": {
+        "loop": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "noah_rainbow_sign": {
+      "image": "panoramas/noah_rainbow_sign.png",
+      "frameWidth": 180,
+      "frameHeight": 240,
+      "clips": {
+        "loop": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "noah_rainbow_clouds": {
+      "image": "panoramas/noah_rainbow_clouds.png",
+      "frameWidth": 180,
+      "frameHeight": 240,
+      "clips": {
+        "loop": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "noah_rainbow": {
+      "image": "panoramas/noah_rainbow.png",
+      "frameWidth": 180,
+      "frameHeight": 240,
+      "clips": {
+        "loop": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "noah": {
+      "image": "characters/noah.png",
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "clips": {
+        "idle": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "walk": [
+          0,
+          2,
+          2,
+          0,
+          3,
+          3
+        ],
+        "point": [
+          6,
+          6,
+          6,
+          7,
+          7,
+          7
+        ],
+        "arms_up": [
+          4,
+          4,
+          4,
+          5,
+          5,
+          5
+        ]
+      }
+    },
+    "noah_wife": {
+      "image": "characters/noah_wife.png",
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "clips": {
+        "idle": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "walk": [
+          0,
+          2,
+          2,
+          0,
+          3,
+          3
+        ],
+        "point": [
+          6,
+          6,
+          6,
+          7,
+          7,
+          7
+        ],
+        "arms_up": [
+          4,
+          4,
+          4,
+          5,
+          5,
+          5
+        ]
+      }
+    },
+    "shem": {
+      "image": "characters/shem.png",
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "clips": {
+        "idle": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "walk": [
+          0,
+          2,
+          2,
+          0,
+          3,
+          3
+        ],
+        "point": [
+          6,
+          6,
+          6,
+          7,
+          7,
+          7
+        ],
+        "arms_up": [
+          4,
+          4,
+          4,
+          5,
+          5,
+          5
+        ]
+      }
+    },
+    "ham": {
+      "image": "characters/ham.png",
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "clips": {
+        "idle": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "walk": [
+          0,
+          2,
+          2,
+          0,
+          3,
+          3
+        ],
+        "point": [
+          6,
+          6,
+          6,
+          7,
+          7,
+          7
+        ],
+        "arms_up": [
+          4,
+          4,
+          4,
+          5,
+          5,
+          5
+        ]
+      }
+    },
+    "japheth": {
+      "image": "characters/japheth.png",
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "clips": {
+        "idle": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "walk": [
+          0,
+          2,
+          2,
+          0,
+          3,
+          3
+        ],
+        "point": [
+          6,
+          6,
+          6,
+          7,
+          7,
+          7
+        ],
+        "arms_up": [
+          4,
+          4,
+          4,
+          5,
+          5,
+          5
+        ]
+      }
+    },
+    "shem_wife": {
+      "image": "characters/shem_wife.png",
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "clips": {
+        "idle": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "walk": [
+          0,
+          2,
+          2,
+          0,
+          3,
+          3
+        ],
+        "point": [
+          6,
+          6,
+          6,
+          7,
+          7,
+          7
+        ],
+        "arms_up": [
+          4,
+          4,
+          4,
+          5,
+          5,
+          5
+        ]
+      }
+    },
+    "ham_wife": {
+      "image": "characters/ham_wife.png",
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "clips": {
+        "idle": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "walk": [
+          0,
+          2,
+          2,
+          0,
+          3,
+          3
+        ],
+        "point": [
+          6,
+          6,
+          6,
+          7,
+          7,
+          7
+        ],
+        "arms_up": [
+          4,
+          4,
+          4,
+          5,
+          5,
+          5
+        ]
+      }
+    },
+    "japheth_wife": {
+      "image": "characters/japheth_wife.png",
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "clips": {
+        "idle": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "walk": [
+          0,
+          2,
+          2,
+          0,
+          3,
+          3
+        ],
+        "point": [
+          6,
+          6,
+          6,
+          7,
+          7,
+          7
+        ],
+        "arms_up": [
+          4,
+          4,
+          4,
+          5,
+          5,
+          5
+        ]
+      }
+    },
+    "townsman": {
+      "image": "characters/townsman.png",
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "clips": {
+        "idle": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "walk": [
+          0,
+          2,
+          2,
+          0,
+          3,
+          3
+        ],
+        "point": [
+          6,
+          6,
+          6,
+          7,
+          7,
+          7
+        ],
+        "arms_up": [
+          4,
+          4,
+          4,
+          5,
+          5,
+          5
+        ]
+      }
+    },
+    "townsman_2": {
+      "image": "characters/townsman_2.png",
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "clips": {
+        "idle": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "walk": [
+          0,
+          2,
+          2,
+          0,
+          3,
+          3
+        ],
+        "point": [
+          6,
+          6,
+          6,
+          7,
+          7,
+          7
+        ],
+        "arms_up": [
+          4,
+          4,
+          4,
+          5,
+          5,
+          5
+        ]
+      }
+    },
+    "townswoman": {
+      "image": "characters/townswoman.png",
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "clips": {
+        "idle": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "walk": [
+          0,
+          2,
+          2,
+          0,
+          3,
+          3
+        ],
+        "point": [
+          6,
+          6,
+          6,
+          7,
+          7,
+          7
+        ],
+        "arms_up": [
+          4,
+          4,
+          4,
+          5,
+          5,
+          5
+        ]
+      }
+    },
+    "kneeling_noah": {
+      "image": "characters/kneeling_noah.png",
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "clips": {
+        "pray": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "bow": [
+          2,
+          2,
+          2,
+          2,
+          3,
+          3,
+          3,
+          3
+        ]
+      }
+    },
+    "kneeling_noah_wife": {
+      "image": "characters/kneeling_noah_wife.png",
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "clips": {
+        "pray": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "bow": [
+          2,
+          2,
+          2,
+          2,
+          3,
+          3,
+          3,
+          3
+        ]
+      }
+    },
+    "kneeling_shem": {
+      "image": "characters/kneeling_shem.png",
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "clips": {
+        "pray": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "bow": [
+          2,
+          2,
+          2,
+          2,
+          3,
+          3,
+          3,
+          3
+        ]
+      }
+    },
+    "kneeling_ham": {
+      "image": "characters/kneeling_ham.png",
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "clips": {
+        "pray": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "bow": [
+          2,
+          2,
+          2,
+          2,
+          3,
+          3,
+          3,
+          3
+        ]
+      }
+    },
+    "kneeling_japheth": {
+      "image": "characters/kneeling_japheth.png",
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "clips": {
+        "pray": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "bow": [
+          2,
+          2,
+          2,
+          2,
+          3,
+          3,
+          3,
+          3
+        ]
+      }
+    },
+    "kneeling_shem_wife": {
+      "image": "characters/kneeling_shem_wife.png",
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "clips": {
+        "pray": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "bow": [
+          2,
+          2,
+          2,
+          2,
+          3,
+          3,
+          3,
+          3
+        ]
+      }
+    },
+    "kneeling_ham_wife": {
+      "image": "characters/kneeling_ham_wife.png",
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "clips": {
+        "pray": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "bow": [
+          2,
+          2,
+          2,
+          2,
+          3,
+          3,
+          3,
+          3
+        ]
+      }
+    },
+    "kneeling_japheth_wife": {
+      "image": "characters/kneeling_japheth_wife.png",
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "clips": {
+        "pray": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "bow": [
+          2,
+          2,
+          2,
+          2,
+          3,
+          3,
+          3,
+          3
+        ]
+      }
+    },
+    "elephant": {
+      "image": "characters/elephant.png",
+      "frameWidth": 40,
+      "frameHeight": 32,
+      "clips": {
+        "idle": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "walk": [
+          0,
+          2,
+          2,
+          0,
+          3,
+          3
+        ]
+      }
+    },
+    "lion": {
+      "image": "characters/lion.png",
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "clips": {
+        "idle": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "walk": [
+          0,
+          2,
+          2,
+          0,
+          3,
+          3
+        ]
+      }
+    },
+    "deer": {
+      "image": "characters/deer.png",
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "clips": {
+        "idle": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "walk": [
+          0,
+          2,
+          2,
+          0,
+          3,
+          3
+        ]
+      }
+    },
+    "cow": {
+      "image": "characters/cow.png",
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "clips": {
+        "idle": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "walk": [
+          0,
+          2,
+          2,
+          0,
+          3,
+          3
+        ]
+      }
+    },
+    "giraffe": {
+      "image": "characters/giraffe.png",
+      "frameWidth": 24,
+      "frameHeight": 40,
+      "clips": {
+        "idle": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "walk": [
+          0,
+          2,
+          2,
+          0,
+          3,
+          3
+        ]
+      }
+    },
+    "rabbit": {
+      "image": "characters/rabbit.png",
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "clips": {
+        "idle": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "walk": [
+          0,
+          2,
+          2,
+          0,
+          3,
+          3
+        ]
+      }
+    },
+    "tortoise": {
+      "image": "characters/tortoise.png",
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "clips": {
+        "idle": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "walk": [
+          0,
+          2,
+          2,
+          0,
+          3,
+          3
+        ]
+      }
+    },
+    "raven": {
+      "image": "characters/raven.png",
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "clips": {
+        "fly": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "dove": {
+      "image": "characters/dove.png",
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "clips": {
+        "fly": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "dove_olive": {
+      "image": "characters/dove_olive.png",
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "clips": {
+        "fly": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "logs": {
+      "image": "props/logs.png",
+      "frameWidth": 40,
+      "frameHeight": 24,
+      "clips": {
+        "still": [
+          0
+        ]
+      }
+    },
+    "pitch_pot": {
+      "image": "props/pitch_pot.png",
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "clips": {
+        "boil": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "ark_vision": {
+      "image": "props/ark_vision.png",
+      "frameWidth": 80,
+      "frameHeight": 56,
+      "clips": {
+        "shine": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "altar": {
+      "image": "props/altar.png",
+      "frameWidth": 32,
+      "frameHeight": 64,
+      "clips": {
+        "burn": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "stall_rail": {
+      "image": "props/stall_rail.png",
+      "frameWidth": 88,
+      "frameHeight": 16,
+      "clips": {
+        "still": [
+          0
+        ]
+      }
+    },
+    "divine_light_tall": {
+      "image": "props/divine_light_tall.png",
+      "frameWidth": 64,
+      "frameHeight": 104,
+      "clips": {
+        "shine": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
     }
   }
 }
