@@ -249,63 +249,13 @@ def small(c, name, x, y, t, flip=False, walk=True):
     over(c.a, a[:, ::-1] if flip else a, int(x) - a.shape[1] // 2, int(y) - a.shape[0])
 
 
-# Mỗi loài: thân trên, bụng, cánh gần, lông mép cánh, cánh xa, mỏ, mắt.
-DOVE = ('f8f4f0', 'd4d8e4', 'ffffff', 'b8c4d8', 'a4b0c8', 'f0a030', INK)
-RAVEN = ('4a4862', '343248', '5c5a7a', '2e2c42', '343248', '8a8698', 'fff0c8')
-FEATHERS = (DOVE, ('e8604a', 'f0b088', 'f0705a', 'a83440', '9a2c3c', 'f0c050', INK),
-            ('4a8cd0', 'c8dcf0', '5a9cdc', '2a5a9c', '28508c', 'f0a030', INK),
-            ('f4bc40', 'fce498', 'fccc58', 'b87828', 'a86a28', 'd8702c', INK))
-# Bốn thế cánh: (cánh gần, cánh xa), chóp cánh vuốt ra sau đuôi.
-WINGS = (
-    (((9, 13), (14, 13), (12, 8), (7, 3), (5, 2), (6, 7)), ((12, 11), (15, 11), (16, 7), (14, 3), (12, 2), (12, 7))),
-    (((9, 13), (14, 13), (11, 9), (5, 6), (2, 6), (5, 10)), ((12, 11), (15, 11), (15, 8), (12, 5), (10, 5), (11, 8))),
-    (((9, 13), (14, 13), (12, 16), (7, 18), (4, 18), (7, 15)), ((12, 11), (15, 11), (14, 9), (11, 8), (10, 9))),
-    (((9, 13), (14, 13), (13, 17), (9, 21), (6, 22), (7, 17)), ((13, 14), (16, 14), (17, 17), (15, 20), (14, 18))),
-)
-BEATS = (0, 1, 2, 3, 3, 2, 1, 0)
-
-
-def small_bird(t, colours, olive=False, k=1.):
-    """Chim bay nhìn ngang, khung 24×24 (nhân [k]): thân thon, đuôi xoè, hai cánh tách rời."""
-    back, belly, wing, edge, far, beak, eye = colours
-    size = math.ceil(24 * k); near, away = WINGS[BEATS[t % N]]
-    a = np.zeros((size, size, 4), np.uint8)
-
-    def layer(draw):
-        s = Stamp(size, size); draw(s); s.outline(); over(a, s.a, 0, 0)
-
-    def at(points):
-        return [(round(x * k), round(y * k)) for x, y in points]
-
-    def body(s):
-        s.poly(at(((1, 11), (8, 12), (8, 14), (1, 14), (3, 13))), edge)
-        s.poly(at(((6, 12), (10, 10), (16, 10), (18, 12), (16, 15), (11, 15), (7, 14))), back)
-        s.oval(17.5 * k, 10.8 * k, 2.6 * k, 2.4 * k, back)
-        s.line(at(((8, 14), (11, 15), (15, 15))), belly)
-        s.dot(round(20.6 * k), round(11 * k), beak)
-        if k == 1:
-            s.dot(21, 11, beak)
-
-    def front(s):
-        s.poly(at(near), wing)
-        s.line(at((near[4], near[5], near[0])), edge)  # mép sau cánh sẫm hơn
-
-    layer(lambda s: s.poly(at(away), far))
-    layer(body)
-    put(a, round(18 * k), round(10 * k), eye)
-    layer(front)
-    if olive:
-        stroke(a, (20, 12), (22, 16), '2f6b3a')
-        for x, y in ((18, 13), (21, 13), (19, 15), (22, 15), (20, 17), (22, 18)):
-            put(a, x, y, 'c0f070'); put(a, x + (1 if x < 22 else -1), y, '8cc05a'); put(a, x, y + 1, '2f6b3a')
+def olive_dove(t):
+    """Bồ câu ngậm nhành ô-liu."""
+    a = small_bird(t, DOVE)
+    stroke(a, (20, 12), (22, 16), '2f6b3a')
+    for x, y in ((18, 13), (21, 13), (19, 15), (22, 15), (20, 17), (22, 18)):
+        put(a, x, y, 'c0f070'); put(a, x + (1 if x < 22 else -1), y, '8cc05a'); put(a, x, y + 1, '2f6b3a')
     return a
-
-
-def birds(c, t, flock):
-    """Đàn chim trên tranh lớn: (x, y, loài, lệch nhịp, quay trái, to)."""
-    for x, y, kind, shift, flip, big in flock:
-        s = Stamp(1, 1); s.a = small_bird(t + shift, FEATHERS[kind], k=1. if big else .7); s.h, s.w = s.a.shape[:2]
-        s.on(c, x + 1.5 * math.sin(phase(t) + shift), y + (0, 1, 0, -1)[BEATS[(t + shift) % N]], flip)
 
 
 # ---------- Đồ vật ----------
@@ -694,8 +644,8 @@ def boarding(t):
     small(c, 'cow', 134, 176, t, True); small(c, 'cow', 152, 180, t, True)
     small(c, 'giraffe', 34, 186, t); small(c, 'giraffe', 20, 190, t)
     for i, (x, y) in enumerate(((108, 198), (146, 208))):
-        elephant(nod(t, i * 2), True).on(c, x + 6, y, True)
-    lion(nod(t, 1), True).on(c, 66, 210); lion(nod(t, 3), True).on(c, 28, 218)
+        elephant(nod(t, i * 2)).on(c, x + 6, y, True)
+    lion(nod(t, 1)).on(c, 66, 210); lion(nod(t, 3)).on(c, 28, 218)
     tortoise(nod(t, 6)).on(c, 96, 232); tortoise(nod(t, 2)).on(c, 66, 236)
     ewe(nod(t, 4)).on(c, 130, 236, True); ewe(nod(t, 1)).on(c, 160, 238, True)
     return c.a
@@ -897,8 +847,8 @@ def leaving(t):
         tiny(c, x, y, *CROWD[7 - i])
     small(c, 'giraffe', 64, 192, t, True); small(c, 'giraffe', 50, 196, t, True)
     small(c, 'deer', 124, 188, t); small(c, 'deer', 140, 192, t)
-    elephant(nod(t, 0), True).on(c, 148, 220); cow(nod(t, 3), True).on(c, 36, 218, True); cow(nod(t, 1), True).on(c, 60, 226, True)
-    lion(nod(t, 2), True).on(c, 116, 226); ewe(nod(t, 4)).on(c, 22, 236, True)
+    elephant(nod(t, 0)).on(c, 148, 220); cow(nod(t, 3)).on(c, 36, 218, True); cow(nod(t, 1)).on(c, 60, 226, True)
+    lion(nod(t, 2)).on(c, 116, 226); ewe(nod(t, 4)).on(c, 22, 236, True)
     rabbit(nod(t, 5)).on(c, 90, 234); rabbit(nod(t, 2)).on(c, 78, 238, True); tortoise(nod(t, 6)).on(c, 146, 238)
     return c.a
 
@@ -1018,7 +968,7 @@ def promise(t):
     for x, y, s, q in ((112, 134, 6, 1), (172, 150, 10, 3), (160, 142, 7, 2), (106, 148, 7, 4)):
         tree(c, th, x, y, s, q, t)
     birds(c, t, [(40, 70, 0, 0, False, True), (62, 84, 0, 4, False, False)])
-    deer(nod(t, 1), True).on(c, 120, 186); ewe(nod(t, 4)).on(c, 144, 204, True); rabbit(nod(t, 5)).on(c, 98, 214)
+    deer(nod(t, 1)).on(c, 120, 186); ewe(nod(t, 4)).on(c, 144, 204, True); rabbit(nod(t, 5)).on(c, 98, 214)
     a = people(NOAH)[nod(t, 2)].copy(); a[a[..., 3] < 255] = 0
     over(c.a, a, 60, 196)
     a = people(*FAMILY['noah_wife'])[nod(t, 5)].copy(); a[a[..., 3] < 255] = 0
@@ -1071,7 +1021,7 @@ def covenant(t):
         tree(c, th, x, y, s, q, t)
     meadow(c, th, m & (Y > 140), t)
     birds(c, t, [(74, 92, 0, 0, False, True), (108, 84, 0, 4, True, False), (40, 40, 2, 2, False, False)])
-    elephant(nod(t, 0), True).on(c, 146, 192, True); deer(nod(t, 1), True).on(c, 26, 188)
+    elephant(nod(t, 0)).on(c, 146, 192, True); deer(nod(t, 1)).on(c, 26, 188)
     small(c, 'giraffe', 54, 178, t, walk=False); small(c, 'cow', 108, 172, t, True, False)
     company(c, t, 210)
     small(c, 'lion', 126, 236, t, True, False); ewe(nod(t, 4)).on(c, 40, 238); rabbit(nod(t, 5)).on(c, 88, 238)
@@ -1117,7 +1067,7 @@ if __name__ == '__main__':
     save('props/divine_light_tall', [divine_light(t, 104) for t in range(N)])  # cho cảnh có người đứng thấp
     save('characters/raven', [small_bird(t, RAVEN) for t in range(N)])
     save('characters/dove', [small_bird(t, DOVE) for t in range(N)])
-    save('characters/dove_olive', [small_bird(t, DOVE, True) for t in range(N)])
+    save('characters/dove_olive', [olive_dove(t) for t in range(N)])
     save('props/logs', [logs()])
     save('props/pitch_pot', [pitch_pot(t) for t in range(N)])
     save('props/ark_vision', [ark_vision(t) for t in range(N)])

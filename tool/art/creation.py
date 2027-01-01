@@ -271,15 +271,15 @@ class Stamp:
 
 
 def legs(s, xs, y0, y1, colour, w=3):
-    """Chân thú. Các con thú có [apart]: bốn chân dồn về hai đầu thân, chừa khoảng trống ở giữa."""
+    """Chân thú: bốn chân dồn về hai đầu thân, chừa khoảng trống ở giữa."""
     for x in xs:
         s.line([(x, y0), (x, y1)], colour, w)
 
 
-def elephant(n, apart=False):
+def elephant(n):
     s = Stamp(62, 50); g = '5a5a74 7a7c92 9a9eb0 bcc2cc'
-    legs(s, (18, 30) if apart else (20, 36), 34, 47, '6a6a82', 6)
-    legs(s, (13, 35) if apart else (14, 30), 34, 47, '8a8ca2', 6)
+    legs(s, (18, 30), 34, 47, '6a6a82', 6)
+    legs(s, (13, 35), 34, 47, '8a8ca2', 6)
     s.oval(25, 26, 17, 13, g)
     s.line([(8, 24), (5, 33)], '6a6a82', 2)
     s.poly([(47, 20 + n), (54, 22 + n), (55, 34 + n), (52, 42 + n), (48, 41 + n), (50, 34 + n), (46, 28 + n)], g, .55)
@@ -290,10 +290,10 @@ def elephant(n, apart=False):
     return s
 
 
-def lion(n, apart=False):
+def lion(n):
     s = Stamp(48, 36); g = 'b87838 d89a4c f0be6c'
-    legs(s, (13, 27) if apart else (17, 33), 22, 33, 'b87838', 3)
-    legs(s, (10, 30) if apart else (12, 29), 22, 33, 'd89a4c', 3)
+    legs(s, (13, 27), 22, 33, 'b87838', 3)
+    legs(s, (10, 30), 22, 33, 'd89a4c', 3)
     s.line([(8, 19), (4, 14), (3, 8)], 'd89a4c', 2); s.oval(3, 7, 2, 2.5, '7a4428 9a5a30')
     s.oval(20, 20, 13, 7, g)
     s.oval(33, 14 + n, 10, 11, '7a3c24 9a5230 c07038')
@@ -303,10 +303,10 @@ def lion(n, apart=False):
     return s
 
 
-def deer(n, apart=False):
+def deer(n):
     s = Stamp(36, 42); g = '9a5c34 bc7c48 dca268'
-    legs(s, (11, 21) if apart else (13, 24), 28, 39, '8a5030', 2)
-    legs(s, (9, 23) if apart else (9, 21), 28, 39, 'bc7c48', 2)
+    legs(s, (11, 21), 28, 39, '8a5030', 2)
+    legs(s, (9, 23), 28, 39, 'bc7c48', 2)
     s.oval(16, 25, 10, 6, g); s.oval(6, 22, 2, 2, 'fff0d8 fff0d8')
     s.poly([(20, 24), (24, 12 + n), (28, 12 + n), (26, 27)], g, .6)
     s.oval(28, 12 + n, 5, 3.4, g)
@@ -318,10 +318,10 @@ def deer(n, apart=False):
     return s
 
 
-def cow(n, apart=False):
+def cow(n):
     s = Stamp(50, 36); g = 'd8ccc0 f0e8dc fffaf0'
-    legs(s, (12, 28) if apart else (16, 32), 23, 33, 'c8b8ac', 3)
-    legs(s, (9, 31) if apart else (11, 28), 23, 33, 'f0e8dc', 3)
+    legs(s, (12, 28), 23, 33, 'c8b8ac', 3)
+    legs(s, (9, 31), 23, 33, 'f0e8dc', 3)
     s.line([(6, 14), (4, 24)], 'd8ccc0'); s.oval(20, 18, 15, 8, g)
     s.oval(14, 15, 5, 4, '6a4434 7e5440'); s.oval(27, 20, 4, 4, '6a4434 7e5440')
     s.oval(38, 13 + n, 6, 6, '6a4434 7e5440 946650'); s.oval(41, 17 + n, 4, 3, 'e8a898 f8c8b8')
@@ -368,35 +368,60 @@ def lizard(n):
     return s
 
 
-def flying_bird(colour, wing, up, big=True):
-    """Chim đang bay; [up] từ -1 (vỗ xuống) đến 1 (giơ lên)."""
-    s = Stamp(28, 30) if big else Stamp(18, 20)
-    k = 1 if big else .62
-    cx, cy = 14 * k, 15 * k
-    up = math.copysign(max(abs(up), .45), up)  # cánh không bao giờ khép hẳn, kẻo trông như cá
-    tip = cy - up * 12 * k
-    s.poly([(cx - 3 * k, cy), (cx + 3 * k, cy), (cx - 7 * k, tip)], wing, .2)
-    s.poly([(cx - 5 * k, cy), (cx - 12 * k, cy - 2 * k), (cx - 12 * k, cy + 3 * k)], colour, .4)
-    s.oval(cx, cy + .5 * k, 7 * k, 3 * k, colour)
-    s.oval(cx + 7 * k, cy - 2 * k, 3 * k, 2.6 * k, colour)
-    s.poly([(cx - 4 * k, cy), (cx + 4 * k, cy), (cx - 1 * k, tip - up)], wing, .8)
-    if big:
-        s.poly([(cx + 9, cy - 3), (cx + 13, cy - 1), (cx + 9, cy)], 'f0a030', .5)
-    s.outline()
-    if big:
-        s.dot(cx + 8, cy - 3, INK)
-    return s
+# Mỗi loài: thân trên, bụng, cánh gần, lông mép cánh, cánh xa, mỏ, mắt.
+DOVE = ('f8f4f0', 'd4d8e4', 'ffffff', 'b8c4d8', 'a4b0c8', 'f0a030', INK)
+RAVEN = ('4a4862', '343248', '5c5a7a', '2e2c42', '343248', '8a8698', 'fff0c8')
+FEATHERS = (DOVE, ('e8604a', 'f0b088', 'f0705a', 'a83440', '9a2c3c', 'f0c050', INK),
+            ('4a8cd0', 'c8dcf0', '5a9cdc', '2a5a9c', '28508c', 'f0a030', INK),
+            ('f4bc40', 'fce498', 'fccc58', 'b87828', 'a86a28', 'd8702c', INK))
+# Bốn thế cánh: (cánh gần, cánh xa), chóp cánh vuốt ra sau đuôi.
+WINGS = (
+    (((9, 13), (14, 13), (12, 8), (7, 3), (5, 2), (6, 7)), ((12, 11), (15, 11), (16, 7), (14, 3), (12, 2), (12, 7))),
+    (((9, 13), (14, 13), (11, 9), (5, 6), (2, 6), (5, 10)), ((12, 11), (15, 11), (15, 8), (12, 5), (10, 5), (11, 8))),
+    (((9, 13), (14, 13), (12, 16), (7, 18), (4, 18), (7, 15)), ((12, 11), (15, 11), (14, 9), (11, 8), (10, 9))),
+    (((9, 13), (14, 13), (13, 17), (9, 21), (6, 22), (7, 17)), ((13, 14), (16, 14), (17, 17), (15, 20), (14, 18))),
+)
+BEATS = (0, 1, 2, 3, 3, 2, 1, 0)
 
 
-BIRDS = (('e8e0e0 fffaf4', 'b8c4d8 f0f4f8'), ('c8423c f06a50', '8a2c3c e0503c'), ('2f6cb0 5a9cdc', '20488a 4a88cc'),
-         ('e0a030 fcd45c', 'a86a28 f0b840'))
+def small_bird(t, colours, k=1.):
+    """Chim bay nhìn ngang, khung 24×24 (nhân [k]): thân thon, đuôi xoè, hai cánh tách rời."""
+    back, belly, wing, edge, far, beak, eye = colours
+    size = math.ceil(24 * k); near, away = WINGS[BEATS[t % N]]
+    a = np.zeros((size, size, 4), np.uint8)
+
+    def layer(draw):
+        s = Stamp(size, size); draw(s); s.outline()
+        a[s.a[..., 3] > 0] = s.a[s.a[..., 3] > 0]
+
+    def at(points):
+        return [(round(x * k), round(y * k)) for x, y in points]
+
+    def body(s):
+        s.poly(at(((1, 11), (8, 12), (8, 14), (1, 14), (3, 13))), edge)
+        s.poly(at(((6, 12), (10, 10), (16, 10), (18, 12), (16, 15), (11, 15), (7, 14))), back)
+        s.oval(17.5 * k, 10.8 * k, 2.6 * k, 2.4 * k, back)
+        s.line(at(((8, 14), (11, 15), (15, 15))), belly)
+        s.dot(round(20.6 * k), round(11 * k), beak)
+        if k == 1:
+            s.dot(21, 11, beak)
+
+    def front(s):
+        s.poly(at(near), wing)
+        s.line(at((near[4], near[5], near[0])), edge)  # mép sau cánh sẫm hơn
+
+    layer(lambda s: s.poly(at(away), far))
+    layer(body)
+    a[round(10 * k), round(18 * k)] = (*hx(eye)[0], 255)
+    layer(front)
+    return a
 
 
 def birds(c, t, flock, tint=None):
-    for x, y, k, shift, flip, big in flock:
-        up = math.sin(phase((t + shift) % N) * (1 if big else 2))
-        s = flying_bird(*BIRDS[k], up, big)
-        s.on(c, x + 1.5 * math.sin(phase(t) + shift), y + round(-up * 1.2), flip, tint)
+    """Đàn chim trên tranh lớn: (x, y, loài, lệch nhịp, quay trái, to)."""
+    for x, y, kind, shift, flip, big in flock:
+        s = Stamp(1, 1); s.a = small_bird(t + shift, FEATHERS[kind], 1. if big else .7); s.h, s.w = s.a.shape[:2]
+        s.on(c, x + 1.5 * math.sin(phase(t) + shift), y + (0, 1, 0, -1)[BEATS[(t + shift) % N]], flip, tint)
 
 
 def fish(colour, fin, wag, size=1.0):
@@ -702,7 +727,7 @@ def sea_and_birds(t, divine=False):
         u = (r.rand() + t / N) % 1; bx = r.choice([26, 104, 158]) + r.uniform(-4, 4); by = 214 - u * 108
         c.px(bx + math.sin(u * 9) * 2, by, 'd8f4f8')
     flock = [(52, 52, 0, 0, False, True), (104, 40, 2, 3, True, True), (82, 74, 1, 5, False, True), (146, 58, 3, 2, True, True),
-             (120, 82, 0, 1, False, False), (134, 88, 0, 4, False, False), (24, 84, 0, 2, False, False)]
+             (114, 80, 0, 1, False, False), (136, 90, 0, 4, False, False), (24, 84, 0, 2, False, False)]
     if divine:
         flock += [(28, 66, 3, 4, False, True), (72, 28, 0, 6, False, True), (152, 26, 1, 1, True, True), (108, 66, 2, 7, False, False), (60, 88, 1, 3, False, False)]
     birds(c, t, flock)
@@ -725,7 +750,7 @@ def herd(c, t):
     lizard(nod(t, 7)).on(c, 158, 222, True)
 
 
-FLOCK = [(84, 60, 0, 0, False, True), (112, 44, 2, 3, True, True), (40, 82, 0, 2, False, False), (54, 74, 0, 5, False, False), (66, 84, 0, 7, False, False)]
+FLOCK = [(84, 60, 0, 0, False, True), (112, 44, 2, 3, True, True), (34, 84, 0, 2, False, False), (54, 73, 0, 5, False, False), (74, 86, 0, 7, False, False)]
 
 
 def animals(t):
@@ -788,7 +813,7 @@ def seventh_day(t):
     ph = phase(t); cx, cy = 62, 84
     glow(c, cx, cy, 80 + 2 * math.sin(ph), 'fae8c0 fff2cc fffae4 fffef8', .9)
     sea(c, th, t); garden(c, th, land(c, th, t, True), t)
-    birds(c, t, [(108, 48, 0, 0, True, True), (126, 62, 0, 4, True, True)])
+    birds(c, t, [(104, 46, 0, 0, True, True), (130, 64, 0, 4, True, True)])
     couple(c, th, t, 90, 214)
     k = dict(tint='fff0c0', amount=.15)
     deer(nod(t, 1)).on(c, 26, 198, **k)

@@ -460,7 +460,7 @@ def eden(c, t, special=True):
 
 def eden_view(t):
     c = C(); eden(c, t)
-    birds(c, t, [(52, 52, 0, 0, False, True), (72, 40, 1, 3, False, True), (134, 60, 0, 5, True, False), (146, 54, 0, 1, True, False)])
+    birds(c, t, [(46, 58, 0, 0, False, True), (76, 38, 1, 3, False, True), (126, 64, 0, 5, True, False), (150, 52, 0, 1, True, False)])
     deer(nod(t, 1)).on(c, 74, 214); rabbit(nod(t, 5)).on(c, 118, 230, True)
     return c.a
 
@@ -480,7 +480,7 @@ def naming(t):
 def together(t):
     """Trang 9: hai người nắm tay nhau giữa vườn."""
     c = C(); th = eden(c, t)
-    birds(c, t, [(60, 56, 0, 0, False, True), (84, 46, 0, 4, False, True)])
+    birds(c, t, [(54, 58, 0, 0, False, True), (86, 44, 0, 4, False, True)])
     couple(c, th, t, 78, 216); ewe(nod(t, 4)).on(c, 136, 226, True); rabbit(nod(t, 5)).on(c, 24, 232)
     return c.a
 
