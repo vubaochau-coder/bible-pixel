@@ -32,6 +32,18 @@
     "shepherd": {
       "name": "Người chăn chiên",
       "avatar": "shepherd"
+    },
+    "magus": {
+      "name": "Nhà chiêm tinh",
+      "avatar": "magus"
+    },
+    "scribe": {
+      "name": "Kinh sư",
+      "avatar": "scribe"
+    },
+    "herod": {
+      "name": "Vua Hê-rô-đê",
+      "avatar": "herod"
     }
   }
 }

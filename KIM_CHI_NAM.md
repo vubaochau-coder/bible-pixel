@@ -1,6 +1,6 @@
 # Kim chỉ nam dự án
 
-**Phiên bản:** 1.19.0 · **Ngày:** 2027-01-02 · **Trạng thái:** đã duyệt
+**Phiên bản:** 1.20.0 · **Ngày:** 2027-01-02 · **Trạng thái:** đã duyệt
 
 File này là nguồn quyết định duy nhất của dự án. Code và tài liệu khác mâu thuẫn với nó thì file này đúng, hoặc phải sửa file này trước.
 
@@ -372,3 +372,4 @@ Ba file dùng chung:
 | D-37 | 1.18.0 | 2027-01-02 | "Con tàu Nô-ê" bỏ lệnh cấm ăn thịt còn máu và luật đền mạng (St 9,4-6) | Khó với trẻ 6–10 tuổi | Chủ dự án (duyệt lời kể) |
 | D-38 | 1.18.0 | 2027-01-02 | Đoạn nước lụt nói rõ mọi loài trên cạn đều chết nhưng chỉ trong một câu; tranh chỉ có tàu, mưa và nước, không vẽ người hay vật bị chìm | Áp dụng mục 3.7: kể nhẹ mà không đổi nội dung | Chủ dự án (duyệt lời kể) |
 | D-39 | 1.19.0 | 2027-01-02 | Vẽ vòng thánh cho Chúa Giê-su, bà Ma-ri-a và ông Giu-se ở mọi truyện | Theo tranh Công giáo quen thuộc, trẻ nhận ra Thánh Gia ngay | Chủ dự án |
+| D-40 | 1.20.0 | 2027-01-02 | Chuyện ba vua (Mt 2,1-12) là truyện riêng, tên "Ngôi Sao Dẫn Đường". Lời kể gọi họ là "mấy nhà chiêm tinh"; tranh vẽ ba người, không đội vương miện; gặp Hài Nhi trong nhà. Rút gọn lời ngôn sứ ở Mt 2,6 và không giải thích vì sao phải tránh vua Hê-rô-đê | Lu-ca không kể chuyện này; Mát-thêu không nói số người và không gọi họ là vua; lý do tránh vua đến Mt 2,13 mới kể | Chủ dự án (chọn làm truyện riêng, duyệt lời kể) |

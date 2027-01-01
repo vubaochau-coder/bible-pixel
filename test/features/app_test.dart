@@ -260,6 +260,11 @@ void main() {
       ('A-đam và E-và', 'Ở phía đông khu vườn', Strings.oldTestament),
       ('Bụi gai bốc cháy', 'Ta sẽ ở với con.', Strings.oldTestament),
       ('Chúa Giáng Sinh', 'Những người chăn chiên ra về', Strings.newTestament),
+      (
+        'Ngôi Sao Dẫn Đường',
+        'Vì thế, họ chọn một con đường khác',
+        Strings.newTestament,
+      ),
     ]) {
       testWidgets('"$title" đọc được trên màn hình nhỏ, chữ to', (
         tester,
