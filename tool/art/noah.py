@@ -154,14 +154,27 @@ def beast(w, h, draw):
 
 
 def feet(s, back, front, y0, y1, colour, far, step, w=2):
-    """Bốn chân; [step] làm hai chân chéo nhau đưa tới, lui."""
-    for x, k, c in ((back + 3, -step, far), (front - 3, step, far), (back, step, colour), (front, -step, colour)):
-        s.line([(x, y0), (x + k, y1)], c, w)
+    """Bốn chân; [step] làm hai chân chéo nhau đưa tới, lui.
+
+    [back], [front] là cột ngoài cùng của chân sau và chân trước. Hai chân phía bên kia chỉ ló ra
+    một chút bên trong và ngắn hơn, để giữa bụng và mặt đất luôn có khoảng trống nhìn xuyên qua.
+    """
+    def leg(x0, x1, k, y2, c):
+        for y in range(y0, y2 + 1):
+            d = round(k * (y - y0) / (y2 - y0))
+            for x in range(x0, x1 + 1):
+                s.dot(x + d, y, c)
+
+    inner = max(1, w // 2)
+    leg(back + w, back + w + inner - 1, -step, y1 - 1, far)
+    leg(front - w - inner + 1, front - w, step, y1 - 1, far)
+    leg(back, back + w - 1, step, y1, colour)
+    leg(front - w + 1, front, -step, y1, colour)
 
 
 def small_elephant(s, n, step):
     g = '5a5a74 7a7c92 9a9eb0 bcc2cc'
-    feet(s, 10, 23, 20, 29, '8a8ca2', '6a6a82', step, 4)
+    feet(s, 6, 26, 20, 29, '8a8ca2', '6a6a82', step, 4)
     s.oval(16, 16, 12, 9, g); s.line([(4, 14), (2, 20)], '6a6a82')
     s.poly([(30, 13 + n), (35, 15 + n), (36, 23 + n), (34, 27 + n), (32, 26 + n), (32, 20 + n)], g, .55)
     s.oval(28, 12 + n, 6, 7, g); s.oval(23, 13 + n, 4.5, 6.5, '6a6a82 8a8ca2 aeb2c2')
@@ -170,7 +183,7 @@ def small_elephant(s, n, step):
 
 def small_lion(s, n, step):
     g = 'b87838 d89a4c f0be6c'
-    feet(s, 6, 14, 14, 21, 'd89a4c', 'b87838', step)
+    feet(s, 4, 16, 14, 21, 'd89a4c', 'b87838', step)
     s.line([(4, 12), (2, 9), (2, 6)], 'd89a4c'); s.oval(2, 5, 1.2, 1.4, '7a4428 9a5a30')
     s.oval(10, 13, 7, 4, g); s.oval(17, 10 + n, 5.4, 6, '7a3c24 9a5230 c07038'); s.oval(18, 10 + n, 3.2, 3.6, g)
     s.outline(); s.dot(18, 9 + n, INK); s.dot(20, 9 + n, INK); s.dot(20, 12 + n, '7a3c24')
@@ -178,7 +191,7 @@ def small_lion(s, n, step):
 
 def small_deer(s, n, step):
     g = '9a5c34 bc7c48 dca268'
-    feet(s, 6, 14, 15, 21, 'bc7c48', '8a5030', step, 1)
+    feet(s, 5, 15, 15, 21, 'bc7c48', '8a5030', step, 1)
     s.oval(10, 14, 6.5, 3.4, g); s.poly([(13, 14), (16, 7 + n), (18, 7 + n), (17, 15)], g, .6); s.oval(18, 8 + n, 3, 2.2, g)
     for x in (15, 18):
         s.line([(x, 6 + n), (x - 1, 3 + n), (x + 1, 1 + n)], 'e8d0a0')
@@ -190,7 +203,7 @@ def small_deer(s, n, step):
 
 def small_cow(s, n, step):
     g = 'd8ccc0 f0e8dc fffaf0'
-    feet(s, 6, 15, 14, 21, 'f0e8dc', 'c8b8ac', step)
+    feet(s, 5, 17, 14, 21, 'f0e8dc', 'c8b8ac', step)
     s.line([(3, 10), (2, 16)], 'd8ccc0'); s.oval(11, 12, 8, 4.6, g); s.oval(8, 11, 2.6, 2.2, '6a4434 7e5440')
     s.oval(19, 9 + n, 3.2, 3.2, '6a4434 7e5440 946650'); s.oval(20, 11 + n, 2.4, 1.6, 'e8a898 f8c8b8')
     s.dot(17, 5 + n, 'fff0c8'); s.dot(21, 5 + n, 'fff0c8')
@@ -199,7 +212,7 @@ def small_cow(s, n, step):
 
 def small_giraffe(s, n, step):
     g = 'c88a3c e8b458 fcd888'
-    feet(s, 6, 14, 26, 37, 'e8b458', 'b87830', step)
+    feet(s, 4, 16, 26, 37, 'e8b458', 'b87830', step)
     s.oval(10, 25, 6.5, 4.4, g); s.poly([(11, 25), (15, 8 + n), (18, 8 + n), (17, 27)], g, .6); s.oval(18, 7 + n, 3.4, 2.3, g)
     s.line([(15, 5 + n), (15, 2 + n)], '7a4428'); s.line([(17, 5 + n), (17, 2 + n)], '7a4428')
     s.outline()
