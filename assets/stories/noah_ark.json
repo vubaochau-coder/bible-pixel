@@ -200,7 +200,7 @@
             "sprite": "divine_light",
             "clip": "shine",
             "x": 46,
-            "y": 89
+            "y": 88
           }
         ]
       },
@@ -243,7 +243,7 @@
             "sprite": "divine_light",
             "clip": "shine",
             "x": 48,
-            "y": 89
+            "y": 88
           }
         ]
       },
@@ -450,7 +450,7 @@
             "flip": true
           },
           {
-            "sprite": "divine_light",
+            "sprite": "divine_light_tall",
             "clip": "shine",
             "x": 46,
             "y": 93
@@ -532,7 +532,7 @@
             "flip": true
           },
           {
-            "sprite": "divine_light",
+            "sprite": "divine_light_tall",
             "clip": "shine",
             "x": 44,
             "y": 101
@@ -616,7 +616,7 @@
             "flip": true
           },
           {
-            "sprite": "divine_light",
+            "sprite": "divine_light_tall",
             "clip": "shine",
             "x": 44,
             "y": 95
@@ -653,7 +653,7 @@
             "y": 90
           },
           {
-            "sprite": "divine_light",
+            "sprite": "divine_light_tall",
             "clip": "shine",
             "x": 44,
             "y": 101
@@ -1069,7 +1069,7 @@
             "flip": true
           },
           {
-            "sprite": "divine_light",
+            "sprite": "divine_light_tall",
             "clip": "shine",
             "x": 44,
             "y": 91
@@ -1222,7 +1222,7 @@
             "y": 108
           },
           {
-            "sprite": "divine_light",
+            "sprite": "divine_light_tall",
             "clip": "shine",
             "x": 45,
             "y": 99
@@ -1397,7 +1397,7 @@
             "sprite": "divine_light",
             "clip": "shine",
             "x": 46,
-            "y": 89
+            "y": 88
           }
         ]
       },
@@ -1486,7 +1486,7 @@
             "sprite": "divine_light",
             "clip": "shine",
             "x": 46,
-            "y": 89
+            "y": 88
           }
         ]
       },

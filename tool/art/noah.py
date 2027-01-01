@@ -7,6 +7,7 @@ Cả con tàu trong truyện, ở cảnh lớn lẫn cảnh nhỏ, đều do m�
 Từ lúc Nô-ê dỡ mái (St 8,13) trở đi, tàu luôn được vẽ không mái.
 """
 from creation import *  # noqa: F403  đặt khung vẽ 180×240
+from burning_bush import divine_light
 from adam_eve import canopy_row, lawn, sprouts, tuft
 from red_sea import SHAVEN, VEIL, kneeling, over, palette, people, put, shadow, stroke
 
@@ -1113,6 +1114,7 @@ if __name__ == '__main__':
         save(f'characters/kneeling_{who}', KNEELERS[who])
     for name, frames in SMALL.items():
         save(f'characters/{name}', frames)
+    save('props/divine_light_tall', [divine_light(t, 104) for t in range(N)])  # cho cảnh có người đứng thấp
     save('characters/raven', [small_bird(t, RAVEN) for t in range(N)])
     save('characters/dove', [small_bird(t, DOVE) for t in range(N)])
     save('characters/dove_olive', [small_bird(t, DOVE, True) for t in range(N)])

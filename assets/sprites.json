@@ -2676,6 +2676,23 @@
           0
         ]
       }
+    },
+    "divine_light_tall": {
+      "image": "props/divine_light_tall.png",
+      "frameWidth": 64,
+      "frameHeight": 104,
+      "clips": {
+        "shine": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
     }
   }
 }
