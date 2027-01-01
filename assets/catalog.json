@@ -32,6 +32,14 @@
       "pageCount": 13,
       "testament": "old",
       "cover": "red_sea"
+    },
+    {
+      "id": "nativity",
+      "title": "Chúa Giáng Sinh",
+      "reference": "Lu-ca 2,1-20",
+      "pageCount": 20,
+      "testament": "new",
+      "cover": "nativity"
     }
   ]
 }

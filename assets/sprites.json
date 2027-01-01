@@ -1457,6 +1457,499 @@
           7
         ]
       }
+    },
+    "joseph": {
+      "image": "characters/joseph.png",
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "clips": {
+        "idle": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "walk": [
+          0,
+          2,
+          2,
+          0,
+          3,
+          3
+        ],
+        "point": [
+          6,
+          6,
+          6,
+          7,
+          7,
+          7
+        ],
+        "arms_up": [
+          4,
+          4,
+          4,
+          5,
+          5,
+          5
+        ]
+      }
+    },
+    "shepherd_elder": {
+      "image": "characters/shepherd_elder.png",
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "clips": {
+        "idle": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "walk": [
+          0,
+          2,
+          2,
+          0,
+          3,
+          3
+        ],
+        "point": [
+          6,
+          6,
+          6,
+          7,
+          7,
+          7
+        ],
+        "arms_up": [
+          4,
+          4,
+          4,
+          5,
+          5,
+          5
+        ]
+      }
+    },
+    "shepherd": {
+      "image": "characters/shepherd.png",
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "clips": {
+        "idle": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "walk": [
+          0,
+          2,
+          2,
+          0,
+          3,
+          3
+        ],
+        "point": [
+          6,
+          6,
+          6,
+          7,
+          7,
+          7
+        ],
+        "arms_up": [
+          4,
+          4,
+          4,
+          5,
+          5,
+          5
+        ]
+      }
+    },
+    "shepherd_boy": {
+      "image": "characters/shepherd_boy.png",
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "clips": {
+        "idle": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "walk": [
+          0,
+          2,
+          2,
+          0,
+          3,
+          3
+        ],
+        "arms_up": [
+          4,
+          4,
+          4,
+          5,
+          5,
+          5
+        ]
+      }
+    },
+    "kneeling_shepherd_elder": {
+      "image": "characters/kneeling_shepherd_elder.png",
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "clips": {
+        "pray": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "bow": [
+          2,
+          2,
+          2,
+          2,
+          3,
+          3,
+          3,
+          3
+        ]
+      }
+    },
+    "kneeling_shepherd": {
+      "image": "characters/kneeling_shepherd.png",
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "clips": {
+        "pray": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "bow": [
+          2,
+          2,
+          2,
+          2,
+          3,
+          3,
+          3,
+          3
+        ]
+      }
+    },
+    "kneeling_shepherd_boy": {
+      "image": "characters/kneeling_shepherd_boy.png",
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "clips": {
+        "pray": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "bow": [
+          2,
+          2,
+          2,
+          2,
+          3,
+          3,
+          3,
+          3
+        ]
+      }
+    },
+    "mary_kneeling": {
+      "image": "characters/mary_kneeling.png",
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "clips": {
+        "idle": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "ponder": [
+          2,
+          2,
+          2,
+          2,
+          3,
+          3,
+          3,
+          3
+        ]
+      }
+    },
+    "mary_donkey": {
+      "image": "characters/mary_donkey.png",
+      "frameWidth": 32,
+      "frameHeight": 40,
+      "clips": {
+        "walk": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "stand": [
+          0
+        ]
+      }
+    },
+    "donkey": {
+      "image": "characters/donkey.png",
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "clips": {
+        "walk": [
+          0,
+          2,
+          0,
+          3
+        ],
+        "stand": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "ox": {
+      "image": "characters/ox.png",
+      "frameWidth": 32,
+      "frameHeight": 24,
+      "clips": {
+        "rest": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "roman_herald": {
+      "image": "characters/roman_herald.png",
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "clips": {
+        "read": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0
+        ]
+      }
+    },
+    "angel": {
+      "image": "characters/angel.png",
+      "frameWidth": 48,
+      "frameHeight": 64,
+      "clips": {
+        "hover": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "raise": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "point": [
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23
+        ]
+      }
+    },
+    "manger": {
+      "image": "props/manger.png",
+      "frameWidth": 40,
+      "frameHeight": 32,
+      "clips": {
+        "glow": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "campfire": {
+      "image": "props/campfire.png",
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "clips": {
+        "burn": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "glory": {
+      "image": "props/glory.png",
+      "frameWidth": 88,
+      "frameHeight": 96,
+      "clips": {
+        "shine": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "nativity_cave": {
+      "image": "panoramas/nativity_cave.png",
+      "frameWidth": 180,
+      "frameHeight": 240,
+      "clips": {
+        "loop": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "angel_host": {
+      "image": "panoramas/angel_host.png",
+      "frameWidth": 180,
+      "frameHeight": 240,
+      "clips": {
+        "loop": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "angel_song": {
+      "image": "panoramas/angel_song.png",
+      "frameWidth": 180,
+      "frameHeight": 240,
+      "clips": {
+        "loop": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "shepherds_return": {
+      "image": "panoramas/shepherds_return.png",
+      "frameWidth": 180,
+      "frameHeight": 240,
+      "clips": {
+        "loop": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
     }
   }
 }

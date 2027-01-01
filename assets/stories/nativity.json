@@ -1,0 +1,837 @@
+{
+  "schemaVersion": 2,
+  "id": "nativity",
+  "title": "Chúa Giáng Sinh",
+  "reference": "Lu-ca 2,1-20",
+  "pages": [
+    {
+      "verse": "Lc 2,1",
+      "scene": {
+        "type": "chibi",
+        "background": "city_square_day",
+        "actors": [
+          {
+            "sprite": "roman_herald",
+            "clip": "read",
+            "x": 45,
+            "y": 64
+          },
+          {
+            "sprite": "israelite_woman",
+            "clip": "idle",
+            "x": 18,
+            "y": 86
+          },
+          {
+            "sprite": "israelite_man",
+            "clip": "idle",
+            "x": 34,
+            "y": 98
+          },
+          {
+            "sprite": "israelite_child",
+            "clip": "idle",
+            "x": 48,
+            "y": 92
+          },
+          {
+            "sprite": "israelite_man_2",
+            "clip": "idle",
+            "x": 70,
+            "y": 88,
+            "flip": true
+          },
+          {
+            "sprite": "israelite_woman",
+            "clip": "idle",
+            "x": 62,
+            "y": 108,
+            "flip": true
+          }
+        ]
+      },
+      "text": {
+        "type": "narration",
+        "title": "Chúa Giáng Sinh",
+        "body": "Thời ấy, hoàng đế Au-gút-tô ra lệnh kiểm tra dân số ở khắp nơi trong đế quốc."
+      }
+    },
+    {
+      "verse": "Lc 2,3",
+      "scene": {
+        "type": "chibi",
+        "background": "hill_road_day",
+        "actors": [
+          {
+            "sprite": "israelite_man",
+            "clip": "walk",
+            "x": 70,
+            "y": 78
+          },
+          {
+            "sprite": "israelite_woman",
+            "clip": "walk",
+            "x": 50,
+            "y": 84
+          },
+          {
+            "sprite": "israelite_child",
+            "clip": "walk",
+            "x": 34,
+            "y": 92
+          },
+          {
+            "sprite": "donkey",
+            "clip": "walk",
+            "x": 18,
+            "y": 84
+          },
+          {
+            "sprite": "israelite_man_2",
+            "clip": "walk",
+            "x": 62,
+            "y": 102
+          }
+        ]
+      },
+      "text": {
+        "type": "narration",
+        "body": "Ai cũng phải trở về quê gốc của mình để ghi tên vào sổ."
+      }
+    },
+    {
+      "verse": "Lc 2,4",
+      "scene": {
+        "type": "chibi",
+        "background": "nazareth_day",
+        "actors": [
+          {
+            "sprite": "joseph",
+            "clip": "idle",
+            "x": 42,
+            "y": 82
+          },
+          {
+            "sprite": "donkey",
+            "clip": "stand",
+            "x": 62,
+            "y": 92,
+            "flip": true
+          }
+        ]
+      },
+      "text": {
+        "type": "narration",
+        "body": "Ông Giu-se thuộc dòng dõi vua Đa-vít. Vì thế, ông rời Na-da-rét, lên Bê-lem, thành của vua Đa-vít, để ghi tên."
+      }
+    },
+    {
+      "verse": "Lc 2,5",
+      "scene": {
+        "type": "chibi",
+        "background": "hill_road_day",
+        "actors": [
+          {
+            "sprite": "joseph",
+            "clip": "walk",
+            "x": 62,
+            "y": 88
+          },
+          {
+            "sprite": "mary_donkey",
+            "clip": "walk",
+            "x": 34,
+            "y": 92
+          }
+        ]
+      },
+      "text": {
+        "type": "narration",
+        "body": "Cùng đi với ông có bà Ma-ri-a, vợ ông. Lúc ấy, bà đang mang thai."
+      }
+    },
+    {
+      "verse": "Lc 2,6",
+      "scene": {
+        "type": "chibi",
+        "background": "bethlehem_dusk",
+        "actors": [
+          {
+            "sprite": "joseph",
+            "clip": "point",
+            "x": 50,
+            "y": 86
+          },
+          {
+            "sprite": "mary_donkey",
+            "clip": "stand",
+            "x": 24,
+            "y": 92
+          },
+          {
+            "sprite": "israelite_man_2",
+            "clip": "idle",
+            "x": 76,
+            "y": 84,
+            "flip": true
+          }
+        ]
+      },
+      "text": {
+        "type": "narration",
+        "body": "Khi hai ông bà đang ở Bê-lem thì đến ngày bà Ma-ri-a sinh con."
+      }
+    },
+    {
+      "verse": "Lc 2,7",
+      "scene": {
+        "type": "panorama",
+        "sprite": "nativity_cave",
+        "clip": "loop"
+      },
+      "text": {
+        "type": "narration",
+        "body": "Bà sinh con trai đầu lòng. Hài Nhi ấy chính là Chúa Giê-su."
+      }
+    },
+    {
+      "verse": "Lc 2,7",
+      "scene": {
+        "type": "chibi",
+        "background": "cave_night",
+        "actors": [
+          {
+            "sprite": "ox",
+            "clip": "rest",
+            "x": 26,
+            "y": 66
+          },
+          {
+            "sprite": "donkey",
+            "clip": "stand",
+            "x": 64,
+            "y": 66,
+            "flip": true
+          },
+          {
+            "sprite": "mary_kneeling",
+            "clip": "idle",
+            "x": 21,
+            "y": 86
+          },
+          {
+            "sprite": "joseph",
+            "clip": "idle",
+            "x": 69,
+            "y": 84,
+            "flip": true
+          },
+          {
+            "sprite": "manger",
+            "clip": "glow",
+            "x": 46,
+            "y": 92
+          }
+        ]
+      },
+      "text": {
+        "type": "narration",
+        "body": "Bà quấn tã cho con rồi đặt con nằm trong máng cỏ, vì nhà trọ không còn chỗ cho gia đình."
+      }
+    },
+    {
+      "verse": "Lc 2,8",
+      "scene": {
+        "type": "chibi",
+        "background": "field_night",
+        "actors": [
+          {
+            "sprite": "sheep",
+            "clip": "graze",
+            "x": 12,
+            "y": 82
+          },
+          {
+            "sprite": "sheep",
+            "clip": "graze",
+            "x": 20,
+            "y": 104
+          },
+          {
+            "sprite": "sheep",
+            "clip": "graze",
+            "x": 78,
+            "y": 110,
+            "flip": true
+          },
+          {
+            "sprite": "campfire",
+            "clip": "burn",
+            "x": 46,
+            "y": 88
+          },
+          {
+            "sprite": "shepherd_elder",
+            "clip": "idle",
+            "x": 26,
+            "y": 86
+          },
+          {
+            "sprite": "shepherd",
+            "clip": "idle",
+            "x": 66,
+            "y": 84,
+            "flip": true
+          },
+          {
+            "sprite": "shepherd_boy",
+            "clip": "idle",
+            "x": 56,
+            "y": 104,
+            "flip": true
+          }
+        ]
+      },
+      "text": {
+        "type": "narration",
+        "body": "Gần đó có những người chăn chiên sống ngoài đồng. Ban đêm, họ thay nhau thức canh đàn chiên."
+      }
+    },
+    {
+      "verse": "Lc 2,9",
+      "scene": {
+        "type": "chibi",
+        "background": "field_night",
+        "actors": [
+          {
+            "sprite": "glory",
+            "clip": "shine",
+            "x": 45,
+            "y": 82
+          },
+          {
+            "sprite": "angel",
+            "clip": "hover",
+            "x": 45,
+            "y": 84,
+            "character": "angel"
+          },
+          {
+            "sprite": "shepherd_elder",
+            "clip": "arms_up",
+            "x": 16,
+            "y": 96
+          },
+          {
+            "sprite": "shepherd",
+            "clip": "arms_up",
+            "x": 70,
+            "y": 92,
+            "flip": true
+          },
+          {
+            "sprite": "shepherd_boy",
+            "clip": "arms_up",
+            "x": 58,
+            "y": 110,
+            "flip": true
+          },
+          {
+            "sprite": "sheep",
+            "clip": "graze",
+            "x": 34,
+            "y": 112
+          },
+          {
+            "sprite": "sheep",
+            "clip": "graze",
+            "x": 80,
+            "y": 114,
+            "flip": true
+          }
+        ]
+      },
+      "text": {
+        "type": "narration",
+        "body": "Bỗng một thiên thần của Chúa đến bên họ. Vinh quang của Chúa chiếu sáng chung quanh, khiến họ sợ hãi vô cùng."
+      }
+    },
+    {
+      "verse": "Lc 2,10",
+      "scene": {
+        "type": "chibi",
+        "background": "field_night",
+        "actors": [
+          {
+            "sprite": "glory",
+            "clip": "shine",
+            "x": 45,
+            "y": 82
+          },
+          {
+            "sprite": "angel",
+            "clip": "raise",
+            "x": 45,
+            "y": 84,
+            "character": "angel"
+          },
+          {
+            "sprite": "shepherd_elder",
+            "clip": "idle",
+            "x": 16,
+            "y": 96
+          },
+          {
+            "sprite": "shepherd",
+            "clip": "idle",
+            "x": 70,
+            "y": 92,
+            "flip": true
+          },
+          {
+            "sprite": "shepherd_boy",
+            "clip": "idle",
+            "x": 58,
+            "y": 110,
+            "flip": true
+          },
+          {
+            "sprite": "sheep",
+            "clip": "graze",
+            "x": 34,
+            "y": 112
+          },
+          {
+            "sprite": "sheep",
+            "clip": "graze",
+            "x": 80,
+            "y": 114,
+            "flip": true
+          }
+        ]
+      },
+      "text": {
+        "type": "dialogue",
+        "character": "angel",
+        "body": "Đừng sợ! Tôi báo cho các anh một tin rất vui, tin vui cho cả toàn dân."
+      }
+    },
+    {
+      "verse": "Lc 2,11",
+      "scene": {
+        "type": "chibi",
+        "background": "field_night",
+        "actors": [
+          {
+            "sprite": "glory",
+            "clip": "shine",
+            "x": 45,
+            "y": 82
+          },
+          {
+            "sprite": "angel",
+            "clip": "hover",
+            "x": 45,
+            "y": 84,
+            "character": "angel"
+          },
+          {
+            "sprite": "kneeling_shepherd_elder",
+            "clip": "pray",
+            "x": 18,
+            "y": 98
+          },
+          {
+            "sprite": "kneeling_shepherd",
+            "clip": "pray",
+            "x": 70,
+            "y": 98
+          },
+          {
+            "sprite": "kneeling_shepherd_boy",
+            "clip": "pray",
+            "x": 46,
+            "y": 108
+          },
+          {
+            "sprite": "sheep",
+            "clip": "graze",
+            "x": 78,
+            "y": 116,
+            "flip": true
+          }
+        ]
+      },
+      "text": {
+        "type": "dialogue",
+        "character": "angel",
+        "body": "Hôm nay, trong thành vua Đa-vít, Đấng Cứu Độ đã sinh ra cho các anh. Người là Đấng Ki-tô, là Đức Chúa."
+      }
+    },
+    {
+      "verse": "Lc 2,12",
+      "scene": {
+        "type": "chibi",
+        "background": "field_night",
+        "actors": [
+          {
+            "sprite": "glory",
+            "clip": "shine",
+            "x": 45,
+            "y": 82
+          },
+          {
+            "sprite": "angel",
+            "clip": "point",
+            "x": 45,
+            "y": 84,
+            "character": "angel"
+          },
+          {
+            "sprite": "shepherd_elder",
+            "clip": "idle",
+            "x": 16,
+            "y": 96
+          },
+          {
+            "sprite": "shepherd",
+            "clip": "idle",
+            "x": 70,
+            "y": 92,
+            "flip": true
+          },
+          {
+            "sprite": "shepherd_boy",
+            "clip": "idle",
+            "x": 58,
+            "y": 110,
+            "flip": true
+          },
+          {
+            "sprite": "sheep",
+            "clip": "graze",
+            "x": 34,
+            "y": 112
+          },
+          {
+            "sprite": "sheep",
+            "clip": "graze",
+            "x": 80,
+            "y": 114,
+            "flip": true
+          }
+        ]
+      },
+      "text": {
+        "type": "dialogue",
+        "character": "angel",
+        "body": "Đây là dấu cho các anh nhận ra Người: một bé sơ sinh quấn tã, nằm trong máng cỏ."
+      }
+    },
+    {
+      "verse": "Lc 2,13",
+      "scene": {
+        "type": "panorama",
+        "sprite": "angel_host",
+        "clip": "loop"
+      },
+      "text": {
+        "type": "narration",
+        "body": "Bỗng đông vô kể các thiên thần đến cùng thiên thần ấy, cất tiếng ngợi khen Thiên Chúa."
+      }
+    },
+    {
+      "verse": "Lc 2,14",
+      "scene": {
+        "type": "panorama",
+        "sprite": "angel_song",
+        "clip": "loop"
+      },
+      "text": {
+        "type": "dialogue",
+        "character": "angels",
+        "body": "Vinh quang thuộc về Thiên Chúa trên trời cao! Dưới đất, bình an cho những người Chúa yêu thương!"
+      }
+    },
+    {
+      "verse": "Lc 2,15",
+      "scene": {
+        "type": "chibi",
+        "background": "field_night",
+        "actors": [
+          {
+            "sprite": "sheep",
+            "clip": "graze",
+            "x": 12,
+            "y": 82
+          },
+          {
+            "sprite": "sheep",
+            "clip": "graze",
+            "x": 20,
+            "y": 104
+          },
+          {
+            "sprite": "sheep",
+            "clip": "graze",
+            "x": 78,
+            "y": 110,
+            "flip": true
+          },
+          {
+            "sprite": "campfire",
+            "clip": "burn",
+            "x": 46,
+            "y": 88
+          },
+          {
+            "sprite": "shepherd_elder",
+            "clip": "point",
+            "x": 26,
+            "y": 84
+          },
+          {
+            "sprite": "shepherd",
+            "clip": "idle",
+            "x": 66,
+            "y": 86,
+            "flip": true
+          },
+          {
+            "sprite": "shepherd_boy",
+            "clip": "arms_up",
+            "x": 50,
+            "y": 106
+          }
+        ]
+      },
+      "text": {
+        "type": "narration",
+        "body": "Rồi các thiên thần từ biệt họ mà về trời. Những người chăn chiên liền rủ nhau lên đường."
+      }
+    },
+    {
+      "verse": "Lc 2,15",
+      "scene": {
+        "type": "chibi",
+        "background": "field_night",
+        "actors": [
+          {
+            "sprite": "sheep",
+            "clip": "graze",
+            "x": 14,
+            "y": 104
+          },
+          {
+            "sprite": "sheep",
+            "clip": "graze",
+            "x": 78,
+            "y": 110,
+            "flip": true
+          },
+          {
+            "sprite": "campfire",
+            "clip": "burn",
+            "x": 38,
+            "y": 94
+          },
+          {
+            "sprite": "shepherd_elder",
+            "clip": "idle",
+            "x": 20,
+            "y": 86
+          },
+          {
+            "sprite": "shepherd",
+            "clip": "point",
+            "x": 56,
+            "y": 80,
+            "character": "shepherd"
+          },
+          {
+            "sprite": "shepherd_boy",
+            "clip": "idle",
+            "x": 60,
+            "y": 106
+          }
+        ]
+      },
+      "text": {
+        "type": "dialogue",
+        "character": "shepherd",
+        "body": "Nào, mình sang Bê-lem đi! Mình đến xem chuyện vừa xảy ra, chuyện Chúa đã cho mình biết."
+      }
+    },
+    {
+      "verse": "Lc 2,16",
+      "scene": {
+        "type": "chibi",
+        "background": "cave_night",
+        "actors": [
+          {
+            "sprite": "ox",
+            "clip": "rest",
+            "x": 26,
+            "y": 66
+          },
+          {
+            "sprite": "donkey",
+            "clip": "stand",
+            "x": 64,
+            "y": 66,
+            "flip": true
+          },
+          {
+            "sprite": "mary_kneeling",
+            "clip": "idle",
+            "x": 21,
+            "y": 86
+          },
+          {
+            "sprite": "joseph",
+            "clip": "idle",
+            "x": 69,
+            "y": 84,
+            "flip": true
+          },
+          {
+            "sprite": "manger",
+            "clip": "glow",
+            "x": 46,
+            "y": 90
+          },
+          {
+            "sprite": "kneeling_shepherd_elder",
+            "clip": "pray",
+            "x": 20,
+            "y": 112
+          },
+          {
+            "sprite": "kneeling_shepherd",
+            "clip": "bow",
+            "x": 68,
+            "y": 112
+          },
+          {
+            "sprite": "kneeling_shepherd_boy",
+            "clip": "pray",
+            "x": 45,
+            "y": 114
+          }
+        ]
+      },
+      "text": {
+        "type": "narration",
+        "body": "Họ vội vã lên đường. Đến nơi, họ gặp bà Ma-ri-a, ông Giu-se và Hài Nhi nằm trong máng cỏ."
+      }
+    },
+    {
+      "verse": "Lc 2,17-18",
+      "scene": {
+        "type": "chibi",
+        "background": "cave_night",
+        "actors": [
+          {
+            "sprite": "mary_kneeling",
+            "clip": "idle",
+            "x": 18,
+            "y": 78
+          },
+          {
+            "sprite": "joseph",
+            "clip": "idle",
+            "x": 70,
+            "y": 74,
+            "flip": true
+          },
+          {
+            "sprite": "manger",
+            "clip": "glow",
+            "x": 44,
+            "y": 82
+          },
+          {
+            "sprite": "shepherd",
+            "clip": "point",
+            "x": 26,
+            "y": 104
+          },
+          {
+            "sprite": "shepherd_boy",
+            "clip": "arms_up",
+            "x": 14,
+            "y": 112
+          },
+          {
+            "sprite": "israelite_woman",
+            "clip": "idle",
+            "x": 50,
+            "y": 106,
+            "flip": true
+          },
+          {
+            "sprite": "israelite_man",
+            "clip": "arms_up",
+            "x": 68,
+            "y": 102,
+            "flip": true
+          },
+          {
+            "sprite": "israelite_child",
+            "clip": "idle",
+            "x": 62,
+            "y": 114,
+            "flip": true
+          }
+        ]
+      },
+      "text": {
+        "type": "narration",
+        "body": "Thấy vậy, họ kể lại những điều đã nghe nói về Hài Nhi. Ai nghe cũng ngạc nhiên."
+      }
+    },
+    {
+      "verse": "Lc 2,19",
+      "scene": {
+        "type": "chibi",
+        "background": "cave_night",
+        "actors": [
+          {
+            "sprite": "ox",
+            "clip": "rest",
+            "x": 26,
+            "y": 66
+          },
+          {
+            "sprite": "mary_kneeling",
+            "clip": "ponder",
+            "x": 28,
+            "y": 90
+          },
+          {
+            "sprite": "manger",
+            "clip": "glow",
+            "x": 54,
+            "y": 94
+          }
+        ]
+      },
+      "text": {
+        "type": "narration",
+        "body": "Còn bà Ma-ri-a thì ghi nhớ tất cả những điều ấy và ngẫm nghĩ trong lòng."
+      }
+    },
+    {
+      "verse": "Lc 2,20",
+      "scene": {
+        "type": "panorama",
+        "sprite": "shepherds_return",
+        "clip": "loop"
+      },
+      "text": {
+        "type": "narration",
+        "body": "Những người chăn chiên ra về, vừa đi vừa ca ngợi Thiên Chúa. Mọi điều họ nghe và thấy đều đúng như đã được báo."
+      }
+    }
+  ]
+}
