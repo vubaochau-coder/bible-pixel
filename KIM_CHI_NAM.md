@@ -1,6 +1,6 @@
 # Kim chỉ nam dự án
 
-**Phiên bản:** 1.17.0 · **Ngày:** 2027-01-02 · **Trạng thái:** đã duyệt
+**Phiên bản:** 1.19.0 · **Ngày:** 2027-01-02 · **Trạng thái:** đã duyệt
 
 File này là nguồn quyết định duy nhất của dự án. Code và tài liệu khác mâu thuẫn với nó thì file này đúng, hoặc phải sửa file này trước.
 
@@ -369,4 +369,6 @@ Ba file dùng chung:
 | D-34 | 1.16.0 | 2026-12-30 | "A-đam và E-và" bỏ ý người vợ thèm muốn chồng và chồng thống trị vợ (St 3,16) | Khó hiểu với trẻ 6–10 tuổi | Chủ dự án |
 | D-35 | 1.17.0 | 2027-01-02 | Thiên thần được vẽ thành nhân vật, có tên và avatar khi nói; không dùng khung lời Thiên Chúa | Thiên thần báo tin cho những người chăn chiên (Lc 2,10-14); trước đó `character` chỉ dành cho người và con vật biết nói | Chủ dự án |
 | D-36 | 1.17.0 | 2027-01-02 | "Chúa Giáng Sinh" bỏ câu Lc 2,2 và tên hai miền ở Lc 2,4; thêm câu cho biết Hài Nhi là Chúa Giê-su; kể chuyện nhà trọ hết chỗ (cuối câu 2,7) trước lúc sinh; hang đá, bò và lừa chỉ có trong tranh | Bớt tên riêng khó nhớ; trẻ cần biết ngay Hài Nhi là ai (trong Lu-ca, đến 2,21 mới đặt tên); nhà trọ hết chỗ kể sớm thì liền mạch hơn; Lu-ca chỉ nhắc máng cỏ và nhà trọ | Chủ dự án |
-| D-39 | 1.17.0 | 2027-01-02 | Vẽ vòng thánh cho Chúa Giê-su, bà Ma-ri-a và ông Giu-se ở mọi truyện | Theo tranh Công giáo quen thuộc, trẻ nhận ra Thánh Gia ngay | Chủ dự án |
+| D-37 | 1.18.0 | 2027-01-02 | "Con tàu Nô-ê" bỏ lệnh cấm ăn thịt còn máu và luật đền mạng (St 9,4-6) | Khó với trẻ 6–10 tuổi | Chủ dự án (duyệt lời kể) |
+| D-38 | 1.18.0 | 2027-01-02 | Đoạn nước lụt nói rõ mọi loài trên cạn đều chết nhưng chỉ trong một câu; tranh chỉ có tàu, mưa và nước, không vẽ người hay vật bị chìm | Áp dụng mục 3.7: kể nhẹ mà không đổi nội dung | Chủ dự án (duyệt lời kể) |
+| D-39 | 1.19.0 | 2027-01-02 | Vẽ vòng thánh cho Chúa Giê-su, bà Ma-ri-a và ông Giu-se ở mọi truyện | Theo tranh Công giáo quen thuộc, trẻ nhận ra Thánh Gia ngay | Chủ dự án |

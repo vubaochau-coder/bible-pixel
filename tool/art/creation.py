@@ -271,13 +271,15 @@ class Stamp:
 
 
 def legs(s, xs, y0, y1, colour, w=3):
+    """Chân thú. Các con thú có [apart]: bốn chân dồn về hai đầu thân, chừa khoảng trống ở giữa."""
     for x in xs:
         s.line([(x, y0), (x, y1)], colour, w)
 
 
-def elephant(n):
+def elephant(n, apart=False):
     s = Stamp(62, 50); g = '5a5a74 7a7c92 9a9eb0 bcc2cc'
-    legs(s, (20, 36), 34, 47, '6a6a82', 6); legs(s, (14, 30), 34, 47, '8a8ca2', 6)
+    legs(s, (18, 30) if apart else (20, 36), 34, 47, '6a6a82', 6)
+    legs(s, (13, 35) if apart else (14, 30), 34, 47, '8a8ca2', 6)
     s.oval(25, 26, 17, 13, g)
     s.line([(8, 24), (5, 33)], '6a6a82', 2)
     s.poly([(47, 20 + n), (54, 22 + n), (55, 34 + n), (52, 42 + n), (48, 41 + n), (50, 34 + n), (46, 28 + n)], g, .55)
@@ -288,9 +290,10 @@ def elephant(n):
     return s
 
 
-def lion(n):
+def lion(n, apart=False):
     s = Stamp(48, 36); g = 'b87838 d89a4c f0be6c'
-    legs(s, (17, 33), 22, 33, 'b87838', 3); legs(s, (12, 29), 22, 33, 'd89a4c', 3)
+    legs(s, (13, 27) if apart else (17, 33), 22, 33, 'b87838', 3)
+    legs(s, (10, 30) if apart else (12, 29), 22, 33, 'd89a4c', 3)
     s.line([(8, 19), (4, 14), (3, 8)], 'd89a4c', 2); s.oval(3, 7, 2, 2.5, '7a4428 9a5a30')
     s.oval(20, 20, 13, 7, g)
     s.oval(33, 14 + n, 10, 11, '7a3c24 9a5230 c07038')
@@ -300,9 +303,10 @@ def lion(n):
     return s
 
 
-def deer(n):
+def deer(n, apart=False):
     s = Stamp(36, 42); g = '9a5c34 bc7c48 dca268'
-    legs(s, (13, 24), 28, 39, '8a5030', 2); legs(s, (9, 21), 28, 39, 'bc7c48', 2)
+    legs(s, (11, 21) if apart else (13, 24), 28, 39, '8a5030', 2)
+    legs(s, (9, 23) if apart else (9, 21), 28, 39, 'bc7c48', 2)
     s.oval(16, 25, 10, 6, g); s.oval(6, 22, 2, 2, 'fff0d8 fff0d8')
     s.poly([(20, 24), (24, 12 + n), (28, 12 + n), (26, 27)], g, .6)
     s.oval(28, 12 + n, 5, 3.4, g)
@@ -314,9 +318,10 @@ def deer(n):
     return s
 
 
-def cow(n):
+def cow(n, apart=False):
     s = Stamp(50, 36); g = 'd8ccc0 f0e8dc fffaf0'
-    legs(s, (16, 32), 23, 33, 'c8b8ac', 3); legs(s, (11, 28), 23, 33, 'f0e8dc', 3)
+    legs(s, (12, 28) if apart else (16, 32), 23, 33, 'c8b8ac', 3)
+    legs(s, (9, 31) if apart else (11, 28), 23, 33, 'f0e8dc', 3)
     s.line([(6, 14), (4, 24)], 'd8ccc0'); s.oval(20, 18, 15, 8, g)
     s.oval(14, 15, 5, 4, '6a4434 7e5440'); s.oval(27, 20, 4, 4, '6a4434 7e5440')
     s.oval(38, 13 + n, 6, 6, '6a4434 7e5440 946650'); s.oval(41, 17 + n, 4, 3, 'e8a898 f8c8b8')
