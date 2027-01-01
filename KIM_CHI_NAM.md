@@ -63,7 +63,7 @@ Sách truyện Kinh Thánh bằng pixel art trên điện thoại: từ trang ch
 - Trên cùng một trang chibi, mọi thứ trong cảnh dùng chung một cỡ pixel.
 - Máy bật "giảm chuyển động" thì cảnh đứng yên ở khung hình đầu.
 - Một nhân vật giữ nguyên màu áo và dáng ở mọi truyện để trẻ nhận ra.
-- Chúa Giê-su, bà Ma-ri-a và ông Giu-se luôn có vòng thánh: một vành vàng tròn, rỗng ở giữa, nằm sau đầu và cân giữa đầu. Thiên thần có vầng sáng dẹt trên đầu. Các nhân vật khác không có. `[CHỐT]`
+- Chúa Giê-su, bà Ma-ri-a và ông Giu-se luôn có vòng thánh: một vành vàng tròn, rỗng ở giữa, nằm sau đầu, cân theo chiều ngang và tâm hơi cao hơn giữa đầu. Thiên thần có vầng sáng dẹt trên đầu. Các nhân vật khác không có. `[CHỐT]`
 
 ## 3. Nội dung
 

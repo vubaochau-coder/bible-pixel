@@ -80,7 +80,7 @@ def mary_kneeling():
             a = np.zeros((24, 24, 4), np.uint8)
             shadow(a, 11, 9, 2)
             over(a, sprite(rows + SKIRT, MARY, 24, 24, 4, 4), 0, 0)
-            frames.append(nimbus(a, 10.5, 9.5 + bob, 7.5))
+            frames.append(nimbus(np.pad(a, ((8, 0), (0, 0), (0, 0))), 10.5, 15.5 + bob, 7.5))  # khung cao 32 để đủ chỗ cho vòng thánh
     return frames
 
 
@@ -136,7 +136,7 @@ def mary_donkey(t, riding=True):
     for i, row in VEIL.items():
         rider[i] = row
     over(a, sprite(rider + SEATED, MARY, 48, 48), 8, 15 - lift)
-    return nimbus(a, 14.5, 20.5 - lift, 7.5)
+    return nimbus(a, 14.5, 18.5 - lift, 7.5)
 
 
 # ---------- Máng cỏ, bò, đống lửa ----------
@@ -168,7 +168,7 @@ def manger(t):
         b.dot(13, py, INK)
     b.dot(15, 12, 'c8605c')
     s.outline()
-    over(a, s.a, 0, 0); over(nimbus(a, 11.5, 11.5, 6.5), b.a, 0, 0)
+    over(a, s.a, 0, 0); over(nimbus(a, 11.5, 10.5, 6.5), b.a, 0, 0)
     for i in range(12):  # cọng cỏ trước mặt
         px = 8 + i * 2
         stroke(a, (px, 18), (px + (i % 3) - 1, 16), ('f4d468', 'd8a840')[i % 2])
@@ -641,9 +641,9 @@ def holy_night(t):
     n = int(t > 3)
     glow(c, 92, 190, 34 + 1.5 * math.sin(ph), 'f8d484 fff0b0 fffbe0', 1.1)
     big_ox(n).on(c, 70, 194); big_donkey(1 - n).on(c, 115, 208)
-    big_nimbus(c, 132.5, 159.5 + n, 15); big_nimbus(c, 52.5, 180.5 - n, 15)
+    big_nimbus(c, 132.5, 155.5 + n, 15); big_nimbus(c, 52.5, 176.5 - n, 15)
     big_joseph(n).on(c, 133, 219); big_mary(1 - n).on(c, 56, 220)
-    big_nimbus(c, 78.5, 190.5, 10); big_manger().on(c, 92, 221)
+    big_nimbus(c, 78.5, 188.5, 10); big_manger().on(c, 92, 221)
     # Khung gỗ dựng ở cửa hang, vẽ sau cùng nên đứng trước mọi người.
     for x in (29, 155):
         c.line([(x, 118), (x, 225)], INK, 8); c.line([(x, 118), (x, 224)], '4c3440', 5); c.line([(x + (1 if x < cx else -1), 118), (x + (1 if x < cx else -1), 224)], '94603c', 2)
@@ -924,7 +924,7 @@ if __name__ == '__main__':
     for name, draw in {'city_square_day': city, 'hill_road_day': road, 'nazareth_day': nazareth, 'bethlehem_dusk': bethlehem,
                        'cave_night': cave, 'field_night': field}.items():
         save(f'backgrounds/{name}', [draw()])
-    save('characters/joseph', [nimbus(np.pad(a, ((8, 0), (0, 0), (0, 0))), 10.5, 15.5 + i % 2, 7.5) for i, a in enumerate(people(JOSEPH))])  # khung cao 32 để đủ chỗ cho vòng thánh
+    save('characters/joseph', [nimbus(np.pad(a, ((8, 0), (0, 0), (0, 0))), 10.5, 13.5 + i % 2, 7.5) for i, a in enumerate(people(JOSEPH))])  # khung cao 32 để đủ chỗ cho vòng thánh
     save('characters/mary_kneeling', mary_kneeling())
     save('characters/mary_donkey', [mary_donkey(t) for t in range(4)])
     save('characters/donkey_saddled', [mary_donkey(0, False)])
