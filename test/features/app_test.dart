@@ -34,10 +34,14 @@ void main() {
     await settle(tester);
   }
 
-  /// Mở app rồi vào danh sách Cựu Ước.
-  Future<void> open(WidgetTester tester, AssetBundle bundle) async {
+  /// Mở app rồi vào danh sách của một phần, mặc định là Cựu Ước.
+  Future<void> open(
+    WidgetTester tester,
+    AssetBundle bundle, [
+    String testament = Strings.oldTestament,
+  ]) async {
     await openHome(tester, bundle);
-    await tester.tap(find.text(Strings.oldTestament));
+    await tester.tap(find.text(testament));
     await settle(tester);
   }
 
@@ -251,10 +255,11 @@ void main() {
       expect(find.text(Strings.storyLoadFailed), findsOne);
     });
 
-    for (final (title, lastLine) in [
-      ('Bảy ngày sáng tạo', 'Trời đất đã hoàn thành.'),
-      ('A-đam và E-và', 'Ở phía đông khu vườn'),
-      ('Bụi gai bốc cháy', 'Ta sẽ ở với con.'),
+    for (final (title, lastLine, testament) in [
+      ('Bảy ngày sáng tạo', 'Trời đất đã hoàn thành.', Strings.oldTestament),
+      ('A-đam và E-và', 'Ở phía đông khu vườn', Strings.oldTestament),
+      ('Bụi gai bốc cháy', 'Ta sẽ ở với con.', Strings.oldTestament),
+      ('Chúa Giáng Sinh', 'Những người chăn chiên ra về', Strings.newTestament),
     ]) {
       testWidgets('"$title" đọc được trên màn hình nhỏ, chữ to', (
         tester,
@@ -265,7 +270,7 @@ void main() {
         tester.platformDispatcher.textScaleFactorTestValue = 2;
         addTearDown(tester.view.reset);
         addTearDown(tester.platformDispatcher.clearAllTestValues);
-        await open(tester, rootBundle);
+        await open(tester, rootBundle, testament);
         await openStory(tester, title);
         while (button(PixelIcon.next).evaluate().isNotEmpty) {
           await tapButton(tester, PixelIcon.next); // tràn khung là test lỗi

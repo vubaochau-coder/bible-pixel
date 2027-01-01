@@ -20,6 +20,18 @@
     "serpent": {
       "name": "Con rắn",
       "avatar": "serpent"
+    },
+    "angel": {
+      "name": "Thiên thần",
+      "avatar": "angel"
+    },
+    "angels": {
+      "name": "Các thiên thần",
+      "avatar": "angels"
+    },
+    "shepherd": {
+      "name": "Người chăn chiên",
+      "avatar": "shepherd"
     }
   }
 }
