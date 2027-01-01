@@ -658,6 +658,31 @@ def boarding(t):
     return c.a
 
 
+def gush(c, x, y, high, t, seed):
+    """Nước từ lòng đất trào lên: lõi bọt trắng, tia nước toả ra rồi rơi xuống thành vòng cung."""
+    r = np.random.RandomState(seed + 70); reach = high * .42
+    u = (y - Y) / high; side = (X - x) / reach
+    veil = .84 - u - .8 * np.abs(side) ** 2.4 + .05 * np.sin(X * 1.9 + seed)  # màn nước mỏng phía sau
+    c.paint((u > 0) & (veil > 0), '2c5674 4a7f9a 78aabf', veil * 1.1, .45)
+    jets = sorted((r.uniform(-1, 1) * r.uniform(.3, 1) for _ in range(46)), key=lambda v: -abs(v))
+    for v in jets:  # mỗi tia là một đường đạn đạo, từng vệt nước chạy dọc theo tia
+        top = high * (1 - .45 * abs(v)) * r.uniform(.72, 1.04); start = r.rand()
+        colours = ('5a8fa8', '86b8cc', 'b4d8e4') if abs(v) > .45 else ('9cc8d8', 'cce6ee', 'f2fafc')
+        for z in np.linspace(0, 1, 90):
+            wave = (z * 3 - t / N * 2 + start) % 1
+            if wave < .62 + .3 * (z < .3):
+                c.px(x + v * reach * z * 1.15, y - 4 * top * z * (1 - z), colours[2 if wave > .42 else 1 if wave > .2 else 0])
+    core = np.abs(X - x) / (2.2 + 2.6 * np.clip(u, 0, 1))
+    c.paint((u > 0) & (u < .74 + .08 * np.sin(X * 2.1 + phase(t))) & (core < 1), '86b8cc b4d8e4 e4f2f6 ffffff', 1 - core * .6 + np.sin(Y * .5 + phase(t) * 2 + X * 1.3) * .2)
+    for _ in range(int(high * .5)):  # bụi nước
+        z = (r.rand() + t / N) % 1; v = r.uniform(-1.3, 1.3)
+        c.px(x + v * reach * z, y - high * (1.1 * z * (1 - z) * 4) * r.uniform(.8, 1), 'e4f2f6')
+    for dx, wide in ((0, reach * .62), (-reach * .8, 6), (reach * .8, 6)):  # chỗ nước rơi xuống tung bọt
+        foam = ((X - x - dx) / wide) ** 2 + ((Y - y) / 3.2) ** 2
+        c.paint(foam < 1 + .35 * np.sin(X * 1.4 + phase(t) + dx), '78aabf b4d8e4 f2fafc', 1 - foam * .6 + np.sin(X * .9 - phase(t)) * .2)
+    splash(c, x, y + 2, reach * 1.2, t, 'e4f2f6')
+
+
 def first_rain(t):
     """Trang 16: mưa trút xuống, nước phun lên từ lòng đất."""
     c = C(); th = STORM; ph = phase(t)
@@ -669,16 +694,8 @@ def first_rain(t):
     c.paint(Y > flood, th['sea'], .75 - (Y - flood) / 120 + np.sin(X * .25 + Y * .8 - ph) * .14)
     c.paint(np.abs(Y - flood) < 1, th['foam'], .5)
     swells(c, th, t, 170, 6, 2.4, .5)
-    for i, (x, y, hgt) in enumerate(((22, 190, 62), (160, 186, 54), (58, 222, 74), (134, 226, 66))):  # cột nước
-        q = hgt * (1 + .07 * math.sin(ph + i * 2)); u = (y - Y) / q
-        wd = 4 + 2.5 * np.clip(1 - u, 0, 1) + 9 * np.clip(u - .72, 0, 1) * 2.2
-        d = np.abs(X - x - np.sin(u * 7 - ph + i)) / wd
-        c.paint((u > 0) & (u < 1 - .1 * np.sin(X * 1.7 + ph) ** 2) & (d < 1), '345f80 5a8aa0 9cc4d4 e4f2f6', .95 - d * .7 + np.sin(Y * .6 + ph * 2 + X) * .15)
-        r = np.random.RandomState(i)
-        for _ in range(26):
-            z = (r.rand() + t / N) % 1; side = r.uniform(-1, 1)
-            c.px(x + side * (6 + z * 16), y - q + 4 - 16 * z * (1 - z) * 2 + z * z * 34, 'e4f2f6')
-        splash(c, x, y + 1, 13, t, 'e4f2f6')
+    for i, (x, y, hgt) in enumerate(((20, 192, 58), (164, 198, 66), (58, 226, 46), (122, 232, 38))):
+        gush(c, x, y, hgt, t, i)
     rain(c, t, 200)
     return c.a
 
