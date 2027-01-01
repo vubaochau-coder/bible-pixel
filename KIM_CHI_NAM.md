@@ -1,6 +1,6 @@
 # Kim chỉ nam dự án
 
-**Phiên bản:** 1.16.0 · **Ngày:** 2026-12-30 · **Trạng thái:** đã duyệt
+**Phiên bản:** 1.18.0 · **Ngày:** 2027-01-02 · **Trạng thái:** đã duyệt
 
 File này là nguồn quyết định duy nhất của dự án. Code và tài liệu khác mâu thuẫn với nó thì file này đúng, hoặc phải sửa file này trước.
 
@@ -366,3 +366,5 @@ Ba file dùng chung:
 | D-32 | 1.15.0 | 2026-12-30 | Dãy ô chỉ trang luôn nằm một hàng, truyện dài thì ô thu nhỏ | Từ D-31 truyện không giới hạn số trang; "Bảy ngày sáng tạo" có 17 trang làm dãy ô xuống hai hàng | Chủ dự án (nêu vấn đề), Claude (cách làm) |
 | D-33 | 1.16.0 | 2026-12-30 | Con vật biết nói trong câu chuyện cũng có tên và avatar trong khung hội thoại | Con rắn nói chuyện với E-và (St 3,1-5); trước đó `character` chỉ dành cho người | Chủ dự án |
 | D-34 | 1.16.0 | 2026-12-30 | "A-đam và E-và" bỏ ý người vợ thèm muốn chồng và chồng thống trị vợ (St 3,16) | Khó hiểu với trẻ 6–10 tuổi | Chủ dự án |
+| D-37 | 1.18.0 | 2027-01-02 | "Con tàu Nô-ê" bỏ lệnh cấm ăn thịt còn máu và luật đền mạng (St 9,4-6) | Khó với trẻ 6–10 tuổi | Chủ dự án (duyệt lời kể) |
+| D-38 | 1.18.0 | 2027-01-02 | Đoạn nước lụt nói rõ mọi loài trên cạn đều chết nhưng chỉ trong một câu; tranh chỉ có tàu, mưa và nước, không vẽ người hay vật bị chìm | Áp dụng mục 3.7: kể nhẹ mà không đổi nội dung | Chủ dự án (duyệt lời kể) |

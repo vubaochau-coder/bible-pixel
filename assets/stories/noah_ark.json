@@ -1,0 +1,1547 @@
+{
+  "schemaVersion": 2,
+  "id": "noah_ark",
+  "title": "Con tàu Nô-ê",
+  "reference": "Sáng Thế 6,5 – 9,17",
+  "pages": [
+    {
+      "verse": "St 6,1.5-6",
+      "scene": {
+        "type": "chibi",
+        "background": "old_town",
+        "actors": [
+          {
+            "sprite": "townsman",
+            "clip": "arms_up",
+            "x": 30,
+            "y": 70
+          },
+          {
+            "sprite": "townsman_2",
+            "clip": "point",
+            "x": 48,
+            "y": 71,
+            "flip": true
+          },
+          {
+            "sprite": "townswoman",
+            "clip": "idle",
+            "x": 72,
+            "y": 66,
+            "flip": true
+          },
+          {
+            "sprite": "townsman_2",
+            "clip": "arms_up",
+            "x": 24,
+            "y": 102
+          },
+          {
+            "sprite": "townsman",
+            "clip": "point",
+            "x": 46,
+            "y": 104,
+            "flip": true
+          },
+          {
+            "sprite": "townswoman",
+            "clip": "walk",
+            "x": 70,
+            "y": 98
+          }
+        ]
+      },
+      "text": {
+        "type": "narration",
+        "title": "Con tàu Nô-ê",
+        "body": "Loài người ngày càng đông, nhưng lòng họ lúc nào cũng nghĩ điều ác. Thiên Chúa rất buồn, và tiếc vì đã dựng nên họ."
+      }
+    },
+    {
+      "verse": "St 6,7",
+      "scene": {
+        "type": "chibi",
+        "background": "old_town",
+        "actors": [
+          {
+            "sprite": "townsman",
+            "clip": "arms_up",
+            "x": 30,
+            "y": 70
+          },
+          {
+            "sprite": "townsman_2",
+            "clip": "point",
+            "x": 48,
+            "y": 71,
+            "flip": true
+          },
+          {
+            "sprite": "townswoman",
+            "clip": "idle",
+            "x": 72,
+            "y": 66,
+            "flip": true
+          },
+          {
+            "sprite": "townsman_2",
+            "clip": "arms_up",
+            "x": 24,
+            "y": 102
+          },
+          {
+            "sprite": "townsman",
+            "clip": "point",
+            "x": 46,
+            "y": 104,
+            "flip": true
+          },
+          {
+            "sprite": "townswoman",
+            "clip": "walk",
+            "x": 70,
+            "y": 98
+          },
+          {
+            "sprite": "divine_light",
+            "clip": "shine",
+            "x": 45,
+            "y": 88
+          }
+        ]
+      },
+      "text": {
+        "type": "divine",
+        "body": "Ta sẽ xóa khỏi mặt đất con người Ta đã dựng nên, cùng thú vật và chim trời. Ta tiếc vì đã làm ra chúng."
+      }
+    },
+    {
+      "verse": "St 6,8-10",
+      "scene": {
+        "type": "chibi",
+        "background": "noah_field",
+        "actors": [
+          {
+            "sprite": "tent",
+            "clip": "still",
+            "x": 20,
+            "y": 66
+          },
+          {
+            "sprite": "noah",
+            "clip": "idle",
+            "x": 46,
+            "y": 76
+          },
+          {
+            "sprite": "noah_wife",
+            "clip": "idle",
+            "x": 66,
+            "y": 78,
+            "flip": true
+          },
+          {
+            "sprite": "shem",
+            "clip": "idle",
+            "x": 24,
+            "y": 96
+          },
+          {
+            "sprite": "ham",
+            "clip": "idle",
+            "x": 44,
+            "y": 104
+          },
+          {
+            "sprite": "japheth",
+            "clip": "idle",
+            "x": 66,
+            "y": 100,
+            "flip": true
+          },
+          {
+            "sprite": "sheep",
+            "clip": "graze",
+            "x": 78,
+            "y": 116
+          }
+        ]
+      },
+      "text": {
+        "type": "narration",
+        "body": "Nhưng Nô-ê thì đẹp lòng Thiên Chúa. Ông sống ngay lành, luôn bước đi với Người. Ông có ba con trai: Sêm, Kham và Gia-phét."
+      }
+    },
+    {
+      "verse": "St 6,11-13",
+      "scene": {
+        "type": "chibi",
+        "background": "noah_field",
+        "actors": [
+          {
+            "sprite": "tent",
+            "clip": "still",
+            "x": 20,
+            "y": 66
+          },
+          {
+            "sprite": "noah",
+            "clip": "idle",
+            "x": 46,
+            "y": 86
+          },
+          {
+            "sprite": "sheep",
+            "clip": "graze",
+            "x": 74,
+            "y": 102
+          },
+          {
+            "sprite": "divine_light",
+            "clip": "shine",
+            "x": 46,
+            "y": 89
+          }
+        ]
+      },
+      "text": {
+        "type": "divine",
+        "body": "Nô-ê, mặt đất đầy bạo lực vì con người. Ta đã quyết định chấm dứt tất cả, cùng với mặt đất này."
+      }
+    },
+    {
+      "verse": "St 6,14",
+      "scene": {
+        "type": "chibi",
+        "background": "noah_field",
+        "actors": [
+          {
+            "sprite": "logs",
+            "clip": "still",
+            "x": 18,
+            "y": 80
+          },
+          {
+            "sprite": "pitch_pot",
+            "clip": "boil",
+            "x": 72,
+            "y": 86
+          },
+          {
+            "sprite": "noah",
+            "clip": "idle",
+            "x": 47,
+            "y": 86
+          },
+          {
+            "sprite": "logs",
+            "clip": "still",
+            "x": 68,
+            "y": 112
+          },
+          {
+            "sprite": "divine_light",
+            "clip": "shine",
+            "x": 48,
+            "y": 89
+          }
+        ]
+      },
+      "text": {
+        "type": "divine",
+        "body": "Con hãy đóng một chiếc tàu bằng gỗ, chia thành nhiều ngăn, rồi trét nhựa thật kín cả trong lẫn ngoài."
+      }
+    },
+    {
+      "verse": "St 6,15-16",
+      "scene": {
+        "type": "chibi",
+        "background": "noah_field",
+        "actors": [
+          {
+            "sprite": "ark_vision",
+            "clip": "shine",
+            "x": 45,
+            "y": 66
+          },
+          {
+            "sprite": "noah",
+            "clip": "arms_up",
+            "x": 45,
+            "y": 98
+          },
+          {
+            "sprite": "logs",
+            "clip": "still",
+            "x": 18,
+            "y": 112
+          },
+          {
+            "sprite": "pitch_pot",
+            "clip": "boil",
+            "x": 74,
+            "y": 106
+          }
+        ]
+      },
+      "text": {
+        "type": "divine",
+        "body": "Tàu dài một trăm năm mươi mét, rộng hai mươi lăm, cao mười lăm. Hãy làm ba tầng, có mái che và cửa bên hông."
+      }
+    },
+    {
+      "verse": "St 6,17",
+      "scene": {
+        "type": "panorama",
+        "sprite": "noah_warning",
+        "clip": "loop"
+      },
+      "text": {
+        "type": "divine",
+        "body": "Ta sắp cho nước lụt tràn ngập mặt đất. Mọi loài có hơi thở trên mặt đất đều sẽ chết."
+      }
+    },
+    {
+      "verse": "St 6,18",
+      "scene": {
+        "type": "chibi",
+        "background": "noah_field",
+        "actors": [
+          {
+            "sprite": "noah",
+            "clip": "idle",
+            "x": 38,
+            "y": 80
+          },
+          {
+            "sprite": "noah_wife",
+            "clip": "idle",
+            "x": 56,
+            "y": 80,
+            "flip": true
+          },
+          {
+            "sprite": "shem",
+            "clip": "idle",
+            "x": 20,
+            "y": 90
+          },
+          {
+            "sprite": "shem_wife",
+            "clip": "idle",
+            "x": 16,
+            "y": 106
+          },
+          {
+            "sprite": "ham",
+            "clip": "idle",
+            "x": 38,
+            "y": 104
+          },
+          {
+            "sprite": "ham_wife",
+            "clip": "idle",
+            "x": 54,
+            "y": 106,
+            "flip": true
+          },
+          {
+            "sprite": "japheth",
+            "clip": "idle",
+            "x": 74,
+            "y": 90,
+            "flip": true
+          },
+          {
+            "sprite": "japheth_wife",
+            "clip": "idle",
+            "x": 74,
+            "y": 106,
+            "flip": true
+          },
+          {
+            "sprite": "divine_light",
+            "clip": "shine",
+            "x": 47,
+            "y": 83
+          }
+        ]
+      },
+      "text": {
+        "type": "divine",
+        "body": "Nhưng với con, Ta sẽ lập giao ước. Con hãy vào tàu, cùng với vợ, các con trai và các con dâu của con."
+      }
+    },
+    {
+      "verse": "St 6,19-21",
+      "scene": {
+        "type": "chibi",
+        "background": "noah_field",
+        "actors": [
+          {
+            "sprite": "giraffe",
+            "clip": "idle",
+            "x": 16,
+            "y": 72
+          },
+          {
+            "sprite": "giraffe",
+            "clip": "idle",
+            "x": 32,
+            "y": 70,
+            "flip": true
+          },
+          {
+            "sprite": "lion",
+            "clip": "idle",
+            "x": 62,
+            "y": 74
+          },
+          {
+            "sprite": "lion",
+            "clip": "idle",
+            "x": 78,
+            "y": 78,
+            "flip": true
+          },
+          {
+            "sprite": "noah",
+            "clip": "idle",
+            "x": 46,
+            "y": 90
+          },
+          {
+            "sprite": "deer",
+            "clip": "idle",
+            "x": 18,
+            "y": 98
+          },
+          {
+            "sprite": "deer",
+            "clip": "idle",
+            "x": 30,
+            "y": 106,
+            "flip": true
+          },
+          {
+            "sprite": "rabbit",
+            "clip": "idle",
+            "x": 46,
+            "y": 112
+          },
+          {
+            "sprite": "rabbit",
+            "clip": "idle",
+            "x": 58,
+            "y": 114,
+            "flip": true
+          },
+          {
+            "sprite": "tortoise",
+            "clip": "idle",
+            "x": 70,
+            "y": 100
+          },
+          {
+            "sprite": "tortoise",
+            "clip": "idle",
+            "x": 80,
+            "y": 106,
+            "flip": true
+          },
+          {
+            "sprite": "divine_light",
+            "clip": "shine",
+            "x": 46,
+            "y": 93
+          }
+        ]
+      },
+      "text": {
+        "type": "divine",
+        "body": "Mỗi loài vật, con hãy đưa lên tàu một đôi, đực và cái, để chúng được sống. Nhớ tích trữ thức ăn cho tất cả."
+      }
+    },
+    {
+      "verse": "St 6,22",
+      "scene": {
+        "type": "panorama",
+        "sprite": "noah_building",
+        "clip": "loop"
+      },
+      "text": {
+        "type": "narration",
+        "body": "Nô-ê bắt tay vào việc. Thiên Chúa dặn thế nào, ông làm đúng như thế."
+      }
+    },
+    {
+      "verse": "St 7,1",
+      "scene": {
+        "type": "chibi",
+        "background": "ark_side_open",
+        "actors": [
+          {
+            "sprite": "noah",
+            "clip": "idle",
+            "x": 44,
+            "y": 98
+          },
+          {
+            "sprite": "noah_wife",
+            "clip": "idle",
+            "x": 66,
+            "y": 98,
+            "flip": true
+          },
+          {
+            "sprite": "shem",
+            "clip": "idle",
+            "x": 20,
+            "y": 100
+          },
+          {
+            "sprite": "shem_wife",
+            "clip": "idle",
+            "x": 10,
+            "y": 114
+          },
+          {
+            "sprite": "ham",
+            "clip": "idle",
+            "x": 30,
+            "y": 116
+          },
+          {
+            "sprite": "ham_wife",
+            "clip": "idle",
+            "x": 48,
+            "y": 117
+          },
+          {
+            "sprite": "japheth",
+            "clip": "idle",
+            "x": 64,
+            "y": 116,
+            "flip": true
+          },
+          {
+            "sprite": "japheth_wife",
+            "clip": "idle",
+            "x": 79,
+            "y": 113,
+            "flip": true
+          },
+          {
+            "sprite": "divine_light",
+            "clip": "shine",
+            "x": 44,
+            "y": 101
+          }
+        ]
+      },
+      "text": {
+        "type": "divine",
+        "body": "Con hãy đưa cả nhà vào tàu. Giữa mọi người thời nay, Ta chỉ thấy con là người công chính."
+      }
+    },
+    {
+      "verse": "St 7,2-3",
+      "scene": {
+        "type": "chibi",
+        "background": "ark_side_open",
+        "actors": [
+          {
+            "sprite": "noah",
+            "clip": "idle",
+            "x": 44,
+            "y": 92
+          },
+          {
+            "sprite": "sheep",
+            "clip": "graze",
+            "x": 14,
+            "y": 92
+          },
+          {
+            "sprite": "sheep",
+            "clip": "graze",
+            "x": 28,
+            "y": 98,
+            "flip": true
+          },
+          {
+            "sprite": "sheep",
+            "clip": "graze",
+            "x": 12,
+            "y": 106
+          },
+          {
+            "sprite": "sheep",
+            "clip": "graze",
+            "x": 26,
+            "y": 112,
+            "flip": true
+          },
+          {
+            "sprite": "cow",
+            "clip": "idle",
+            "x": 66,
+            "y": 100
+          },
+          {
+            "sprite": "cow",
+            "clip": "idle",
+            "x": 78,
+            "y": 110,
+            "flip": true
+          },
+          {
+            "sprite": "dove",
+            "clip": "fly",
+            "x": 18,
+            "y": 62
+          },
+          {
+            "sprite": "dove",
+            "clip": "fly",
+            "x": 74,
+            "y": 58,
+            "flip": true
+          },
+          {
+            "sprite": "dove",
+            "clip": "fly",
+            "x": 74,
+            "y": 82,
+            "flip": true
+          },
+          {
+            "sprite": "divine_light",
+            "clip": "shine",
+            "x": 44,
+            "y": 95
+          }
+        ]
+      },
+      "text": {
+        "type": "divine",
+        "body": "Loài vật thanh sạch, con đem theo bảy đôi. Loài không thanh sạch, một đôi. Chim trời cũng bảy đôi, để giữ giống trên đất."
+      }
+    },
+    {
+      "verse": "St 7,4-5",
+      "scene": {
+        "type": "chibi",
+        "background": "ark_side_open",
+        "actors": [
+          {
+            "sprite": "logs",
+            "clip": "still",
+            "x": 74,
+            "y": 92
+          },
+          {
+            "sprite": "noah",
+            "clip": "idle",
+            "x": 44,
+            "y": 98
+          },
+          {
+            "sprite": "pitch_pot",
+            "clip": "boil",
+            "x": 16,
+            "y": 90
+          },
+          {
+            "sprite": "divine_light",
+            "clip": "shine",
+            "x": 44,
+            "y": 101
+          }
+        ]
+      },
+      "text": {
+        "type": "divine",
+        "body": "Bảy ngày nữa, Ta sẽ cho mưa suốt bốn mươi ngày bốn mươi đêm, xóa khỏi mặt đất mọi loài Ta đã làm ra."
+      }
+    },
+    {
+      "verse": "St 7,6-9",
+      "scene": {
+        "type": "panorama",
+        "sprite": "noah_boarding",
+        "clip": "loop"
+      },
+      "text": {
+        "type": "narration",
+        "body": "Năm ấy, Nô-ê sáu trăm tuổi. Ông cùng cả nhà lên tàu. Muông thú, chim chóc, loài bò sát cũng từng đôi kéo đến."
+      }
+    },
+    {
+      "verse": "St 7,13-16",
+      "scene": {
+        "type": "chibi",
+        "background": "ark_side_shut",
+        "actors": [
+          {
+            "sprite": "divine_light",
+            "clip": "shine",
+            "x": 45,
+            "y": 88
+          }
+        ]
+      },
+      "text": {
+        "type": "narration",
+        "body": "Khi tất cả đã vào trong, chính Thiên Chúa đóng cửa tàu lại."
+      }
+    },
+    {
+      "verse": "St 7,10-12",
+      "scene": {
+        "type": "panorama",
+        "sprite": "noah_rain",
+        "clip": "loop"
+      },
+      "text": {
+        "type": "narration",
+        "body": "Nước dưới lòng đất phun trào, bầu trời như vỡ ra. Mưa trút xuống suốt bốn mươi ngày bốn mươi đêm."
+      }
+    },
+    {
+      "verse": "St 7,17-18",
+      "scene": {
+        "type": "panorama",
+        "sprite": "noah_afloat",
+        "clip": "loop"
+      },
+      "text": {
+        "type": "narration",
+        "body": "Nước mỗi lúc một dâng, nhấc bổng con tàu lên khỏi mặt đất. Tàu trôi bồng bềnh giữa biển nước mênh mông."
+      }
+    },
+    {
+      "verse": "St 7,19-23",
+      "scene": {
+        "type": "panorama",
+        "sprite": "noah_covered",
+        "clip": "loop"
+      },
+      "text": {
+        "type": "narration",
+        "body": "Nước phủ kín cả những ngọn núi cao nhất. Mọi loài trên cạn đều chết, chỉ còn Nô-ê và những ai ở trên tàu."
+      }
+    },
+    {
+      "verse": "St 7,24; 8,1",
+      "scene": {
+        "type": "chibi",
+        "background": "ark_inside",
+        "actors": [
+          {
+            "sprite": "giraffe",
+            "clip": "idle",
+            "x": 16,
+            "y": 64
+          },
+          {
+            "sprite": "cow",
+            "clip": "idle",
+            "x": 36,
+            "y": 62
+          },
+          {
+            "sprite": "lion",
+            "clip": "idle",
+            "x": 58,
+            "y": 63
+          },
+          {
+            "sprite": "deer",
+            "clip": "idle",
+            "x": 78,
+            "y": 63,
+            "flip": true
+          },
+          {
+            "sprite": "stall_rail",
+            "clip": "still",
+            "x": 45,
+            "y": 69
+          },
+          {
+            "sprite": "noah",
+            "clip": "idle",
+            "x": 40,
+            "y": 88
+          },
+          {
+            "sprite": "noah_wife",
+            "clip": "idle",
+            "x": 58,
+            "y": 88,
+            "flip": true
+          },
+          {
+            "sprite": "japheth",
+            "clip": "idle",
+            "x": 22,
+            "y": 92
+          },
+          {
+            "sprite": "sheep",
+            "clip": "graze",
+            "x": 26,
+            "y": 110
+          },
+          {
+            "sprite": "rabbit",
+            "clip": "idle",
+            "x": 48,
+            "y": 108
+          },
+          {
+            "sprite": "japheth_wife",
+            "clip": "idle",
+            "x": 66,
+            "y": 104,
+            "flip": true
+          }
+        ]
+      },
+      "text": {
+        "type": "narration",
+        "body": "Suốt một trăm năm mươi ngày, khắp nơi toàn là nước. Nhưng Thiên Chúa nhớ đến Nô-ê và các loài vật ở với ông."
+      }
+    },
+    {
+      "verse": "St 8,1-3",
+      "scene": {
+        "type": "panorama",
+        "sprite": "noah_wind",
+        "clip": "loop"
+      },
+      "text": {
+        "type": "narration",
+        "body": "Thiên Chúa cho gió thổi qua mặt đất. Mưa tạnh, nước dưới lòng đất thôi phun lên, và nước lụt từ từ rút xuống."
+      }
+    },
+    {
+      "verse": "St 8,4-5",
+      "scene": {
+        "type": "panorama",
+        "sprite": "noah_ararat",
+        "clip": "loop"
+      },
+      "text": {
+        "type": "narration",
+        "body": "Con tàu dừng lại trên vùng núi A-ra-rát. Nước vẫn tiếp tục rút, rồi các đỉnh núi dần dần hiện ra."
+      }
+    },
+    {
+      "verse": "St 8,6-7",
+      "scene": {
+        "type": "chibi",
+        "background": "ark_window_sea",
+        "actors": [
+          {
+            "sprite": "raven",
+            "clip": "fly",
+            "x": 58,
+            "y": 34
+          },
+          {
+            "sprite": "noah",
+            "clip": "point",
+            "x": 34,
+            "y": 90
+          },
+          {
+            "sprite": "japheth",
+            "clip": "idle",
+            "x": 62,
+            "y": 98,
+            "flip": true
+          }
+        ]
+      },
+      "text": {
+        "type": "narration",
+        "body": "Bốn mươi ngày sau, Nô-ê mở cửa sổ, thả một con quạ. Nó cứ bay đi bay về cho đến khi đất khô."
+      }
+    },
+    {
+      "verse": "St 8,8-9",
+      "scene": {
+        "type": "chibi",
+        "background": "ark_window_sea",
+        "actors": [
+          {
+            "sprite": "noah",
+            "clip": "arms_up",
+            "x": 38,
+            "y": 92
+          },
+          {
+            "sprite": "dove",
+            "clip": "fly",
+            "x": 60,
+            "y": 76,
+            "flip": true
+          },
+          {
+            "sprite": "noah_wife",
+            "clip": "idle",
+            "x": 66,
+            "y": 104,
+            "flip": true
+          }
+        ]
+      },
+      "text": {
+        "type": "narration",
+        "body": "Ông lại thả một con bồ câu. Khắp nơi còn nước, chẳng có chỗ đậu, nó đành quay về. Ông đưa tay đón nó vào."
+      }
+    },
+    {
+      "verse": "St 8,10-11",
+      "scene": {
+        "type": "chibi",
+        "background": "ark_window_dusk",
+        "actors": [
+          {
+            "sprite": "noah",
+            "clip": "arms_up",
+            "x": 38,
+            "y": 92
+          },
+          {
+            "sprite": "dove_olive",
+            "clip": "fly",
+            "x": 62,
+            "y": 72,
+            "flip": true
+          },
+          {
+            "sprite": "noah_wife",
+            "clip": "idle",
+            "x": 66,
+            "y": 102,
+            "flip": true
+          },
+          {
+            "sprite": "shem",
+            "clip": "idle",
+            "x": 20,
+            "y": 104
+          }
+        ]
+      },
+      "text": {
+        "type": "narration",
+        "body": "Bảy ngày sau, ông thả bồ câu lần nữa. Chiều đến, nó bay về, mỏ ngậm một nhành ô-liu tươi! Nước đã rút rồi."
+      }
+    },
+    {
+      "verse": "St 8,12",
+      "scene": {
+        "type": "chibi",
+        "background": "ark_window_green",
+        "actors": [
+          {
+            "sprite": "dove",
+            "clip": "fly",
+            "x": 64,
+            "y": 30
+          },
+          {
+            "sprite": "noah",
+            "clip": "point",
+            "x": 34,
+            "y": 90
+          },
+          {
+            "sprite": "noah_wife",
+            "clip": "idle",
+            "x": 60,
+            "y": 98,
+            "flip": true
+          }
+        ]
+      },
+      "text": {
+        "type": "narration",
+        "body": "Ông đợi thêm bảy ngày, rồi lại thả bồ câu. Lần này, nó không trở về nữa."
+      }
+    },
+    {
+      "verse": "St 8,13-14",
+      "scene": {
+        "type": "panorama",
+        "sprite": "noah_roof_off",
+        "clip": "loop"
+      },
+      "text": {
+        "type": "narration",
+        "body": "Nô-ê dỡ mái tàu nhìn ra: mặt đất đã ráo nước! Gần hai tháng sau, đất khô hẳn."
+      }
+    },
+    {
+      "verse": "St 8,15-17",
+      "scene": {
+        "type": "chibi",
+        "background": "ark_inside",
+        "actors": [
+          {
+            "sprite": "giraffe",
+            "clip": "idle",
+            "x": 16,
+            "y": 64
+          },
+          {
+            "sprite": "cow",
+            "clip": "idle",
+            "x": 36,
+            "y": 62
+          },
+          {
+            "sprite": "lion",
+            "clip": "idle",
+            "x": 58,
+            "y": 63
+          },
+          {
+            "sprite": "deer",
+            "clip": "idle",
+            "x": 78,
+            "y": 63,
+            "flip": true
+          },
+          {
+            "sprite": "stall_rail",
+            "clip": "still",
+            "x": 45,
+            "y": 69
+          },
+          {
+            "sprite": "noah",
+            "clip": "idle",
+            "x": 44,
+            "y": 88
+          },
+          {
+            "sprite": "noah_wife",
+            "clip": "idle",
+            "x": 62,
+            "y": 90,
+            "flip": true
+          },
+          {
+            "sprite": "shem",
+            "clip": "idle",
+            "x": 24,
+            "y": 92
+          },
+          {
+            "sprite": "shem_wife",
+            "clip": "idle",
+            "x": 20,
+            "y": 106
+          },
+          {
+            "sprite": "ham",
+            "clip": "idle",
+            "x": 36,
+            "y": 112
+          },
+          {
+            "sprite": "ham_wife",
+            "clip": "idle",
+            "x": 52,
+            "y": 112,
+            "flip": true
+          },
+          {
+            "sprite": "japheth",
+            "clip": "idle",
+            "x": 70,
+            "y": 106,
+            "flip": true
+          },
+          {
+            "sprite": "divine_light",
+            "clip": "shine",
+            "x": 44,
+            "y": 91
+          },
+          {
+            "sprite": "japheth_wife",
+            "clip": "idle",
+            "x": 80,
+            "y": 94,
+            "flip": true
+          }
+        ]
+      },
+      "text": {
+        "type": "divine",
+        "body": "Con hãy cùng vợ, các con trai và con dâu ra khỏi tàu. Đưa mọi loài vật ra, để chúng sinh sôi khắp mặt đất."
+      }
+    },
+    {
+      "verse": "St 8,18-19",
+      "scene": {
+        "type": "panorama",
+        "sprite": "noah_leaving",
+        "clip": "loop"
+      },
+      "text": {
+        "type": "narration",
+        "body": "Thế là cả nhà Nô-ê bước ra khỏi tàu. Thú vật, chim chóc, loài bò sát nối nhau ra, loài nào theo loài nấy."
+      }
+    },
+    {
+      "verse": "St 8,20-21",
+      "scene": {
+        "type": "chibi",
+        "background": "new_land",
+        "actors": [
+          {
+            "sprite": "altar",
+            "clip": "burn",
+            "x": 45,
+            "y": 82
+          },
+          {
+            "sprite": "kneeling_noah",
+            "clip": "pray",
+            "x": 45,
+            "y": 96
+          },
+          {
+            "sprite": "kneeling_noah_wife",
+            "clip": "bow",
+            "x": 64,
+            "y": 92
+          },
+          {
+            "sprite": "kneeling_shem",
+            "clip": "bow",
+            "x": 24,
+            "y": 92
+          },
+          {
+            "sprite": "kneeling_shem_wife",
+            "clip": "bow",
+            "x": 16,
+            "y": 108
+          },
+          {
+            "sprite": "kneeling_ham",
+            "clip": "pray",
+            "x": 34,
+            "y": 112
+          },
+          {
+            "sprite": "kneeling_ham_wife",
+            "clip": "bow",
+            "x": 54,
+            "y": 113
+          },
+          {
+            "sprite": "kneeling_japheth",
+            "clip": "bow",
+            "x": 74,
+            "y": 108
+          },
+          {
+            "sprite": "kneeling_japheth_wife",
+            "clip": "bow",
+            "x": 80,
+            "y": 92
+          }
+        ]
+      },
+      "text": {
+        "type": "narration",
+        "body": "Nô-ê dựng một bàn thờ, lấy vài con thú và chim thanh sạch dâng làm lễ vật. Hương thơm bay lên, Thiên Chúa hài lòng."
+      }
+    },
+    {
+      "verse": "St 8,21",
+      "scene": {
+        "type": "chibi",
+        "background": "new_land",
+        "actors": [
+          {
+            "sprite": "altar",
+            "clip": "burn",
+            "x": 45,
+            "y": 82
+          },
+          {
+            "sprite": "kneeling_noah",
+            "clip": "bow",
+            "x": 45,
+            "y": 97
+          },
+          {
+            "sprite": "kneeling_noah_wife",
+            "clip": "bow",
+            "x": 64,
+            "y": 92
+          },
+          {
+            "sprite": "kneeling_shem",
+            "clip": "bow",
+            "x": 24,
+            "y": 92
+          },
+          {
+            "sprite": "kneeling_shem_wife",
+            "clip": "bow",
+            "x": 16,
+            "y": 108
+          },
+          {
+            "sprite": "kneeling_ham",
+            "clip": "bow",
+            "x": 34,
+            "y": 113
+          },
+          {
+            "sprite": "kneeling_ham_wife",
+            "clip": "bow",
+            "x": 54,
+            "y": 114
+          },
+          {
+            "sprite": "kneeling_japheth",
+            "clip": "bow",
+            "x": 74,
+            "y": 108
+          },
+          {
+            "sprite": "divine_light",
+            "clip": "shine",
+            "x": 45,
+            "y": 99
+          },
+          {
+            "sprite": "kneeling_japheth_wife",
+            "clip": "bow",
+            "x": 80,
+            "y": 92
+          }
+        ]
+      },
+      "text": {
+        "type": "divine",
+        "body": "Ta sẽ không bao giờ nguyền rủa đất vì con người nữa, dù từ nhỏ lòng họ đã hướng về điều xấu."
+      }
+    },
+    {
+      "verse": "St 8,21-22",
+      "scene": {
+        "type": "panorama",
+        "sprite": "noah_seasons",
+        "clip": "loop"
+      },
+      "text": {
+        "type": "divine",
+        "body": "Ta sẽ không diệt muôn loài nữa. Đất còn thì gieo và gặt, lạnh và nóng, hè và đông, ngày và đêm còn tiếp nối."
+      }
+    },
+    {
+      "verse": "St 9,1.7",
+      "scene": {
+        "type": "chibi",
+        "background": "new_land",
+        "actors": [
+          {
+            "sprite": "noah",
+            "clip": "idle",
+            "x": 38,
+            "y": 80
+          },
+          {
+            "sprite": "noah_wife",
+            "clip": "idle",
+            "x": 56,
+            "y": 80,
+            "flip": true
+          },
+          {
+            "sprite": "shem",
+            "clip": "idle",
+            "x": 20,
+            "y": 90
+          },
+          {
+            "sprite": "shem_wife",
+            "clip": "idle",
+            "x": 16,
+            "y": 106
+          },
+          {
+            "sprite": "ham",
+            "clip": "idle",
+            "x": 38,
+            "y": 104
+          },
+          {
+            "sprite": "ham_wife",
+            "clip": "idle",
+            "x": 54,
+            "y": 106,
+            "flip": true
+          },
+          {
+            "sprite": "japheth",
+            "clip": "idle",
+            "x": 74,
+            "y": 90,
+            "flip": true
+          },
+          {
+            "sprite": "japheth_wife",
+            "clip": "idle",
+            "x": 74,
+            "y": 106,
+            "flip": true
+          },
+          {
+            "sprite": "divine_light",
+            "clip": "shine",
+            "x": 47,
+            "y": 83
+          }
+        ]
+      },
+      "text": {
+        "type": "divine",
+        "body": "Ta chúc phúc cho các con. Hãy sinh thật nhiều con cháu, tỏa đi khắp nơi cho đầy mặt đất!"
+      }
+    },
+    {
+      "verse": "St 9,2-3",
+      "scene": {
+        "type": "chibi",
+        "background": "new_land",
+        "actors": [
+          {
+            "sprite": "giraffe",
+            "clip": "idle",
+            "x": 12,
+            "y": 76,
+            "flip": true
+          },
+          {
+            "sprite": "elephant",
+            "clip": "idle",
+            "x": 72,
+            "y": 74
+          },
+          {
+            "sprite": "noah",
+            "clip": "idle",
+            "x": 38,
+            "y": 86
+          },
+          {
+            "sprite": "noah_wife",
+            "clip": "idle",
+            "x": 54,
+            "y": 86,
+            "flip": true
+          },
+          {
+            "sprite": "shem",
+            "clip": "idle",
+            "x": 24,
+            "y": 98
+          },
+          {
+            "sprite": "ham",
+            "clip": "idle",
+            "x": 44,
+            "y": 106
+          },
+          {
+            "sprite": "japheth",
+            "clip": "idle",
+            "x": 62,
+            "y": 100,
+            "flip": true
+          },
+          {
+            "sprite": "deer",
+            "clip": "walk",
+            "x": 14,
+            "y": 112,
+            "flip": true
+          },
+          {
+            "sprite": "rabbit",
+            "clip": "walk",
+            "x": 78,
+            "y": 108
+          },
+          {
+            "sprite": "dove",
+            "clip": "fly",
+            "x": 66,
+            "y": 46
+          },
+          {
+            "sprite": "divine_light",
+            "clip": "shine",
+            "x": 46,
+            "y": 89
+          }
+        ]
+      },
+      "text": {
+        "type": "divine",
+        "body": "Muông thú, chim trời, cá biển sẽ sợ các con. Ta trao chúng cho các con làm thức ăn, như đã ban rau cỏ."
+      }
+    },
+    {
+      "verse": "St 9,8-10",
+      "scene": {
+        "type": "chibi",
+        "background": "new_land",
+        "actors": [
+          {
+            "sprite": "elephant",
+            "clip": "idle",
+            "x": 16,
+            "y": 78
+          },
+          {
+            "sprite": "lion",
+            "clip": "idle",
+            "x": 76,
+            "y": 80,
+            "flip": true
+          },
+          {
+            "sprite": "noah",
+            "clip": "idle",
+            "x": 38,
+            "y": 86
+          },
+          {
+            "sprite": "noah_wife",
+            "clip": "idle",
+            "x": 54,
+            "y": 86,
+            "flip": true
+          },
+          {
+            "sprite": "shem",
+            "clip": "idle",
+            "x": 22,
+            "y": 98
+          },
+          {
+            "sprite": "ham",
+            "clip": "idle",
+            "x": 42,
+            "y": 106
+          },
+          {
+            "sprite": "japheth",
+            "clip": "idle",
+            "x": 60,
+            "y": 102,
+            "flip": true
+          },
+          {
+            "sprite": "deer",
+            "clip": "idle",
+            "x": 78,
+            "y": 104,
+            "flip": true
+          },
+          {
+            "sprite": "tortoise",
+            "clip": "idle",
+            "x": 14,
+            "y": 112
+          },
+          {
+            "sprite": "sheep",
+            "clip": "graze",
+            "x": 62,
+            "y": 117
+          },
+          {
+            "sprite": "rabbit",
+            "clip": "idle",
+            "x": 26,
+            "y": 116
+          },
+          {
+            "sprite": "divine_light",
+            "clip": "shine",
+            "x": 46,
+            "y": 89
+          }
+        ]
+      },
+      "text": {
+        "type": "divine",
+        "body": "Đây, Ta lập giao ước với các con, với con cháu các con sau này, và với mọi loài vật đã ra khỏi tàu."
+      }
+    },
+    {
+      "verse": "St 9,11",
+      "scene": {
+        "type": "panorama",
+        "sprite": "noah_promise",
+        "clip": "loop"
+      },
+      "text": {
+        "type": "divine",
+        "body": "Sẽ không bao giờ còn nước lụt tiêu diệt mọi loài, cũng không còn nước lụt tàn phá mặt đất nữa."
+      }
+    },
+    {
+      "verse": "St 9,12-13",
+      "scene": {
+        "type": "panorama",
+        "sprite": "noah_rainbow_sign",
+        "clip": "loop"
+      },
+      "text": {
+        "type": "divine",
+        "body": "Ta đặt cầu vồng trên mây, làm dấu cho giao ước giữa Ta với các con và mọi sinh vật, đến muôn đời sau."
+      }
+    },
+    {
+      "verse": "St 9,14-15",
+      "scene": {
+        "type": "panorama",
+        "sprite": "noah_rainbow_clouds",
+        "clip": "loop"
+      },
+      "text": {
+        "type": "divine",
+        "body": "Mỗi khi mây kéo đến và cầu vồng hiện ra, Ta sẽ nhớ giao ước này. Nước sẽ không còn hủy diệt muôn loài."
+      }
+    },
+    {
+      "verse": "St 9,16-17",
+      "scene": {
+        "type": "panorama",
+        "sprite": "noah_rainbow",
+        "clip": "loop"
+      },
+      "text": {
+        "type": "narration",
+        "body": "Cầu vồng rực rỡ hiện giữa mây. Đó là dấu của giao ước vĩnh cửu Thiên Chúa đã lập với mọi loài trên mặt đất."
+      }
+    }
+  ]
+}
