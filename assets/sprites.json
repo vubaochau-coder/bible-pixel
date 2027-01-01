@@ -1461,7 +1461,7 @@
     "joseph": {
       "image": "characters/joseph.png",
       "frameWidth": 24,
-      "frameHeight": 24,
+      "frameHeight": 32,
       "clips": {
         "idle": [
           0,

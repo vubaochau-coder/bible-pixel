@@ -63,6 +63,7 @@ Sách truyện Kinh Thánh bằng pixel art trên điện thoại: từ trang ch
 - Trên cùng một trang chibi, mọi thứ trong cảnh dùng chung một cỡ pixel.
 - Máy bật "giảm chuyển động" thì cảnh đứng yên ở khung hình đầu.
 - Một nhân vật giữ nguyên màu áo và dáng ở mọi truyện để trẻ nhận ra.
+- Chúa Giê-su, bà Ma-ri-a và ông Giu-se luôn có vòng thánh: vành vàng tròn phía sau đầu. Thiên thần có vầng sáng dẹt trên đầu. Các nhân vật khác không có. `[CHỐT]`
 
 ## 3. Nội dung
 
@@ -368,3 +369,4 @@ Ba file dùng chung:
 | D-34 | 1.16.0 | 2026-12-30 | "A-đam và E-và" bỏ ý người vợ thèm muốn chồng và chồng thống trị vợ (St 3,16) | Khó hiểu với trẻ 6–10 tuổi | Chủ dự án |
 | D-35 | 1.17.0 | 2027-01-02 | Thiên thần được vẽ thành nhân vật, có tên và avatar khi nói; không dùng khung lời Thiên Chúa | Thiên thần báo tin cho những người chăn chiên (Lc 2,10-14); trước đó `character` chỉ dành cho người và con vật biết nói | Chủ dự án |
 | D-36 | 1.17.0 | 2027-01-02 | "Chúa Giáng Sinh" bỏ câu Lc 2,2 và tên hai miền ở Lc 2,4; thêm câu cho biết Hài Nhi là Chúa Giê-su; kể chuyện nhà trọ hết chỗ (cuối câu 2,7) trước lúc sinh; hang đá, bò và lừa chỉ có trong tranh | Bớt tên riêng khó nhớ; trẻ cần biết ngay Hài Nhi là ai (trong Lu-ca, đến 2,21 mới đặt tên); nhà trọ hết chỗ kể sớm thì liền mạch hơn; Lu-ca chỉ nhắc máng cỏ và nhà trọ | Chủ dự án |
+| D-39 | 1.17.0 | 2027-01-02 | Vẽ vòng thánh cho Chúa Giê-su, bà Ma-ri-a và ông Giu-se ở mọi truyện | Theo tranh Công giáo quen thuộc, trẻ nhận ra Thánh Gia ngay | Chủ dự án |
