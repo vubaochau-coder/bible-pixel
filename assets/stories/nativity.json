@@ -108,14 +108,14 @@
           {
             "sprite": "joseph",
             "clip": "idle",
-            "x": 42,
-            "y": 82
+            "x": 34,
+            "y": 84
           },
           {
-            "sprite": "donkey",
+            "sprite": "donkey_saddled",
             "clip": "stand",
             "x": 62,
-            "y": 92,
+            "y": 100,
             "flip": true
           }
         ]
@@ -134,14 +134,14 @@
           {
             "sprite": "joseph",
             "clip": "walk",
-            "x": 62,
-            "y": 88
+            "x": 70,
+            "y": 90
           },
           {
             "sprite": "mary_donkey",
             "clip": "walk",
             "x": 34,
-            "y": 92
+            "y": 94
           }
         ]
       },
@@ -151,7 +151,7 @@
       }
     },
     {
-      "verse": "Lc 2,6",
+      "verse": "Lc 2,7",
       "scene": {
         "type": "chibi",
         "background": "bethlehem_dusk",
@@ -159,31 +159,31 @@
           {
             "sprite": "joseph",
             "clip": "point",
-            "x": 50,
-            "y": 86
+            "x": 60,
+            "y": 82
           },
           {
             "sprite": "mary_donkey",
             "clip": "stand",
-            "x": 24,
-            "y": 92
+            "x": 28,
+            "y": 100
           },
           {
             "sprite": "israelite_man_2",
-            "clip": "idle",
-            "x": 76,
-            "y": 84,
+            "clip": "arms_up",
+            "x": 78,
+            "y": 82,
             "flip": true
           }
         ]
       },
       "text": {
         "type": "narration",
-        "body": "Khi hai ông bà đang ở Bê-lem thì đến ngày bà Ma-ri-a sinh con."
+        "body": "Đến Bê-lem, hai ông bà không tìm được chỗ nào trong nhà trọ."
       }
     },
     {
-      "verse": "Lc 2,7",
+      "verse": "Lc 2,6-7",
       "scene": {
         "type": "panorama",
         "sprite": "nativity_cave",
@@ -191,7 +191,7 @@
       },
       "text": {
         "type": "narration",
-        "body": "Bà sinh con trai đầu lòng. Hài Nhi ấy chính là Chúa Giê-su."
+        "body": "Khi hai ông bà đang ở đó, bà Ma-ri-a đến ngày sinh. Bà sinh con trai đầu lòng. Hài Nhi ấy chính là Chúa Giê-su."
       }
     },
     {
@@ -236,7 +236,7 @@
       },
       "text": {
         "type": "narration",
-        "body": "Bà quấn tã cho con rồi đặt con nằm trong máng cỏ, vì nhà trọ không còn chỗ cho gia đình."
+        "body": "Bà lấy tã quấn cho con, rồi đặt con nằm trong máng cỏ."
       }
     },
     {

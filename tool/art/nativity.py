@@ -95,18 +95,38 @@ def donkey(t):
     return a
 
 
-def mary_donkey(t):
-    """Bà Ma-ri-a ngồi trên lưng lừa."""
-    a = np.zeros((40, 32, 4), np.uint8)
-    shadow(a, 15, 12, 2, 37.5)
-    lift = (0, 1, 0, 1)[t]
-    rows = donkey_rows((0, 1, 0, 2)[t])
-    over(a, sprite(rows, {**DONKEY, 'd': 'd8ccc4'}, 32, 24, 6, 0), 0, 22 - lift)
+# Ngồi nghiêng trên lưng lừa: vạt áo phủ qua sườn lừa, hai chân buông phía trước.
+SEATED = ['.kuummmmmmmkk...', '.kuummmmmmmmmk..', '.kuuummmmmmmmmk.', '..kuummmmmmmmmk.', '..kkkkmmmmmmmmk.', '.....kmmmmmmmmk.',
+          '.....kmmmmmmmmk.', '......kmmmmmmmk.', '......kkkkkkkkk.', '.......ksk.ksk..', '.......kkk.kkk..']
+
+
+def mary_donkey(t, riding=True):
+    """Bà Ma-ri-a cưỡi lừa, 48×48; [riding] là False thì chỉ có con lừa. Lừa đủ dài để lộ đầu, cổ, mông hai bên người ngồi."""
+    a = np.zeros((48, 48, 4), np.uint8)
+    shadow(a, 21, 18, 2.4, 45)
+    lift = t % 2
+    s = Stamp(48, 48); g = '6e6268 90848a b0a4a8'
+    swing = (0, 2, 0, -2)[t]
+    for x, k, d in ((11, '6e6268', -swing), (30, '6e6268', swing), (7, '90848a', swing), (26, '90848a', -swing)):  # chân
+        s.line([(x, 37 - lift), (x + d, 43)], k, 3); s.line([(x + d - 1, 44), (x + d + 1, 44)], '4a3e46')
+    s.line([(4, 32 - lift), (2, 35 - lift), (2, 39 - lift)], '6e6268', 2); s.dot(2, 40 - lift, '4a3e46')
+    s.oval(18.5, 34.5 - lift, 15, 5.8, g)
+    s.poly([(27, 37 - lift), (26, 30 - lift), (33, 23 - lift), (39, 25 - lift), (34, 35 - lift)], g, .6)
+    s.line([(27, 29 - lift), (33, 22 - lift)], '4a3e46', 2)  # bờm
+    s.line([(33, 22 - lift), (31, 16 - lift)], '90848a', 2); s.line([(37, 21 - lift), (37, 15 - lift)], 'b0a4a8', 2)  # tai
+    s.oval(38, 25 - lift, 5.5, 4, g); s.oval(43, 27 - lift, 2.8, 2.6, 'd8ccc4 ece4dc')
+    s.poly([(6, 29 - lift), (26, 29 - lift), (26, 35 - lift), (6, 35 - lift)], 'a83238 c8484a', .7)  # tấm phủ lưng
+    s.line([(6, 35 - lift), (26, 35 - lift)], 'f0c860')
+    s.outline()
+    s.dot(39, 23 - lift, INK); s.dot(39, 24 - lift, INK); s.dot(44, 26 - lift, INK)
+    s.line([(41, 23 - lift), (40, 28 - lift)], 'c2413f'); s.line([(40, 28 - lift), (24, 26 - lift)], 'c2413f')  # dây cương
+    over(a, s.a, 0, 0)
+    if not riding:
+        return a
     rider = red_sea.MOSES[:14]
     for i, row in VEIL.items():
         rider[i] = row
-    rider += ['.kuummmmmmmk....', '.kuummmmmmmk....', '..kummmmmmmk....', '...kmmmmmmk.....', '....kkssk.......', '.....kkk........']
-    over(a, sprite(rider, MARY, 32, 24), 1, 12 - lift)
+    over(a, sprite(rider + SEATED, MARY, 48, 48), 8, 15 - lift)
     return a
 
 
@@ -133,10 +153,11 @@ def manger(t):
     b.outline()
     for px in (19, 23, 27):  # dải tã quấn
         b.line([(px, 10), (px - 2, 17)], 'a8b0d0')
-    b.line([(10, 8), (14, 8)], '7a4a30'); b.dot(12, 9, '7a4a30')
-    for px in (11, 15):
-        b.dot(px, 12, INK)
-    b.dot(13, 14, 'c8605c')
+    # Nằm ngửa, đỉnh đầu về bên trái: tóc ở mép trái, hai mắt xếp dọc, miệng về phía thân.
+    b.line([(9, 10), (9, 14)], '7a4a30'); b.line([(10, 9), (10, 15)], '7a4a30'); b.dot(11, 12, '7a4a30')
+    for py in (10, 14):
+        b.dot(13, py, INK)
+    b.dot(15, 12, 'c8605c')
     s.outline()
     over(a, s.a, 0, 0); over(a, b.a, 0, 0)
     for i in range(12):  # cọng cỏ trước mặt
@@ -571,8 +592,8 @@ def big_manger():
     b.outline()
     for x in (23, 29, 35):
         b.line([(x, 6), (x - 3, 17)], 'a8b0d0')
-    b.line([(11, 5), (17, 4)], '7a4a30', 2)
-    b.line([(12, 10), (14, 10)], INK); b.line([(17, 10), (19, 10)], INK); b.line([(15, 13), (16, 13)], 'c8605c')
+    b.line([(10, 7), (10, 13)], '7a4a30', 2); b.line([(11, 5), (12, 5)], '7a4a30'); b.line([(11, 15), (12, 15)], '7a4a30'); b.dot(12, 10, '7a4a30')
+    b.line([(15, 6), (15, 8)], INK); b.line([(15, 12), (15, 14)], INK); b.line([(18, 9), (18, 11)], 'c8605c')  # nằm ngửa, mắt khép
     over(s.a, b.a, 0, 0)
     for i in range(22):
         x = 8 + i * 1.9; s.line([(x, 20), (x + (i % 5) - 2, 15 + i % 3)], ('f0cc60', 'c89838', 'fff0a0')[i % 3])
@@ -879,6 +900,7 @@ if __name__ == '__main__':
     save('characters/joseph', people(JOSEPH))
     save('characters/mary_kneeling', mary_kneeling())
     save('characters/mary_donkey', [mary_donkey(t) for t in range(4)])
+    save('characters/donkey_saddled', [mary_donkey(0, False)])
     save('characters/donkey', [donkey(t) for t in range(4)])
     save('characters/ox', [ox(t) for t in range(8)])
     save('characters/roman_herald', herald())
