@@ -562,9 +562,8 @@ def big_mary(n=0):
 
 
 def big_joseph(n=0):
-    """Ông Giu-se đứng chống gậy, nhìn sang trái."""
+    """Ông Giu-se đứng bên máng cỏ, nhìn sang trái."""
     s = Stamp(44, 74)
-    s.line([(8, 12), (8, 72)], '8a5634', 3); s.line([(8, 12), (8, 72)], 'c08a54')
     s.poly([(14, 26), (30, 26), (34, 44), (36, 71), (12, 71), (13, 44)], '8a5c24 b8883c dcae58 f4d48c', .95 - (s.x - 12) / 28 + np.sin(s.x * .8) * .12)
     s.poly([(26, 24), (34, 30), (40, 52), (41, 72), (28, 72), (29, 48)], '4a281e 6e4030 925a40', .8 - (s.x - 26) / 20)
     s.poly([(15, 28), (20, 32), (13, 40), (7, 38), (7, 34)], '8a5c24 b8883c dcae58', .8); s.oval(8, 36, 3, 2.6, 'd8986c f4bc8a')
@@ -607,24 +606,32 @@ def holy_night(t):
     tex = fbm(12, 12, 10)
     top = np.interp(np.arange(W), [0, 14, 30, 54, 86, 122, 154, 180], [176, 138, 104, 78, 58, 60, 78, 104]) + ridge(9, 3, 8, 14)
     c.paint(Y >= top, '141a3a 242c54 384270 54608c 7884ac', .62 + np.clip(-slope(top) * .2, -.3, .35)[None, :] - (Y - top) / 190 + (tex - .5) * .9)
-    cx, cy = 98, 168
-    arch = (np.abs(X - cx) / 62) ** 2.6 + (np.abs(Y - cy) / 62 * np.where(Y < cy, 1, .6)) ** 2.6 + (noise(33, 9, 9) - .5) * .22
-    hole = (arch <= 1) & (Y < 226)
-    c.paint((arch <= 1.14) & (Y < 228), 'a86c48 d89c5c f8cc80', .9 - (arch - 1) * 6 - (Y - 90) / 260 + (noise(7, 4, 4) - .5) * .4)
-    d = np.hypot(X - 94, (Y - 186)) + 1.5 * math.sin(ph)
-    c.paint(hole, '4a2c34 6e4438 94603e bc8448 e0ac5c f8d484 fff0b8', 1.12 - d / 96 + (tex - .5) * .4)
-    c.paint((Y >= 212 + 2 * np.sin(X * .2)) & (np.abs(X - cx) < 78 + (Y - 212) * .9), '5a4448 8c6448 bc8c50 e4b868 fce49c', 1.1 - np.hypot(X - 94, (Y - 212) * 1.8) / 88 + (noise(8, 5, 2) - .5) * .5)
+    cx, cy = 92, 164
+    arch = (np.abs(X - cx) / 70) ** 2.8 + (np.abs(Y - cy) / 66 * np.where(Y < cy, 1, .5)) ** 2.8 + (noise(33, 9, 9) - .5) * .2
+    hole = (arch <= 1) & (Y < 223)
+    d = np.hypot(X - 92, (Y - 184)) + 1.5 * math.sin(ph)
+    # Đất ngoài cửa hang: màu đêm, chỉ có vệt sáng hắt ra từ cửa.
+    spill = 1.05 - np.hypot((X - cx) / 74, (Y - 218) / 24)
+    c.paint(Y >= 222 + 2 * np.sin(X * .13), '1c2444 2e3860 4a5078', .6 - (Y - 222) / 60 + (noise(8, 5, 2) - .5) * .5)
+    c.paint((Y >= 222) & (BAY < spill * 1.6), '5a4a60 8c6858 c49858 ecc878', spill + (noise(8, 5, 2) - .5) * .3)
+    # Bề dày của cửa hang, vách trong tối dần về phía sâu, rồi nền hang trải rơm.
+    c.paint((arch <= 1.2) & (Y < 223), '4c4468 7c6070 b08468', .95 - (arch - 1) * 4 - np.abs(X - cx) / 260 + (noise(7, 4, 4) - .5) * .4)
+    c.paint(hole, '24182c 3c2634 5c3a3c 845440 b47c48 dcac60 f8d88c', 1.06 - d / 76 + (tex - .5) * .45)
+    c.paint(hole & (Y >= 198 + 2 * np.sin(X * .2)), '4a3038 7c5440 b08448 dcb060 f8dc90', 1.1 - np.hypot(X - cx, (Y - 208) * 1.6) / 78 + (noise(8, 5, 2) - .5) * .4)
     r = np.random.RandomState(4)
-    for i in range(120):
-        x, y = r.uniform(34, 166), r.uniform(214, 236)
+    for i in range(90):
+        x, y = r.uniform(34, 150), r.uniform(202, 221)
         c.line([(x, y), (x + r.uniform(-5, 5), y + r.uniform(-1, 1))], ('fff0a0', 'f0cc60', 'a87c48')[i % 3])
-    for x in (46, 150):  # cột gỗ
-        c.line([(x, 124), (x, 214)], INK, 8); c.line([(x, 124), (x, 214)], '6e4634', 5); c.line([(x - 1, 124), (x - 1, 214)], 'a87448', 2)
-    c.line([(40, 124), (156, 124)], INK, 9); c.line([(41, 124), (155, 124)], '7e5034', 6); c.line([(41, 122), (155, 122)], 'b88454', 2)
     n = int(t > 3)
-    glow(c, 92, 196, 36 + 1.5 * math.sin(ph), 'f8d484 fff0b0 fffbe0', 1.1)
-    big_ox(n).on(c, 74, 198); big_donkey(1 - n).on(c, 124, 196)
-    big_joseph(n).on(c, 134, 226); big_mary(1 - n).on(c, 58, 228); big_manger().on(c, 96, 228)
+    glow(c, 92, 190, 34 + 1.5 * math.sin(ph), 'f8d484 fff0b0 fffbe0', 1.1)
+    big_ox(n).on(c, 70, 194); big_donkey(1 - n).on(c, 115, 208)
+    big_joseph(n).on(c, 133, 219); big_mary(1 - n).on(c, 56, 220); big_manger().on(c, 92, 221)
+    # Khung gỗ dựng ở cửa hang, vẽ sau cùng nên đứng trước mọi người.
+    for x in (29, 155):
+        c.line([(x, 118), (x, 225)], INK, 8); c.line([(x, 118), (x, 224)], '4c3440', 5); c.line([(x + (1 if x < cx else -1), 118), (x + (1 if x < cx else -1), 224)], '94603c', 2)
+    c.line([(22, 118), (162, 118)], INK, 9); c.line([(23, 118), (161, 118)], '5c3c40', 6); c.line([(23, 120), (161, 120)], '94603c', 2)
+    for x, y, q in ((12, 226, 9), (172, 228, 10), (22, 233, 5)):  # đá trước cửa
+        c.paint(((X - x) / q) ** 2 + ((Y - y) / (q * .7)) ** 2 <= 1, '141a3a 2c3660 50588c 7480ac', .8 - (Y - y + q) / (q * 2.2))
     return c.a
 
 
@@ -642,7 +649,9 @@ def big_ox(n):
 
 
 def big_donkey(n):
-    s = Stamp(44, 52); g = '4c444c 746a72 9a9096 bcb2b4'
+    s = Stamp(44, 68); g = '4c444c 746a72 9a9096 bcb2b4'
+    for x in (23, 31):
+        s.line([(x, 44), (x, 65)], '746a72', 5); s.line([(x, 63), (x, 65)], '4c444c', 5)
     s.oval(30, 36, 13, 13, g)
     s.poly([(12, 14 + n), (7, 1 + n), (11, 1 + n), (17, 12 + n)], g, .7); s.poly([(20, 12 + n), (23, 1 + n), (26, 3 + n), (25, 14 + n)], g, .5)
     s.oval(18, 20 + n, 8, 11, g); s.oval(16, 29 + n, 6, 5, 'c8bcb8 ece4dc')
